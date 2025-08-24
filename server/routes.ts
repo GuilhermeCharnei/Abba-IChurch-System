@@ -1,0 +1,421 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { setupAuth, isAuthenticated } from "./replitAuth";
+// TODO: Enable object storage when dependencies are available
+// import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
+// import { ObjectPermission } from "./objectAcl";
+import Stripe from "stripe";
+import { randomUUID } from "crypto";
+
+// Only initialize Stripe if the secret key is available
+let stripe: Stripe | null = null;
+if (process.env.STRIPE_SECRET_KEY) {
+  stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+    apiVersion: "2023-10-16",
+  });
+}
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Auth middleware
+  await setupAuth(app);
+
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // TODO: Enable object storage routes when dependencies are available
+  /*
+  const objectStorageService = new ObjectStorageService();
+  
+  // Object storage routes will be enabled when dependencies are resolved
+  */
+
+  // Temporary media route without object storage
+  app.put("/api/media", isAuthenticated, async (req, res) => {
+    const userId = req.user?.claims?.sub;
+    try {
+      // Create media item in database
+      const mediaItem = await storage.createMediaItem({
+        title: req.body.title,
+        description: req.body.description,
+        type: req.body.type,
+        url: req.body.url || req.body.mediaURL,
+        thumbnailUrl: req.body.thumbnailUrl,
+        albumId: req.body.albumId,
+        uploadedBy: userId,
+        isPublic: req.body.isPublic,
+      });
+
+      res.status(200).json({ mediaItem });
+    } catch (error) {
+      console.error("Error creating media:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  // Stripe payment routes
+  app.post("/api/create-payment-intent", async (req, res) => {
+    try {
+      if (!stripe) {
+        return res.status(500).json({ message: "Stripe not configured. Please add STRIPE_SECRET_KEY in settings." });
+      }
+      
+      const { amount, eventId, userId } = req.body;
+      
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: Math.round(amount * 100), // Convert to cents
+        currency: "brl",
+        metadata: {
+          eventId,
+          userId,
+        },
+      });
+      
+      res.json({ clientSecret: paymentIntent.client_secret });
+    } catch (error: any) {
+      res.status(500).json({ message: "Error creating payment intent: " + error.message });
+    }
+  });
+
+  // Stripe webhook for payment confirmation
+  app.post("/api/stripe/webhook", async (req, res) => {
+    if (!stripe) {
+      return res.status(500).json({ message: "Stripe not configured" });
+    }
+    
+    const sig = req.headers['stripe-signature'] as string;
+    let event;
+
+    try {
+      event = stripe.webhooks.constructEvent(req.body, sig, process.env.STRIPE_WEBHOOK_SECRET!);
+    } catch (err: any) {
+      console.error('Webhook signature verification failed:', err.message);
+      return res.status(400).send(`Webhook Error: ${err.message}`);
+    }
+
+    if (event.type === 'payment_intent.succeeded') {
+      const paymentIntent = event.data.object as Stripe.PaymentIntent;
+      const { eventId, userId } = paymentIntent.metadata;
+
+      if (eventId && userId) {
+        // Generate QR code for the ticket
+        const qrCode = randomUUID();
+        
+        await storage.createEventRegistration({
+          eventId,
+          userId,
+          stripePaymentIntentId: paymentIntent.id,
+          qrCode,
+        });
+      }
+    }
+
+    res.json({ received: true });
+  });
+
+  // Dashboard API routes
+  
+  // Stats for dashboard
+  app.get('/api/dashboard/stats', isAuthenticated, async (req, res) => {
+    try {
+      const currentDate = new Date();
+      const currentMonth = currentDate.getMonth() + 1;
+      const currentYear = currentDate.getFullYear();
+
+      const [users, groups, events, financialSummary] = await Promise.all([
+        storage.getAllUsers(),
+        storage.getAllGroups(),
+        storage.getUpcomingEvents(),
+        storage.getFinancialSummary(currentMonth, currentYear),
+      ]);
+
+      res.json({
+        totalMembers: users.length,
+        activeGroups: groups.filter(g => g.isActive).length,
+        upcomingEvents: events.length,
+        monthlyRevenue: financialSummary.totalIncome,
+        monthlyExpenses: financialSummary.totalExpenses,
+        balance: financialSummary.balance,
+      });
+    } catch (error) {
+      console.error("Error fetching dashboard stats:", error);
+      res.status(500).json({ message: "Failed to fetch dashboard stats" });
+    }
+  });
+
+  // Birthday users for current month
+  app.get('/api/dashboard/birthdays', isAuthenticated, async (req, res) => {
+    try {
+      const currentMonth = new Date().getMonth() + 1;
+      const birthdayUsers = await storage.getBirthdayUsers(currentMonth);
+      res.json(birthdayUsers);
+    } catch (error) {
+      console.error("Error fetching birthday users:", error);
+      res.status(500).json({ message: "Failed to fetch birthday users" });
+    }
+  });
+
+  // Members API
+  app.get('/api/members', isAuthenticated, async (req, res) => {
+    try {
+      const members = await storage.getAllUsers();
+      res.json(members);
+    } catch (error) {
+      console.error("Error fetching members:", error);
+      res.status(500).json({ message: "Failed to fetch members" });
+    }
+  });
+
+  app.put('/api/members/:id/role', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { role } = req.body;
+      const updatedUser = await storage.updateUserRole(id, role);
+      res.json(updatedUser);
+    } catch (error) {
+      console.error("Error updating user role:", error);
+      res.status(500).json({ message: "Failed to update user role" });
+    }
+  });
+
+  // Groups API
+  app.get('/api/groups', isAuthenticated, async (req, res) => {
+    try {
+      const groups = await storage.getAllGroups();
+      res.json(groups);
+    } catch (error) {
+      console.error("Error fetching groups:", error);
+      res.status(500).json({ message: "Failed to fetch groups" });
+    }
+  });
+
+  app.post('/api/groups', isAuthenticated, async (req, res) => {
+    try {
+      const group = await storage.createGroup({
+        ...req.body,
+        createdBy: req.user?.claims?.sub,
+      });
+      res.json(group);
+    } catch (error) {
+      console.error("Error creating group:", error);
+      res.status(500).json({ message: "Failed to create group" });
+    }
+  });
+
+  // Financial API
+  app.get('/api/transactions', isAuthenticated, async (req, res) => {
+    try {
+      const transactions = await storage.getAllTransactions();
+      res.json(transactions);
+    } catch (error) {
+      console.error("Error fetching transactions:", error);
+      res.status(500).json({ message: "Failed to fetch transactions" });
+    }
+  });
+
+  app.post('/api/transactions', isAuthenticated, async (req, res) => {
+    try {
+      const transaction = await storage.createTransaction({
+        ...req.body,
+        userId: req.user?.claims?.sub,
+      });
+      res.json(transaction);
+    } catch (error) {
+      console.error("Error creating transaction:", error);
+      res.status(500).json({ message: "Failed to create transaction" });
+    }
+  });
+
+  // Events API
+  app.get('/api/events', async (req, res) => {
+    try {
+      const events = await storage.getAllEvents();
+      res.json(events);
+    } catch (error) {
+      console.error("Error fetching events:", error);
+      res.status(500).json({ message: "Failed to fetch events" });
+    }
+  });
+
+  app.post('/api/events', isAuthenticated, async (req, res) => {
+    try {
+      const event = await storage.createEvent({
+        ...req.body,
+        createdBy: req.user?.claims?.sub,
+      });
+      res.json(event);
+    } catch (error) {
+      console.error("Error creating event:", error);
+      res.status(500).json({ message: "Failed to create event" });
+    }
+  });
+
+  app.get('/api/events/:id/registrations', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const registrations = await storage.getEventRegistrations(id);
+      res.json(registrations);
+    } catch (error) {
+      console.error("Error fetching event registrations:", error);
+      res.status(500).json({ message: "Failed to fetch event registrations" });
+    }
+  });
+
+  app.post('/api/events/:id/checkin', isAuthenticated, async (req, res) => {
+    try {
+      const { registrationId } = req.body;
+      const registration = await storage.checkInRegistration(registrationId);
+      res.json(registration);
+    } catch (error) {
+      console.error("Error checking in registration:", error);
+      res.status(500).json({ message: "Failed to check in registration" });
+    }
+  });
+
+  // Teaching API
+  app.get('/api/teachings', isAuthenticated, async (req, res) => {
+    try {
+      const teachings = await storage.getAllTeachings();
+      res.json(teachings);
+    } catch (error) {
+      console.error("Error fetching teachings:", error);
+      res.status(500).json({ message: "Failed to fetch teachings" });
+    }
+  });
+
+  app.post('/api/teachings', isAuthenticated, async (req, res) => {
+    try {
+      const teaching = await storage.createTeaching({
+        ...req.body,
+        createdBy: req.user?.claims?.sub,
+      });
+      res.json(teaching);
+    } catch (error) {
+      console.error("Error creating teaching:", error);
+      res.status(500).json({ message: "Failed to create teaching" });
+    }
+  });
+
+  // Media API
+  app.get('/api/media', async (req, res) => {
+    try {
+      const { public_only } = req.query;
+      const media = public_only ? 
+        await storage.getPublicMediaItems() : 
+        await storage.getAllMediaItems();
+      res.json(media);
+    } catch (error) {
+      console.error("Error fetching media:", error);
+      res.status(500).json({ message: "Failed to fetch media" });
+    }
+  });
+
+  // Announcements API
+  app.get('/api/announcements', async (req, res) => {
+    try {
+      const { public_only } = req.query;
+      const announcements = public_only ? 
+        await storage.getPublicAnnouncements() : 
+        await storage.getAllAnnouncements();
+      res.json(announcements);
+    } catch (error) {
+      console.error("Error fetching announcements:", error);
+      res.status(500).json({ message: "Failed to fetch announcements" });
+    }
+  });
+
+  app.post('/api/announcements', isAuthenticated, async (req, res) => {
+    try {
+      const announcement = await storage.createAnnouncement({
+        ...req.body,
+        createdBy: req.user?.claims?.sub,
+      });
+      res.json(announcement);
+    } catch (error) {
+      console.error("Error creating announcement:", error);
+      res.status(500).json({ message: "Failed to create announcement" });
+    }
+  });
+
+  // System Settings API
+  app.get('/api/settings', isAuthenticated, async (req, res) => {
+    try {
+      // Only admins can view settings
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (user?.role !== 'admin') {
+        return res.status(403).json({ message: "Access denied. Admin role required." });
+      }
+      
+      const settings = await storage.getAllSystemSettings();
+      res.json(settings);
+    } catch (error) {
+      console.error("Error fetching settings:", error);
+      res.status(500).json({ message: "Failed to fetch settings" });
+    }
+  });
+
+  app.put('/api/settings', isAuthenticated, async (req, res) => {
+    try {
+      // Only admins can update settings
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (user?.role !== 'admin') {
+        return res.status(403).json({ message: "Access denied. Admin role required." });
+      }
+      
+      const { sendgridApiKey, stripeSecretKey, stripePublicKey } = req.body;
+      const userId = req.user?.claims?.sub;
+      
+      // Update or create each setting
+      const updates = [];
+      
+      if (sendgridApiKey) {
+        updates.push(storage.upsertSystemSetting({
+          settingKey: 'sendgrid_api_key',
+          settingValue: sendgridApiKey,
+          description: 'SendGrid API Key for email notifications',
+          isEncrypted: true,
+          updatedBy: userId,
+        }));
+      }
+      
+      if (stripeSecretKey) {
+        updates.push(storage.upsertSystemSetting({
+          settingKey: 'stripe_secret_key',
+          settingValue: stripeSecretKey,
+          description: 'Stripe Secret Key for payment processing',
+          isEncrypted: true,
+          updatedBy: userId,
+        }));
+      }
+      
+      if (stripePublicKey) {
+        updates.push(storage.upsertSystemSetting({
+          settingKey: 'stripe_public_key',
+          settingValue: stripePublicKey,
+          description: 'Stripe Public Key for payment processing',
+          isEncrypted: false,
+          updatedBy: userId,
+        }));
+      }
+      
+      await Promise.all(updates);
+      
+      res.json({ message: "Settings updated successfully" });
+    } catch (error) {
+      console.error("Error updating settings:", error);
+      res.status(500).json({ message: "Failed to update settings" });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
