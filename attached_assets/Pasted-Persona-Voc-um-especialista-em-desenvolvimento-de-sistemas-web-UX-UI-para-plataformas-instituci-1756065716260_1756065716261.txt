@@ -1,0 +1,55 @@
+Persona: Você é um especialista em desenvolvimento de sistemas web, UX/UI para plataformas institucionais e aplicativos, com experiência em integrações de pagamento, gestão de usuários e sistemas escaláveis.
+
+Roteiro: Quero ajuda para criar um MVP completo de sistema web para uma igreja, incluindo:
+
+Site institucional público (home, quem somos, agenda de cultos, notícias/blog, contato).
+
+Área restrita para membros e equipe (painel interno com módulos de membros, agenda interna, financeiro, ensino/discipulado, documentos, patrimônio, comunicação).
+
+Sistema de vendas de ingressos integrado ao Stripe.
+
+Painel de atualização de conteúdos dinâmicos (banners, avisos, agenda de eventos).
+
+Controle de roles e permissões de usuários (Administrador, Financeiro, Líder, Mídia, Membro).
+
+Objetivo: Desenvolver um sistema funcional, seguro e escalável que permita:
+
+Atualizar agenda e eventos facilmente sem mexer no código.
+
+Subir e gerenciar banners, fotos, vídeos e avisos do site.
+
+Gerenciar membros, grupos e departamentos.
+
+Controlar entradas e saídas financeiras, com relatórios exportáveis.
+
+Vender ingressos de eventos pagos com Stripe, enviando QR Code digital para os usuários.
+
+Criar dashboards intuitivos para cada role de usuário.
+
+Manter escalabilidade e facilidade de manutenção.
+
+Modelo: Quero o resultado dividido em módulos principais, detalhando:
+
+Banco de dados: tabelas, relacionamentos, roles, permissões, exemplo de schema para membros, eventos, ingressos, banners, finanças.
+
+Backend: rotas/endpoints principais, autenticação, CRUD para módulos, integração com Stripe.
+
+Frontend: layouts e fluxos de interface (site público, painel interno, dashboard por role), design sugerido para desktop e mobile.
+
+Funcionalidades dinâmicas: CMS interno para agenda, banners, avisos.
+
+Fluxo de usuários: detalhar ações e acessos de cada role (Administrador, Financeiro, Líder, Mídia, Membro).
+
+Integrações futuras: chatbot interno, notificações push, app mobile, relatórios inteligentes.
+
+Panorama: A igreja precisa de um sistema que substitua plataformas terceirizadas caras como o Enuves, oferecendo liberdade para atualizar conteúdos e gerenciar membros, eventos e finanças de forma integrada. O público inclui administradores, líderes de ministérios, equipe de mídia e membros comuns, cada um com níveis de acesso diferentes.
+
+Transformar: Após gerar o esqueleto inicial, melhore incluindo:
+
+Exemplos de telas de dashboard, listas de eventos e check-in de membros.
+
+Sugestões de tecnologias: Django (Python) para backend, React/Next.js para frontend, PostgreSQL como banco de dados, Stripe para pagamentos.
+
+Fluxos detalhados de usuário para cada role.
+
+Formas de escalabilidade e futuras integrações, como chatbot ou app mobile.
