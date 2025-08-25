@@ -35,7 +35,7 @@ export default function Hero() {
 
           {/* Subtitle */}
           <p className="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed animate-slide-up" style={{animationDelay: '0.2s'}}>
-            Uma igreja que te acompanha onde quer que você esteja. Participe dos nossos cultos presenciais ou assista às transmissões ao vivo
+            "Alcançar o mundo para Cristo, uma pessoa de cada vez." Participe dos nossos cultos presenciais ou assista às transmissões ao vivo
           </p>
 
           {/* CTA Buttons */}
@@ -64,21 +64,19 @@ export default function Hero() {
               <Calendar className="w-6 h-6 mr-3 text-blue-300" />
               <h3 className="text-xl font-semibold text-white">Programação de Cultos</h3>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm max-w-lg mx-auto">
               <div className="text-center">
                 <div className="font-semibold text-blue-200">Domingo</div>
                 <div className="text-white/90">Culto da Família</div>
-                <div className="text-blue-100 text-xs">10:30 - 12:45</div>
+                <div className="text-blue-100 text-xs space-y-1">
+                  <div>1º Culto: 9:30AM (Presencial e Ao Vivo)</div>
+                  <div>2º Culto: 11:30AM (Presencial)</div>
+                </div>
               </div>
               <div className="text-center">
                 <div className="font-semibold text-blue-200">Quarta-feira</div>
-                <div className="text-white/90">Culto do Clamor</div>
-                <div className="text-blue-100 text-xs">19:30 - 21:00</div>
-              </div>
-              <div className="text-center">
-                <div className="font-semibold text-blue-200">Sexta-feira</div>
-                <div className="text-white/90">Culto do Propósito</div>
-                <div className="text-blue-100 text-xs">20:00 - 21:30</div>
+                <div className="text-white/90">Culto da Palavra</div>
+                <div className="text-blue-100 text-xs">8:00PM (Presencial)</div>
               </div>
             </div>
           </div>

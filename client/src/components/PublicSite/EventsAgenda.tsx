@@ -2,33 +2,25 @@ import { Button } from "@/components/ui/button";
 import { Calendar, Clock, MapPin, Ticket } from "lucide-react";
 
 export default function EventsAgenda() {
-  const events = [
+  const weeklyServices = [
     {
-      type: "regular",
       title: "Culto da Família",
       day: "Domingos",
-      time: "10:30 - 12:45",
-      location: "Transmissão ao Vivo",
+      times: "9:30AM e 11:30AM",
+      location: "1º Culto: Presencial e Ao Vivo | 2º Culto: Presencial",
       description: "Culto especial para toda a família com louvor e palavra"
     },
     {
-      type: "regular", 
-      title: "Culto do Clamor",
-      day: "Quartas",
-      time: "19:30 - 21:00",
-      location: "Transmissão ao Vivo",
-      description: "Noite de oração e intercessão"
-    },
+      title: "Culto da Palavra",
+      day: "Quartas-feiras",
+      times: "8:00PM",
+      location: "Presencial",
+      description: "Estudo profundo da Palavra de Deus"
+    }
+  ];
+
+  const specialEvents = [
     {
-      type: "regular",
-      title: "Culto do Propósito", 
-      day: "Sextas",
-      time: "20:00 - 21:30",
-      location: "Transmissão ao Vivo",
-      description: "Descobrindo o propósito de Deus para sua vida"
-    },
-    {
-      type: "special",
       title: "Conferência Internacional de Fé",
       day: "15-17 Março",
       time: "19:00",
@@ -49,70 +41,108 @@ export default function EventsAgenda() {
               Agenda de Eventos
             </h2>
             <p className="text-xl text-slate-600">
-              Participe dos nossos cultos e eventos especiais
+              Confira nossa programação de cultos e eventos especiais
             </p>
           </div>
 
-          {/* Eventos */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {events.map((event, index) => (
-              <div 
-                key={index} 
-                className={`bg-white rounded-2xl p-6 shadow-lg border-2 hover:shadow-xl transition-all duration-300 ${
-                  event.type === 'special' ? 'border-yellow-200 bg-gradient-to-br from-yellow-50 to-orange-50' : 'border-blue-100'
-                }`}
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                    event.type === 'special' ? 'bg-yellow-200' : 'bg-blue-100'
-                  }`}>
-                    {event.type === 'special' ? (
-                      <Ticket className={`w-6 h-6 ${event.type === 'special' ? 'text-yellow-600' : 'text-blue-600'}`} />
-                    ) : (
-                      <Calendar className={`w-6 h-6 ${event.type === 'special' ? 'text-yellow-600' : 'text-blue-600'}`} />
-                    )}
+          {/* Cultos Semanais */}
+          <div className="mb-16">
+            <h3 className="text-2xl font-bold text-slate-800 mb-8 text-center">
+              Cultos Semanais
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              {weeklyServices.map((service, index) => (
+                <div 
+                  key={index} 
+                  className="bg-white rounded-2xl p-6 shadow-lg border-2 border-blue-100 hover:shadow-xl transition-all duration-300"
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-blue-100">
+                      <Calendar className="w-6 h-6 text-blue-600" />
+                    </div>
                   </div>
-                  {event.type === 'special' && (
+
+                  <h3 className="text-xl font-bold text-slate-800 mb-2">
+                    {service.title}
+                  </h3>
+                  <p className="text-slate-600 mb-4">
+                    {service.description}
+                  </p>
+
+                  <div className="space-y-2 mb-4">
+                    <div className="flex items-center text-slate-600">
+                      <Calendar className="w-4 h-4 mr-2" />
+                      <span>{service.day}</span>
+                    </div>
+                    <div className="flex items-center text-slate-600">
+                      <Clock className="w-4 h-4 mr-2" />
+                      <span>{service.times}</span>
+                    </div>
+                    <div className="flex items-center text-slate-600">
+                      <MapPin className="w-4 h-4 mr-2" />
+                      <span>{service.location}</span>
+                    </div>
+                  </div>
+
+                  <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                    Participar
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Eventos Especiais */}
+          <div>
+            <h3 className="text-2xl font-bold text-slate-800 mb-8 text-center">
+              Eventos Especiais
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {specialEvents.map((event, index) => (
+                <div 
+                  key={index} 
+                  className="bg-white rounded-2xl p-6 shadow-lg border-2 border-yellow-200 bg-gradient-to-br from-yellow-50 to-orange-50 hover:shadow-xl transition-all duration-300"
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-yellow-200">
+                      <Ticket className="w-6 h-6 text-yellow-600" />
+                    </div>
                     <span className="bg-yellow-200 text-yellow-800 text-sm font-semibold px-3 py-1 rounded-full">
                       Evento Especial
                     </span>
+                  </div>
+
+                  <h3 className="text-xl font-bold text-slate-800 mb-2">
+                    {event.title}
+                  </h3>
+                  <p className="text-slate-600 mb-4">
+                    {event.description}
+                  </p>
+
+                  <div className="space-y-2 mb-4">
+                    <div className="flex items-center text-slate-600">
+                      <Calendar className="w-4 h-4 mr-2" />
+                      <span>{event.day}</span>
+                    </div>
+                    <div className="flex items-center text-slate-600">
+                      <Clock className="w-4 h-4 mr-2" />
+                      <span>{event.time}</span>
+                    </div>
+                    <div className="flex items-center text-slate-600">
+                      <MapPin className="w-4 h-4 mr-2" />
+                      <span>{event.location}</span>
+                    </div>
+                  </div>
+
+                  {event.hasTickets && (
+                    <Button className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white">
+                      <Ticket className="w-4 h-4 mr-2" />
+                      Comprar Ingresso
+                    </Button>
                   )}
                 </div>
-
-                <h3 className="text-xl font-bold text-slate-800 mb-2">
-                  {event.title}
-                </h3>
-                <p className="text-slate-600 mb-4">
-                  {event.description}
-                </p>
-
-                <div className="space-y-2 mb-4">
-                  <div className="flex items-center text-slate-600">
-                    <Calendar className="w-4 h-4 mr-2" />
-                    <span>{event.day}</span>
-                  </div>
-                  <div className="flex items-center text-slate-600">
-                    <Clock className="w-4 h-4 mr-2" />
-                    <span>{event.time}</span>
-                  </div>
-                  <div className="flex items-center text-slate-600">
-                    <MapPin className="w-4 h-4 mr-2" />
-                    <span>{event.location}</span>
-                  </div>
-                </div>
-
-                {event.hasTickets ? (
-                  <Button className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white">
-                    <Ticket className="w-4 h-4 mr-2" />
-                    Comprar Ingresso
-                  </Button>
-                ) : (
-                  <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
-                    Participar Online
-                  </Button>
-                )}
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
