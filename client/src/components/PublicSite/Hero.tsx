@@ -1,123 +1,92 @@
 import { Button } from "@/components/ui/button";
-import { Users, BookOpen, MessageCircle, Sparkles, ChevronDown } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Play, Calendar, MapPin } from "lucide-react";
 
 export default function Hero() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
-  const handleLogin = () => {
-    window.location.href = "/api/login";
-  };
-
-
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden min-h-screen flex items-center justify-center"
-    >
-      {/* Animated Background */}
-      <div className="absolute inset-0 animate-gradient">
-        <div className="absolute inset-0 tech-grid opacity-30"></div>
-      </div>
-      
-      {/* Floating Particles */}
-      <div className="absolute inset-0">
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-2 h-2 bg-white/20 rounded-full animate-float"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 6}s`,
-              animationDuration: `${4 + Math.random() * 4}s`
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Main Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center parallax"
-        style={{
-          backgroundImage: "url('/bible-hero.png')",
-          filter: "brightness(0.4)"
-        }}
-      />
-      
-      {/* Glass overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/60"></div>
-      
-      <div className="relative container mx-auto px-4 text-center z-10 max-w-6xl">
-        {/* Logo Animation */}
-        <div className={`mb-8 ${isVisible ? 'animate-scale-in' : 'opacity-0'}`}>
-          <div className="inline-flex items-center justify-center w-24 h-24 rounded-full glass-effect animate-glow mb-6">
-            <img src="/abba-logo.png" alt="Abba International Church" className="w-16 h-16 object-cover rounded-full" />
-          </div>
+    <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      {/* Background Video/Image */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
+        <div className="absolute inset-0 bg-black/40"></div>
+        {/* Pattern overlay */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="h-full w-full bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[length:50px_50px]"></div>
         </div>
+      </div>
 
-        {/* Main Heading */}
-        <div className={`${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{animationDelay: '0.2s'}}>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 text-white leading-tight">
-            <span className="bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
-              Abba International
-            </span>
-            <br />
-            <span className="bg-gradient-to-r from-purple-200 via-pink-200 to-white bg-clip-text text-transparent">
+      {/* Content */}
+      <div className="relative container mx-auto px-4 text-center text-white">
+        <div className="max-w-4xl mx-auto">
+          {/* Logo */}
+          <div className="mb-8 animate-fade-in">
+            <img
+              src="/abba-logo.png"
+              alt="Abba International Church"
+              className="w-24 h-24 mx-auto rounded-full object-cover shadow-2xl border-4 border-white/20"
+            />
+          </div>
+
+          {/* Main Title */}
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 animate-slide-up">
+            <span className="block text-white">Abba International</span>
+            <span className="block bg-gradient-to-r from-blue-300 to-purple-300 bg-clip-text text-transparent">
               Church
             </span>
           </h1>
-        </div>
 
-        {/* Subtitle */}
-        <div className={`${isVisible ? 'animate-slide-up' : 'opacity-0'}`} style={{animationDelay: '0.4s'}}>
-          <p className="text-xl md:text-2xl lg:text-3xl mb-12 max-w-4xl mx-auto text-white/90 font-light leading-relaxed">
-            Divulgando a Bíblia Sagrada para
-            <span className="font-semibold text-white"> todos os povos </span>
-            através da fé e tecnologia
+          {/* Subtitle */}
+          <p className="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed animate-slide-up" style={{animationDelay: '0.2s'}}>
+            Divulgando a Bíblia Sagrada para todas as nações através da tecnologia e do amor de Cristo
           </p>
-        </div>
 
-        {/* Action Buttons */}
-        <div className={`flex flex-col sm:flex-row gap-6 justify-center items-center ${isVisible ? 'animate-slide-up' : 'opacity-0'}`} 
-             style={{animationDelay: '0.6s'}}>
-          <Button
-            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-            size="lg"
-            className="group bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white font-semibold px-12 py-4 text-xl rounded-2xl transition-all duration-300 hover:scale-105 hover:shadow-2xl"
-            data-testid="button-mission"
-          >
-            <BookOpen className="w-6 h-6 mr-3 group-hover:scale-110 transition-transform" />
-            Nossa Missão
-            <Sparkles className="w-5 h-5 ml-2 group-hover:rotate-12 transition-transform" />
-          </Button>
-          
-          <Button
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            variant="outline"
-            size="lg"
-            className="group bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 font-semibold px-12 py-4 text-xl rounded-2xl transition-all duration-300 hover:scale-105"
-            data-testid="button-contact"
-          >
-            <MessageCircle className="w-6 h-6 mr-3 group-hover:scale-110 transition-transform" />
-            Entre em Contato
-            <ChevronDown className="w-5 h-5 ml-2 group-hover:translate-y-1 transition-transform" />
-          </Button>
-        </div>
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center animate-slide-up" style={{animationDelay: '0.4s'}}>
+            <Button 
+              size="lg"
+              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 text-lg rounded-xl transition-all duration-300 hover:scale-105 shadow-xl"
+              onClick={() => window.location.href = '/sobre'}
+            >
+              <Play className="w-6 h-6 mr-3" />
+              Conheça Nossa História
+            </Button>
+            <Button 
+              variant="outline" 
+              size="lg"
+              className="border-2 border-white/80 text-white hover:bg-white hover:text-slate-900 px-8 py-4 text-lg rounded-xl transition-all duration-300 hover:scale-105 shadow-xl"
+              onClick={() => window.location.href = '/contato'}
+            >
+              <MapPin className="w-6 h-6 mr-3" />
+              Visite-nos
+            </Button>
+          </div>
 
-        {/* Scroll Indicator */}
-        <div className={`absolute bottom-8 left-1/2 transform -translate-x-1/2 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}
-             style={{animationDelay: '1s'}}>
-          <div className="flex flex-col items-center text-white/60">
-            <span className="text-sm mb-2 font-light">Role para explorar</span>
-            <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
-              <div className="w-1 h-3 bg-white/60 rounded-full animate-bounce mt-2"></div>
+          {/* Schedule Info */}
+          <div className="mt-12 p-6 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 max-w-2xl mx-auto animate-fade-in" style={{animationDelay: '0.6s'}}>
+            <div className="flex items-center justify-center mb-4">
+              <Calendar className="w-6 h-6 mr-3 text-blue-300" />
+              <h3 className="text-xl font-semibold text-white">Próximos Cultos</h3>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div className="text-center">
+                <div className="font-semibold text-blue-200">Domingo</div>
+                <div className="text-white/90">9:30am • 11:30am</div>
+              </div>
+              <div className="text-center">
+                <div className="font-semibold text-blue-200">Quarta-feira</div>
+                <div className="text-white/90">8:00pm</div>
+              </div>
+              <div className="text-center">
+                <div className="font-semibold text-blue-200">Sexta-feira</div>
+                <div className="text-white/90">8:30pm</div>
+              </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+          <div className="w-1 h-3 bg-white/70 rounded-full mt-2 animate-pulse"></div>
         </div>
       </div>
     </section>

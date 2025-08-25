@@ -1,78 +1,143 @@
-import { Heart, Sparkles, Globe } from "lucide-react";
+import { Heart, Facebook, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
+  const socialLinks = [
+    {
+      icon: Facebook,
+      url: "https://www.facebook.com/abbainternationalfl",
+      name: "Facebook",
+      color: "hover:text-blue-600"
+    },
+    {
+      icon: Instagram,
+      url: "https://www.instagram.com/abbaichurch",
+      name: "Instagram",
+      color: "hover:text-pink-500"
+    },
+    {
+      icon: Youtube,
+      url: "https://www.youtube.com/@abbainternationalchurch",
+      name: "YouTube",
+      color: "hover:text-red-600"
+    }
+  ];
+
+  const quickLinks = [
+    { label: "Sobre Nós", href: "/sobre" },
+    { label: "Programação", href: "/culto" },
+    { label: "Eventos", href: "/eventos" },
+    { label: "Galeria", href: "/galeria" },
+    { label: "Contato", href: "/contato" }
+  ];
+
   return (
-    <footer className="relative bg-gradient-to-br from-primary via-secondary to-accent text-white py-16 overflow-hidden">
-      {/* Animated Background */}
-      <div className="absolute inset-0 tech-grid opacity-10"></div>
-      
-      {/* Floating particles */}
-      <div className="absolute inset-0">
-        {[...Array(15)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-1 bg-white/30 rounded-full animate-float"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 8}s`,
-              animationDuration: `${6 + Math.random() * 4}s`
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="relative container mx-auto px-4">
-        <div className="text-center">
-          {/* Logo Section */}
-          <div className="animate-fade-in mb-8">
-            <div className="flex items-center justify-center space-x-4 mb-6">
-              <div className="w-16 h-16 rounded-2xl flex items-center justify-center overflow-hidden glass-effect border border-white/20 hover:scale-110 transition-transform duration-300 animate-glow">
-                <img src="/abba-logo.png" alt="Abba International Church" className="w-12 h-12 object-cover rounded-xl" />
-              </div>
+    <footer className="bg-slate-800 text-white">
+      <div className="container mx-auto px-4 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Church Info */}
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-4 mb-6">
+              <img
+                src="/abba-logo.png"
+                alt="Abba International Church"
+                className="w-16 h-16 rounded-full object-cover border-2 border-blue-400"
+              />
               <div>
-                <h3 className="text-2xl font-bold bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent">
-                  Abba International Church
-                </h3>
-                <p className="text-white/70 text-sm">Portal Digital Oficial</p>
+                <h3 className="text-2xl font-bold text-white">Abba International Church</h3>
+                <p className="text-blue-200">Divulgando a Bíblia Sagrada</p>
               </div>
+            </div>
+            <p className="text-slate-300 leading-relaxed mb-6">
+              Nossa missão é divulgar a Bíblia Sagrada para todas as nações, 
+              compartilhando a palavra de Deus através de conteúdo digital 
+              inspirador que toca corações e transforma vidas.
+            </p>
+            <div className="flex gap-4">
+              {socialLinks.map((social, index) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={index}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center text-slate-300 ${social.color} transition-all duration-300 hover:scale-110`}
+                    aria-label={social.name}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
-          {/* Mission Statement */}
-          <div className="animate-slide-up mb-8" style={{animationDelay: '0.2s'}}>
-            <p className="text-xl text-white/90 mb-6 max-w-2xl mx-auto leading-relaxed">
-              Divulgando a Bíblia Sagrada para todos os povos através da tecnologia moderna
-            </p>
-            
-            {/* Tech Features */}
-            <div className="flex flex-wrap justify-center gap-4 mb-8">
-              <div className="glass-effect rounded-xl px-4 py-2 border border-white/20 hover:border-white/40 transition-all duration-300">
-                <div className="flex items-center gap-2">
-                  <Globe className="w-4 h-4" />
-                  <span className="text-sm font-medium">Alcance Global</span>
-                </div>
+          {/* Quick Links */}
+          <div>
+            <h4 className="text-xl font-bold mb-6 text-white">Links Rápidos</h4>
+            <ul className="space-y-3">
+              {quickLinks.map((link, index) => (
+                <li key={index}>
+                  <a
+                    href={link.href}
+                    className="text-slate-300 hover:text-blue-400 transition-colors duration-300"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h4 className="text-xl font-bold mb-6 text-white">Contato</h4>
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-blue-400" />
+                <a href="mailto:contato@abbaichurch.com" className="text-slate-300 hover:text-blue-400 transition-colors">
+                  contato@abbaichurch.com
+                </a>
               </div>
-              <div className="glass-effect rounded-xl px-4 py-2 border border-white/20 hover:border-white/40 transition-all duration-300">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4" />
-                  <span className="text-sm font-medium">Tecnologia Avançada</span>
+              <div className="flex items-center gap-3">
+                <Phone className="w-5 h-5 text-blue-400" />
+                <span className="text-slate-300">Em breve</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <MapPin className="w-5 h-5 text-blue-400" />
+                <span className="text-slate-300">Em breve</span>
+              </div>
+            </div>
+
+            {/* Schedule */}
+            <div className="mt-8">
+              <h5 className="text-lg font-semibold mb-4 text-white">Programação</h5>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-slate-400">Domingo</span>
+                  <span className="text-slate-300">9:30am • 11:30am</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-400">Quarta-feira</span>
+                  <span className="text-slate-300">8:00pm</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-400">Sexta-feira</span>
+                  <span className="text-slate-300">8:30pm</span>
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Copyright */}
-          <div className="animate-fade-in border-t border-white/20 pt-8" style={{animationDelay: '0.4s'}}>
-            <div className="flex items-center justify-center gap-2 text-white/80">
-              <span>© 2025 by Abba International Church.</span>
-              <span>Desenvolvido com</span>
-              <Heart className="w-4 h-4 text-red-400 fill-current animate-pulse" />
-              <span>para a glória de Deus</span>
-            </div>
-            <p className="text-white/60 text-sm mt-2">
-              Todos os direitos reservados - Plataforma digital de evangelização
-            </p>
+        {/* Bottom Bar */}
+        <div className="border-t border-slate-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p className="text-slate-400 text-sm mb-4 md:mb-0">
+            © 2025 Abba International Church. Todos os direitos reservados.
+          </p>
+          <div className="flex items-center gap-2 text-slate-400 text-sm">
+            <span>Feito com</span>
+            <Heart className="w-4 h-4 text-red-500" />
+            <span>para a glória de Deus</span>
           </div>
         </div>
       </div>
