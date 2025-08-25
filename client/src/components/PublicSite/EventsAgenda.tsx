@@ -107,7 +107,7 @@ export default function EventsAgenda() {
                     Comprar Ingresso
                   </Button>
                 ) : (
-                  <Button variant="outline" className="w-full border-blue-200 text-blue-700 hover:bg-blue-50">
+                  <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
                     Participar Online
                   </Button>
                 )}

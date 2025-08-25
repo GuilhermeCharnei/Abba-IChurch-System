@@ -66,7 +66,7 @@ export default function NewsSection() {
                 
                 <Button 
                   variant="ghost" 
-                  className="p-0 h-auto text-blue-600 hover:text-blue-700 font-semibold"
+                  className="p-0 h-auto text-blue-600 hover:text-blue-800 font-semibold hover:bg-transparent"
                 >
                   Ler mais
                   <ArrowRight className="w-4 h-4 ml-2" />

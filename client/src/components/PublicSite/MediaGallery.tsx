@@ -109,7 +109,7 @@ export default function MediaGallery() {
               <p className="text-slate-600 mb-6">
                 Veja todas as fotos dos nossos eventos, cultos e atividades da comunidade.
               </p>
-              <Button variant="outline" className="border-blue-200 text-blue-700 hover:bg-blue-50">
+              <Button className="bg-blue-600 text-white hover:bg-blue-700">
                 Ver Todas as Fotos
               </Button>
             </div>

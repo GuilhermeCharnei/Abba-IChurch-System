@@ -47,8 +47,7 @@ export default function CallToAction() {
                 história e propósito
               </p>
               <Button 
-                variant="outline" 
-                className="w-full border-white/30 text-white hover:bg-white/10"
+                className="w-full bg-white/20 text-white border border-white/30 hover:bg-white/30 backdrop-blur-sm"
               >
                 Quem Somos
               </Button>

@@ -49,9 +49,8 @@ export default function Hero() {
               Assistir ao Vivo
             </Button>
             <Button 
-              variant="outline" 
               size="lg"
-              className="border-2 border-white/80 text-white hover:bg-white hover:text-slate-900 px-8 py-4 text-lg rounded-xl transition-all duration-300 hover:scale-105 shadow-xl"
+              className="bg-white/20 border-2 border-white/50 text-white hover:bg-white hover:text-slate-900 px-8 py-4 text-lg rounded-xl transition-all duration-300 hover:scale-105 shadow-xl backdrop-blur-sm"
               onClick={() => window.location.href = '/contato'}
             >
               <MapPin className="w-6 h-6 mr-3" />

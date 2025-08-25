@@ -48,11 +48,11 @@ export default function Header() {
               ))}
               <Button
                 onClick={handleLogin}
-                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-2 rounded-lg transition-all duration-300 hover:scale-105"
-                data-testid="button-area-restrita"
+                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-2 rounded-lg font-semibold"
+                data-testid="button-entrar"
               >
                 <Users className="w-4 h-4 mr-2" />
-                Área de Membros
+                ENTRAR
               </Button>
             </nav>
             
@@ -90,10 +90,10 @@ export default function Header() {
               <Button
                 onClick={handleLogin}
                 className="w-full bg-blue-600 hover:bg-blue-700 text-white mt-4"
-                data-testid="mobile-button-area-restrita"
+                data-testid="mobile-button-entrar"
               >
                 <Users className="w-4 h-4 mr-2" />
-                Área de Membros
+                ENTRAR
               </Button>
             </div>
           </div>
