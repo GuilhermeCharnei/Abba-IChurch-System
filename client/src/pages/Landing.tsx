@@ -1,5 +1,6 @@
 import Header from "@/components/PublicSite/Header";
 import Hero from "@/components/PublicSite/Hero";
+import About from "@/components/PublicSite/About";
 import Schedule from "@/components/PublicSite/Schedule";
 import Gallery from "@/components/PublicSite/Gallery";
 import Contact from "@/components/PublicSite/Contact";
@@ -19,18 +20,17 @@ export default function Landing() {
         <div className="relative container mx-auto px-4">
           <div className="text-center mb-16 animate-fade-in">
             <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-4">
-              Impacto Global
+              Nosso Alcance Digital
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Levando a Palavra de Deus para todos os cantos do mundo através da tecnologia
+              Compartilhando a Bíblia Sagrada através de tecnologia moderna
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               { number: "2100+", label: "Visualizações", icon: "👁️" },
               { number: "102", label: "Inscritos", icon: "👥" },
-              { number: "50+", label: "Vídeos", icon: "🎥" },
               { number: "10k+", label: "Pessoas Alcançadas", icon: "🌍" }
             ].map((stat, index) => (
               <div key={index} className="text-center animate-scale-in" style={{animationDelay: `${index * 0.1}s`}}>
@@ -49,6 +49,7 @@ export default function Landing() {
         </div>
       </section>
 
+      <About />
       <Schedule />
       <Gallery />
       <Contact />

@@ -23,7 +23,7 @@ export default function Schedule() {
   const events = [
     {
       day: "Domingo",
-      time: "09:30 e 11:30",
+      time: "9:30am e 11:30am",
       title: "Culto da Família",
       description: "Momentos especiais de adoração e pregação da Palavra",
       icon: Calendar,
@@ -31,7 +31,7 @@ export default function Schedule() {
     },
     {
       day: "Quarta-feira", 
-      time: "20:00",
+      time: "8:00pm",
       title: "Culto da Palavra",
       description: "Estudo bíblico aprofundado e ensinamento",
       icon: BookOpen,
@@ -39,7 +39,7 @@ export default function Schedule() {
     },
     {
       day: "Sexta-feira",
-      time: "20:30", 
+      time: "8:30pm", 
       title: "Culto dos Jovens",
       description: "Encontro dinâmico com adoração contemporânea",
       icon: Users,

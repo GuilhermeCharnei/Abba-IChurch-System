@@ -75,7 +75,7 @@ export default function Hero() {
             </span>
             <br />
             <span className="text-white/90 text-4xl md:text-5xl lg:text-6xl">
-              para todos os povos
+              para todos
             </span>
           </h1>
         </div>
@@ -83,9 +83,9 @@ export default function Hero() {
         {/* Subtitle */}
         <div className={`${isVisible ? 'animate-slide-up' : 'opacity-0'}`} style={{animationDelay: '0.4s'}}>
           <p className="text-xl md:text-2xl lg:text-3xl mb-12 max-w-4xl mx-auto text-white/90 font-light leading-relaxed">
-            Um canal dedicado a compartilhar a mensagem de
-            <span className="font-semibold text-white"> amor e esperança </span>
-            através da Palavra de Deus
+            Um canal no YouTube para
+            <span className="font-semibold text-white"> compartilhar a palavra de Deus </span>
+            com todos os povos
           </p>
         </div>
 
