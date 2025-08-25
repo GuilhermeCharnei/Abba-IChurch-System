@@ -35,7 +35,7 @@ export default function Hero() {
 
           {/* Subtitle */}
           <p className="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed animate-slide-up" style={{animationDelay: '0.2s'}}>
-            Divulgando a Bíblia Sagrada para todas as nações através da tecnologia e do amor de Cristo
+            Uma igreja que te acompanha onde quer que você esteja. Participe dos nossos cultos presenciais ou assista às transmissões ao vivo
           </p>
 
           {/* CTA Buttons */}
@@ -46,7 +46,7 @@ export default function Hero() {
               onClick={() => window.location.href = '/sobre'}
             >
               <Play className="w-6 h-6 mr-3" />
-              Conheça Nossa História
+              Assistir ao Vivo
             </Button>
             <Button 
               variant="outline" 
@@ -55,7 +55,7 @@ export default function Hero() {
               onClick={() => window.location.href = '/contato'}
             >
               <MapPin className="w-6 h-6 mr-3" />
-              Visite-nos
+              Fazer Pedido de Oração
             </Button>
           </div>
 
@@ -63,20 +63,23 @@ export default function Hero() {
           <div className="mt-12 p-6 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 max-w-2xl mx-auto animate-fade-in" style={{animationDelay: '0.6s'}}>
             <div className="flex items-center justify-center mb-4">
               <Calendar className="w-6 h-6 mr-3 text-blue-300" />
-              <h3 className="text-xl font-semibold text-white">Próximos Cultos</h3>
+              <h3 className="text-xl font-semibold text-white">Programação de Cultos</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <div className="text-center">
                 <div className="font-semibold text-blue-200">Domingo</div>
-                <div className="text-white/90">9:30am • 11:30am</div>
+                <div className="text-white/90">Culto da Família</div>
+                <div className="text-blue-100 text-xs">10:30 - 12:45</div>
               </div>
               <div className="text-center">
                 <div className="font-semibold text-blue-200">Quarta-feira</div>
-                <div className="text-white/90">8:00pm</div>
+                <div className="text-white/90">Culto do Clamor</div>
+                <div className="text-blue-100 text-xs">19:30 - 21:00</div>
               </div>
               <div className="text-center">
                 <div className="font-semibold text-blue-200">Sexta-feira</div>
-                <div className="text-white/90">8:30pm</div>
+                <div className="text-white/90">Culto do Propósito</div>
+                <div className="text-blue-100 text-xs">20:00 - 21:30</div>
               </div>
             </div>
           </div>

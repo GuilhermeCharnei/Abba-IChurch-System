@@ -14,8 +14,8 @@ export default function ChurchHistory() {
               Nossa História
             </h2>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-              Conheça a trajetória da Abba International Church e nossa missão de 
-              divulgar a Bíblia Sagrada para todas as nações
+              Uma igreja que te acompanha onde quer que você esteja, oferecendo transmissões ao vivo, 
+              app móvel e uma comunidade digital conectada pela fé
             </p>
           </div>
 
@@ -30,9 +30,9 @@ export default function ChurchHistory() {
                   <h3 className="text-2xl font-bold text-slate-800">Nossa Missão</h3>
                 </div>
                 <p className="text-slate-700 leading-relaxed text-lg mb-6">
-                  Divulgar a Bíblia Sagrada para todas as nações, compartilhando a palavra de Deus 
-                  através de conteúdo digital inspirador que toca corações e transforma vidas ao 
-                  redor do mundo.
+                  Ser uma igreja que acompanha você onde quer que esteja, oferecendo transmissões ao vivo 
+                  dos nossos cultos, app móvel completo e uma comunidade digital onde todos podem 
+                  participar, orar juntos e crescer na fé.
                 </p>
                 <p className="text-slate-600 leading-relaxed">
                   Utilizamos a tecnologia moderna para levar a mensagem do Evangelho a pessoas 
@@ -49,9 +49,9 @@ export default function ChurchHistory() {
                   <h3 className="text-2xl font-bold text-slate-800">Nossa Visão</h3>
                 </div>
                 <p className="text-slate-700 leading-relaxed text-lg">
-                  Ser uma referência global na divulgação da Bíblia Sagrada, utilizando a 
-                  tecnologia para alcançar corações em todas as nações e idiomas, promovendo 
-                  a transformação através da Palavra de Deus.
+                  Conectar pessoas de todas as partes do mundo através da tecnologia, oferecendo 
+                  uma experiência de igreja completa e acessível, onde todos possam participar 
+                  dos cultos, orar juntos e viver em comunidade, independente da localização.
                 </p>
               </div>
             </div>
@@ -68,10 +68,10 @@ export default function ChurchHistory() {
                     <BookOpen className="w-6 h-6 text-blue-600" />
                   </div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-800 mb-2">Conteúdo Inspirador</h4>
+                    <h4 className="text-xl font-bold text-slate-800 mb-2">Transmissões ao Vivo</h4>
                     <p className="text-slate-600 leading-relaxed">
-                      Criamos vídeos e materiais que trazem ensinamentos profundos e reflexões 
-                      sobre a Bíblia Sagrada, tocando corações e transformando vidas.
+                      Oferecemos transmissões ao vivo de todos os nossos cultos, permitindo que você 
+                      participe onde quer que esteja, conectando pessoas do mundo todo.
                     </p>
                   </div>
                 </div>
@@ -81,10 +81,10 @@ export default function ChurchHistory() {
                     <Globe className="w-6 h-6 text-purple-600" />
                   </div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-800 mb-2">Alcance Global</h4>
+                    <h4 className="text-xl font-bold text-slate-800 mb-2">App Móvel Completo</h4>
                     <p className="text-slate-600 leading-relaxed">
-                      Facilitamos o acesso à Palavra de Deus para todos os públicos e culturas, 
-                      quebrando barreiras geográficas e linguísticas.
+                      Nosso aplicativo móvel oferece acesso completo aos cultos, muro de oração 
+                      e agenda, disponível para iOS e Android.
                     </p>
                   </div>
                 </div>
@@ -94,10 +94,10 @@ export default function ChurchHistory() {
                     <Users className="w-6 h-6 text-pink-600" />
                   </div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-800 mb-2">Comunidade de Fé</h4>
+                    <h4 className="text-xl font-bold text-slate-800 mb-2">Comunidade Digital</h4>
                     <p className="text-slate-600 leading-relaxed">
-                      Conectamos pessoas que compartilham o amor pela Bíblia Sagrada, 
-                      criando uma família global unida pela fé.
+                      Conectamos pessoas através do muro de oração digital, criando uma 
+                      comunidade global onde todos podem orar juntos e se apoiar mutuamente.
                     </p>
                   </div>
                 </div>

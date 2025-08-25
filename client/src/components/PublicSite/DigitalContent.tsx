@@ -12,7 +12,7 @@ export default function DigitalContent() {
               Conteúdo Digital
             </h2>
             <p className="text-xl text-blue-100 max-w-3xl mx-auto">
-              Acesse nossas mensagens e conteúdo inspirador através de nossas plataformas digitais
+              Acesse nossas transmissões ao vivo, baixe nosso app e faça parte da nossa comunidade digital onde quer que você esteja
             </p>
           </div>
 
@@ -29,8 +29,8 @@ export default function DigitalContent() {
                 </div>
               </div>
               <p className="text-blue-100 mb-6 leading-relaxed">
-                Acompanhe nossas transmissões ao vivo, mensagens e conteúdo especial no nosso canal do YouTube.
-                Mais de 2100 visualizações e crescendo!
+                Assista aos nossos cultos ao vivo direto pelo YouTube. Transmitimos todos os cultos: Culto da Família (Domingos), 
+                Culto do Clamor (Quartas) e Culto do Propósito (Sextas).
               </p>
               <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="text-center">

@@ -15,8 +15,8 @@ export default function NewcomerSection() {
               Seja Bem-vindo!
             </h2>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-              Se você é novo por aqui, queremos conhecê-lo! Descubra seus primeiros passos 
-              conosco e faça parte da nossa família de fé.
+              Faça parte de uma igreja que te acompanha onde quer que você esteja! Participe dos nossos cultos presenciais 
+              ou assista às transmissões ao vivo através do nosso app ou site.
             </p>
           </div>
 
@@ -34,8 +34,8 @@ export default function NewcomerSection() {
                       <span className="text-blue-600 font-bold text-sm">1</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-800 mb-2">Visite nossos Cultos</h4>
-                      <p className="text-slate-600">Participe de nossos cultos de domingo e conheça nossa comunidade acolhedora.</p>
+                      <h4 className="font-semibold text-slate-800 mb-2">Assista aos Cultos ao Vivo</h4>
+                      <p className="text-slate-600">Domingo: Culto da Família (10:30-12:45), Quarta: Culto do Clamor (19:30-21:00), Sexta: Culto do Propósito (20:00-21:30)</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -43,8 +43,8 @@ export default function NewcomerSection() {
                       <span className="text-blue-600 font-bold text-sm">2</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-800 mb-2">Conheça nossa História</h4>
-                      <p className="text-slate-600">Entenda nossa missão de divulgar a Bíblia Sagrada para todas as nações.</p>
+                      <h4 className="font-semibold text-slate-800 mb-2">Baixe Nosso App</h4>
+                      <p className="text-slate-600">Tenha acesso completo aos cultos, muro de oração e conteúdo diretamente no seu celular. Disponível para iOS e Android.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -52,8 +52,8 @@ export default function NewcomerSection() {
                       <span className="text-blue-600 font-bold text-sm">3</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-800 mb-2">Entre em Contato</h4>
-                      <p className="text-slate-600">Fale conosco e tire suas dúvidas. Estamos aqui para ajudá-lo em sua jornada espiritual.</p>
+                      <h4 className="font-semibold text-slate-800 mb-2">Faça um Pedido de Oração</h4>
+                      <p className="text-slate-600">Compartilhe seus pedidos no nosso muro de oração e ore pelos pedidos de outros irmãos.</p>
                     </div>
                   </div>
                 </div>
@@ -64,7 +64,7 @@ export default function NewcomerSection() {
                     onClick={() => window.location.href = '/sobre'}
                   >
                     <BookOpen className="w-5 h-5 mr-2" />
-                    Conheça Nossa História
+                    Ver Transmissões ao Vivo
                   </Button>
                   <Button 
                     variant="outline" 
@@ -73,7 +73,7 @@ export default function NewcomerSection() {
                     onClick={() => window.location.href = '/contato'}
                   >
                     <Users className="w-5 h-5 mr-2" />
-                    Fale Conosco
+                    Acessar Muro de Oração
                   </Button>
                 </div>
               </div>
