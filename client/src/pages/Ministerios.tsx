@@ -34,32 +34,6 @@ export default function Ministerios() {
     };
   });
 
-  const gruposCelulas = [
-    {
-      nome: "Célula Centro",
-      lider: "Pr. João Silva",
-      endereco: "Rua das Flores, 123 - Centro",
-      dia: "Quarta-feira",
-      horario: "19:30h",
-      contato: "(11) 98765-4321"
-    },
-    {
-      nome: "Célula Zona Norte",
-      lider: "Líder Maria Santos",
-      endereco: "Av. Paulista, 456 - Zona Norte",
-      dia: "Sábado",
-      horario: "19:00h",
-      contato: "(11) 91234-5678"
-    },
-    {
-      nome: "Célula Online",
-      lider: "Líder Pedro Costa",
-      endereco: "Plataforma Digital",
-      dia: "Sexta-feira",
-      horario: "20:00h",
-      contato: "online@abbaichurch.com"
-    }
-  ];
 
   // Loading state
   if (isLoading) {
@@ -202,58 +176,6 @@ export default function Ministerios() {
         </div>
       </section>
 
-      {/* Grupos de Células */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
-                Grupos de Crescimento
-              </h2>
-              <p className="text-xl text-slate-600">
-                Participe de um dos nossos grupos e cresça na fé junto com outros irmãos
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-              {gruposCelulas.map((grupo, index) => (
-                <div key={index} className="bg-gradient-to-br from-slate-50 to-blue-50 rounded-2xl p-6 border border-slate-200">
-                  <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mb-4">
-                    <Users className="w-6 h-6 text-white" />
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-800 mb-2">
-                    {grupo.nome}
-                  </h3>
-                  <div className="space-y-2 text-sm text-slate-600 mb-4">
-                    <div className="flex items-center">
-                      <Users className="w-4 h-4 mr-2 text-blue-600" />
-                      {grupo.lider}
-                    </div>
-                    <div className="flex items-center">
-                      <MapPin className="w-4 h-4 mr-2 text-blue-600" />
-                      {grupo.endereco}
-                    </div>
-                    <div className="flex items-center">
-                      <Calendar className="w-4 h-4 mr-2 text-blue-600" />
-                      {grupo.dia} às {grupo.horario}
-                    </div>
-                  </div>
-                  <div className="text-sm font-medium text-blue-600">
-                    {grupo.contato}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="text-center">
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3">
-                Participar de um Grupo
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Call to Action */}
       <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-700 text-white">

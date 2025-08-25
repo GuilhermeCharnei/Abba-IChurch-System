@@ -2,7 +2,9 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { ministries, insertMinistrySchema } from "@shared/schema";
+import { ministries, insertMinistrySchema, news, type News, type InsertNews } from "@shared/schema";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 // TODO: Enable object storage when dependencies are available
@@ -448,6 +450,125 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching all ministries:", error);
       res.status(500).json({ message: "Failed to fetch ministries" });
+    }
+  });
+
+  // News and Announcements validation schema
+  const insertNewsSchema = createInsertSchema(news, {
+    title: z.string().min(1, "Título é obrigatório"),
+    content: z.string().min(1, "Conteúdo é obrigatório"),
+    type: z.enum(["news", "announcement"], { required_error: "Tipo é obrigatório" }),
+  }).omit({
+    id: true,
+    authorId: true,
+    createdAt: true,
+    updatedAt: true,
+    publishedAt: true,
+  });
+
+  // Get all news and announcements (public)
+  app.get('/api/news', async (req, res) => {
+    try {
+      const allNews = await db
+        .select({
+          id: news.id,
+          title: news.title,
+          content: news.content,
+          type: news.type,
+          isActive: news.isActive,
+          publishedAt: news.publishedAt,
+        })
+        .from(news)
+        .where(eq(news.isActive, true))
+        .orderBy(news.publishedAt);
+      
+      res.json(allNews);
+    } catch (error) {
+      console.error("Error fetching news:", error);
+      res.status(500).json({ message: "Failed to fetch news" });
+    }
+  });
+
+  // Create news/announcement (leaders only)
+  app.post('/api/news', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied. Admin or leader role required." });
+      }
+
+      const validatedData = insertNewsSchema.parse(req.body);
+      const [newNews] = await db
+        .insert(news)
+        .values({
+          ...validatedData,
+          authorId: user.id,
+        })
+        .returning();
+
+      res.status(201).json(newNews);
+    } catch (error) {
+      console.error("Error creating news:", error);
+      if (error.name === 'ZodError') {
+        return res.status(400).json({ message: "Invalid data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Failed to create news" });
+    }
+  });
+
+  // Update news/announcement (leaders only)
+  app.put('/api/news/:id', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied. Admin or leader role required." });
+      }
+
+      const validatedData = insertNewsSchema.parse(req.body);
+      const [updatedNews] = await db
+        .update(news)
+        .set({
+          ...validatedData,
+          updatedAt: new Date(),
+        })
+        .where(eq(news.id, req.params.id))
+        .returning();
+
+      if (!updatedNews) {
+        return res.status(404).json({ message: "News not found" });
+      }
+
+      res.json(updatedNews);
+    } catch (error) {
+      console.error("Error updating news:", error);
+      if (error.name === 'ZodError') {
+        return res.status(400).json({ message: "Invalid data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Failed to update news" });
+    }
+  });
+
+  // Delete news/announcement (leaders only)
+  app.delete('/api/news/:id', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied. Admin or leader role required." });
+      }
+
+      const [deletedNews] = await db
+        .delete(news)
+        .where(eq(news.id, req.params.id))
+        .returning();
+
+      if (!deletedNews) {
+        return res.status(404).json({ message: "News not found" });
+      }
+
+      res.json({ message: "News deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting news:", error);
+      res.status(500).json({ message: "Failed to delete news" });
     }
   });
 

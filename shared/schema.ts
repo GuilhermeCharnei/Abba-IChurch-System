@@ -203,6 +203,7 @@ export const usersRelations = relations(users, ({ many, one }) => ({
   uploadedMedia: many(mediaItems),
   createdAlbums: many(mediaAlbums),
   createdAnnouncements: many(announcements),
+  createdNews: many(news),
 }));
 
 export const groupsRelations = relations(groups, ({ one, many }) => ({
@@ -349,6 +350,43 @@ export const insertSystemSettingSchema = createInsertSchema(systemSettings).omit
 // Type exports
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
+
+// News and Announcements table
+export const news = pgTable("news", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: varchar("title").notNull(),
+  content: text("content").notNull(),
+  type: varchar("type", { enum: ["news", "announcement"] }).notNull(),
+  authorId: varchar("author_id").references(() => users.id).notNull(),
+  isActive: boolean("is_active").default(true),
+  publishedAt: timestamp("published_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// News relations  
+export const newsRelations = relations(news, ({ one }) => ({
+  author: one(users, {
+    fields: [news.authorId],
+    references: [users.id],
+  }),
+}));
+
+// News insert schema
+export const insertNewsSchema = createInsertSchema(news, {
+  title: z.string().min(1, "Título é obrigatório"),
+  content: z.string().min(1, "Conteúdo é obrigatório"),
+  type: z.enum(["news", "announcement"], { required_error: "Tipo é obrigatório" }),
+}).omit({
+  id: true,
+  authorId: true,
+  createdAt: true,
+  updatedAt: true,
+  publishedAt: true,
+});
+
+export type News = typeof news.$inferSelect;
+export type InsertNews = typeof news.$inferInsert;
 
 // Ministries table
 export const ministries = pgTable("ministries", {

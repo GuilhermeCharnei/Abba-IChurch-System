@@ -47,8 +47,7 @@ export default function About() {
               Conheça a Abba International Church
             </h1>
             <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-              Um canal dedicado a compartilhar a Bíblia Sagrada com todos os povos, 
-              promovendo a mensagem de amor e esperança através da tecnologia moderna
+              Uma Igreja estabelecida por Deus e que possui uma visão norteada pelo modelo eclesiástico bíblico, através do ensino da Palavra de Deus, trazendo no seu fundamento uma visão evangelística em cumprimento ao mandamento de Jesus.
             </p>
           </div>
 
@@ -64,8 +63,12 @@ export default function About() {
                   <h2 className="text-2xl font-bold text-foreground">Nossa Missão</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed text-lg">
-                  Divulgar a Bíblia Sagrada para todas as nações, compartilhando a palavra de Deus 
-                  através de conteúdo digital inspirador que toca corações e transforma vidas ao redor do mundo.
+                  "Alcançar o mundo para Cristo, uma pessoa de cada vez."
+                </p>
+                <p className="text-muted-foreground leading-relaxed mt-4">
+                  Esta é a nossa declaração e a vontade de Deus quando estabeleceu: que cada membro, depois de 
+                  firmado na Palavra, possa trabalhar e ajudar outros a fazer parte desse propósito. Alcançar vidas 
+                  na presença de Deus, requer algo muito especial de nós: o AMOR.
                 </p>
               </div>
 
@@ -74,7 +77,7 @@ export default function About() {
                   <div className="w-12 h-12 bg-gradient-to-r from-secondary to-primary rounded-xl flex items-center justify-center">
                     <Globe className="w-6 h-6 text-white" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">Nossa Visão</h2>
+                  <h2 className="text-2xl font-bold text-foreground">Nosso Propósito</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed text-lg">
                   Ser uma referência global na divulgação da Bíblia Sagrada, utilizando a tecnologia 
