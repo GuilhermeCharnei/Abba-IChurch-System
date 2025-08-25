@@ -5,6 +5,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Landing from "@/pages/Landing";
+import About from "@/pages/About";
+import PhotoGallery from "@/pages/PhotoGallery";
+import Worship from "@/pages/Worship";
+import Events from "@/pages/Events";
+import Contact from "@/pages/Contact";
 import Dashboard from "@/pages/Dashboard";
 import Checkout from "@/pages/checkout";
 import NotFound from "@/pages/not-found";
@@ -28,6 +33,11 @@ function Router() {
       {!isAuthenticated ? (
         <>
           <Route path="/" component={Landing} />
+          <Route path="/sobre" component={About} />
+          <Route path="/galeria" component={PhotoGallery} />
+          <Route path="/culto" component={Worship} />
+          <Route path="/eventos" component={Events} />
+          <Route path="/contato" component={Contact} />
           <Route path="/checkout/:eventId" component={Checkout} />
         </>
       ) : (
