@@ -2,6 +2,9 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { ministries, insertMinistrySchema } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 // TODO: Enable object storage when dependencies are available
 // import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
 // import { ObjectPermission } from "./objectAcl";
@@ -413,6 +416,293 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error updating settings:", error);
       res.status(500).json({ message: "Failed to update settings" });
+    }
+  });
+
+  // Ministry management routes
+  // Get all ministries
+  app.get('/api/ministries', async (req, res) => {
+    try {
+      const activeMinistries = await db
+        .select()
+        .from(ministries)
+        .where(eq(ministries.isActive, true));
+      
+      res.json(activeMinistries);
+    } catch (error) {
+      console.error("Error fetching ministries:", error);
+      res.status(500).json({ message: "Failed to fetch ministries" });
+    }
+  });
+
+  // Get all ministries (admin only - includes inactive)
+  app.get('/api/admin/ministries', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied. Admin or leader role required." });
+      }
+
+      const allMinistries = await db.select().from(ministries);
+      res.json(allMinistries);
+    } catch (error) {
+      console.error("Error fetching all ministries:", error);
+      res.status(500).json({ message: "Failed to fetch ministries" });
+    }
+  });
+
+  // Seed initial ministries (temporary route)
+  app.post('/api/seed-ministries', async (req, res) => {
+    try {
+      const initialMinistries = [
+        {
+          title: "Abba Christian Academy",
+          description: "Academia cristã com ensino bíblico e formação educacional",
+          coordinator: "Pr. Eduardo Ladoano",
+          contact: "",
+          category: "Educação",
+          icon: "BookOpen"
+        },
+        {
+          title: "Ação Social",
+          description: "Ministério dedicado ao apoio e assistência às famílias necessitadas",
+          coordinator: "Priscila",
+          contact: "Contato pendente",
+          category: "Social",
+          icon: "Heart"
+        },
+        {
+          title: "Batismo",
+          description: "Preparação e realização dos batismos na igreja",
+          coordinator: "Gustavo",
+          contact: "gustavobatista@hotmail.com | (857) 399-1371",
+          category: "Cerimônias",
+          icon: "Users"
+        },
+        {
+          title: "Casais",
+          description: "Ministério familiar com foco no fortalecimento dos relacionamentos matrimoniais",
+          coordinator: "Pr. Eduardo Ramos e Pra. Renata",
+          contact: "eduardoramos@gmail.com | (571) 338-7075",
+          category: "Familiar",
+          icon: "Heart"
+        },
+        {
+          title: "Consolidação",
+          description: "Ministério de acompanhamento e integração de novos convertidos",
+          coordinator: "Pr. Eberval",
+          contact: "ebervalma@hotmail.com | (571) 338-7075",
+          category: "Discipulado",
+          icon: "Users"
+        },
+        {
+          title: "Crianças",
+          description: "Ministério infantil com ensino bíblico adaptado para crianças",
+          coordinator: "Marta e Ricardo Martins",
+          contact: "martarmg@gmail.com | (561) 674-5596",
+          category: "Faixa Etária",
+          icon: "Heart"
+        },
+        {
+          title: "Diáconos",
+          description: "Ministério de serviço e apoio às atividades da igreja",
+          coordinator: "Leonardo e Juliana",
+          contact: "",
+          category: "Liderança",
+          icon: "Users"
+        },
+        {
+          title: "Diretor de Música e Arte",
+          description: "Coordenação musical e artística dos cultos e eventos",
+          coordinator: "Gilmar",
+          contact: "gilmarsemama@gmail.com | (561) 523-9905",
+          category: "Arte",
+          icon: "Music"
+        },
+        {
+          title: "Evangelismo e Discipulado",
+          description: "Ministério focado na evangelização e crescimento espiritual",
+          coordinator: "Pastor José Soares",
+          contact: "bostonjsl@hotmail.com | (617) 606-2916",
+          category: "Evangelismo",
+          icon: "Users"
+        },
+        {
+          title: "Homens",
+          description: "Ministério masculino com foco no crescimento espiritual dos homens",
+          coordinator: "Pr. Rúben",
+          contact: "nossacasita2@hotmail.com | (954) 663-7690",
+          category: "Específico",
+          icon: "Users"
+        },
+        {
+          title: "Jovens",
+          description: "Ministério jovem com atividades e discipulado específico para adolescentes e jovens",
+          coordinator: "Judson",
+          contact: "Judsonmt@yahoo.com.br | (516) 263-4878",
+          category: "Faixa Etária",
+          icon: "Users"
+        },
+        {
+          title: "Junta Diaconal e Recepção",
+          description: "Recepção e acolhimento dos membros e visitantes",
+          coordinator: "Pr. Paulo e Carla",
+          contact: "wanessalula@hotmail.com | (781) 521-2171",
+          category: "Acolhimento",
+          icon: "Heart"
+        },
+        {
+          title: "Mídia Social e Fotografia",
+          description: "Gestão das redes sociais, comunicação digital e registro fotográfico dos eventos",
+          coordinator: "Zal e Patrícia",
+          contact: "zal_dantas28@hotmail.com | (561)350-2372 / patriciafarina@live.com | (954) 734-3427",
+          category: "Comunicação",
+          icon: "Globe"
+        },
+        {
+          title: "Missões",
+          description: "Ministério missionário para alcançar outras nações",
+          coordinator: "Pr. Clésio e Vânia",
+          contact: "cleciocosta57@yahoo.com.br | (781) 710-9795",
+          category: "Missões",
+          icon: "Globe"
+        },
+        {
+          title: "Mulheres",
+          description: "Ministério feminino com foco no crescimento espiritual das mulheres",
+          coordinator: "Pra. Gisele",
+          contact: "giseleoliveira@hotmail.com | (857) 888-5814",
+          category: "Específico",
+          icon: "Heart"
+        },
+        {
+          title: "Oração e Intercessão",
+          description: "Ministério de oração e intercessão pela igreja e pela comunidade",
+          coordinator: "Pr. Jeozadaque e Pra. Rose",
+          contact: "jeozadaquerj@gmail.com | (561) 257-7663",
+          category: "Oração",
+          icon: "Heart"
+        },
+        {
+          title: "Produção Audiovisual",
+          description: "Produção de conteúdo audiovisual para transmissões e eventos",
+          coordinator: "Coordenação pendente",
+          contact: "Em processo de definição",
+          category: "Mídia",
+          icon: "Video"
+        },
+        {
+          title: "Teatro",
+          description: "Ministério de artes cênicas e apresentações teatrais",
+          coordinator: "Kathleen Benevides",
+          contact: "kathleenbb@hotmail.com | (954) 829-6058",
+          category: "Arte",
+          icon: "Users"
+        }
+      ];
+
+      // Insert all ministries
+      const insertedMinistries = await db
+        .insert(ministries)
+        .values(initialMinistries)
+        .returning();
+
+      res.status(201).json({
+        message: `${insertedMinistries.length} ministérios inseridos com sucesso!`,
+        ministries: insertedMinistries
+      });
+    } catch (error) {
+      console.error("Error seeding ministries:", error);
+      res.status(500).json({ message: "Failed to seed ministries" });
+    }
+  });
+
+  // Create new ministry
+  app.post('/api/ministries', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied. Admin or leader role required." });
+      }
+
+      const validatedData = insertMinistrySchema.parse(req.body);
+      
+      const [newMinistry] = await db
+        .insert(ministries)
+        .values(validatedData)
+        .returning();
+      
+      res.status(201).json(newMinistry);
+    } catch (error: any) {
+      console.error("Error creating ministry:", error);
+      if (error.name === 'ZodError') {
+        return res.status(400).json({ 
+          message: "Dados inválidos", 
+          errors: error.errors 
+        });
+      }
+      res.status(500).json({ message: "Failed to create ministry" });
+    }
+  });
+
+  // Update ministry
+  app.put('/api/ministries/:id', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied. Admin or leader role required." });
+      }
+
+      const { id } = req.params;
+      const validatedData = insertMinistrySchema.parse(req.body);
+      
+      const [updatedMinistry] = await db
+        .update(ministries)
+        .set({ ...validatedData, updatedAt: new Date() })
+        .where(eq(ministries.id, id))
+        .returning();
+      
+      if (!updatedMinistry) {
+        return res.status(404).json({ message: "Ministry not found" });
+      }
+      
+      res.json(updatedMinistry);
+    } catch (error: any) {
+      console.error("Error updating ministry:", error);
+      if (error.name === 'ZodError') {
+        return res.status(400).json({ 
+          message: "Dados inválidos", 
+          errors: error.errors 
+        });
+      }
+      res.status(500).json({ message: "Failed to update ministry" });
+    }
+  });
+
+  // Delete ministry (soft delete)
+  app.delete('/api/ministries/:id', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (user?.role !== 'admin') {
+        return res.status(403).json({ message: "Access denied. Admin role required." });
+      }
+
+      const { id } = req.params;
+      
+      const [deletedMinistry] = await db
+        .update(ministries)
+        .set({ isActive: false, updatedAt: new Date() })
+        .where(eq(ministries.id, id))
+        .returning();
+      
+      if (!deletedMinistry) {
+        return res.status(404).json({ message: "Ministry not found" });
+      }
+      
+      res.json({ message: "Ministry deactivated successfully" });
+    } catch (error) {
+      console.error("Error deleting ministry:", error);
+      res.status(500).json({ message: "Failed to delete ministry" });
     }
   });
 

@@ -349,6 +349,37 @@ export const insertSystemSettingSchema = createInsertSchema(systemSettings).omit
 // Type exports
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
+
+// Ministries table
+export const ministries = pgTable("ministries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: varchar("title").notNull(),
+  description: varchar("description").notNull(),
+  coordinator: varchar("coordinator").notNull(),
+  contact: varchar("contact"),
+  category: varchar("category").notNull(),
+  icon: varchar("icon").notNull().default("Users"),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Zod schemas for form validation
+export const insertMinistrySchema = createInsertSchema(ministries, {
+  title: z.string().min(1, "Título é obrigatório"),
+  description: z.string().min(1, "Descrição é obrigatória"), 
+  coordinator: z.string().min(1, "Coordenador é obrigatório"),
+  category: z.string().min(1, "Categoria é obrigatória"),
+  contact: z.string().optional(),
+  icon: z.string().default("Users"),
+}).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertMinistry = typeof ministries.$inferInsert;
+export type Ministry = typeof ministries.$inferSelect;
 export type Group = typeof groups.$inferSelect;
 export type InsertGroup = z.infer<typeof insertGroupSchema>;
 export type Transaction = typeof transactions.$inferSelect;

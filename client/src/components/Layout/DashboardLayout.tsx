@@ -15,7 +15,8 @@ import {
   Image,
   Bell,
   LogOut,
-  Settings
+  Settings,
+  Heart
 } from "lucide-react";
 
 interface DashboardLayoutProps {
@@ -27,6 +28,7 @@ const navigationItems = [
   { id: "overview", label: "Visão Geral", icon: BarChart3, path: "/dashboard/overview" },
   { id: "members", label: "Membros", icon: Users, path: "/dashboard/members" },
   { id: "groups", label: "Grupos", icon: UserCheck, path: "/dashboard/groups" },
+  { id: "ministries", label: "Ministérios", icon: Heart, path: "/dashboard/ministries" },
   { id: "financial", label: "Financeiro", icon: DollarSign, path: "/dashboard/financial" },
   { id: "events", label: "Eventos", icon: Calendar, path: "/dashboard/events" },
   { id: "tickets", label: "Ingressos", icon: Ticket, path: "/dashboard/tickets" },
@@ -40,6 +42,7 @@ const getTitleForSection = (section: string) => {
     overview: "Visão Geral",
     members: "Gestão de Membros",
     groups: "Grupos e Células",
+    ministries: "Gestão de Ministérios",
     financial: "Gestão Financeira",
     events: "Eventos e Agenda",
     tickets: "Sistema de Ingressos",

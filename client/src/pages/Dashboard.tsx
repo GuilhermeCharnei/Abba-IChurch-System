@@ -9,6 +9,7 @@ import Tickets from "@/components/Dashboard/Tickets";
 import Teaching from "@/components/Dashboard/Teaching";
 import Media from "@/components/Dashboard/Media";
 import Settings from "@/components/Dashboard/Settings";
+import MinistryManagement from "@/components/admin/MinistryManagement";
 
 export default function Dashboard() {
   const { section } = useParams<{ section?: string }>();
@@ -32,6 +33,8 @@ export default function Dashboard() {
         return <Teaching />;
       case "media":
         return <Media />;
+      case "ministries":
+        return <MinistryManagement />;
       case "settings":
         return <Settings />;
       default:
