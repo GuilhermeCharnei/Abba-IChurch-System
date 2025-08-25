@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Users } from "lucide-react";
+import { Menu, X, Users, ChevronDown } from "lucide-react";
 import { Link, useLocation } from "wouter";
+import { Menu as HeadlessMenu } from "@headlessui/react";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -15,6 +16,17 @@ export default function Header() {
     { label: "Quem Somos", href: "#about" },
     { label: "Agenda", href: "#agenda" },
     { label: "Notícias", href: "#noticias" },
+    { 
+      label: "Abba MAIS", 
+      href: "#", 
+      hasDropdown: true,
+      submenu: [
+        { label: "Ministérios", href: "/ministerios" },
+        { label: "Escola Bíblica", href: "/escola-biblica" },
+        { label: "Doações", href: "/doacoes" },
+        { label: "Recursos", href: "/recursos" }
+      ]
+    },
     { label: "Contato", href: "#contato" },
   ];
 
@@ -37,14 +49,41 @@ export default function Header() {
             
             <nav className="hidden lg:flex items-center space-x-8">
               {menuItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="text-slate-700 hover:text-blue-600 font-medium transition-colors"
-                  data-testid={`nav-${item.label.toLowerCase()}`}
-                >
-                  {item.label}
-                </a>
+                item.hasDropdown ? (
+                  <HeadlessMenu key={item.label} as="div" className="relative inline-block text-left">
+                    <div>
+                      <HeadlessMenu.Button className="inline-flex w-full justify-center items-center text-slate-700 hover:text-blue-600 font-medium transition-colors">
+                        {item.label}
+                        <ChevronDown className="ml-1 h-4 w-4" aria-hidden="true" />
+                      </HeadlessMenu.Button>
+                    </div>
+                    <HeadlessMenu.Items className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-lg bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+                      <div className="py-1">
+                        {item.submenu?.map((subitem) => (
+                          <HeadlessMenu.Item key={subitem.label}>
+                            {({ active }) => (
+                              <Link
+                                href={subitem.href}
+                                className={`${active ? 'bg-blue-50 text-blue-600' : 'text-slate-700'} group flex items-center px-4 py-2 text-sm font-medium transition-colors`}
+                              >
+                                {subitem.label}
+                              </Link>
+                            )}
+                          </HeadlessMenu.Item>
+                        ))}
+                      </div>
+                    </HeadlessMenu.Items>
+                  </HeadlessMenu>
+                ) : (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="text-slate-700 hover:text-blue-600 font-medium transition-colors"
+                    data-testid={`nav-${item.label.toLowerCase()}`}
+                  >
+                    {item.label}
+                  </a>
+                )
               ))}
               <Button
                 onClick={handleLogin}
@@ -75,17 +114,35 @@ export default function Header() {
           <div className="lg:hidden bg-white border-t border-slate-200 shadow-lg">
             <div className="container mx-auto px-4 py-4 space-y-4">
               {menuItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block w-full text-left text-slate-700 hover:text-blue-600 font-medium py-2 transition-colors ${
-                    location === item.href ? 'text-blue-600 font-semibold' : ''
-                  }`}
-                  data-testid={`mobile-nav-${item.label.toLowerCase()}`}
-                >
-                  {item.label}
-                </Link>
+                item.hasDropdown ? (
+                  <div key={item.label} className="space-y-2">
+                    <div className="font-medium text-slate-800 py-2">{item.label}</div>
+                    <div className="ml-4 space-y-1">
+                      {item.submenu?.map((subitem) => (
+                        <Link
+                          key={subitem.label}
+                          href={subitem.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="block text-slate-600 hover:text-blue-600 py-1 text-sm transition-colors"
+                        >
+                          {subitem.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block w-full text-left text-slate-700 hover:text-blue-600 font-medium py-2 transition-colors ${
+                      location === item.href ? 'text-blue-600 font-semibold' : ''
+                    }`}
+                    data-testid={`mobile-nav-${item.label.toLowerCase()}`}
+                  >
+                    {item.label}
+                  </a>
+                )
               ))}
               <Button
                 onClick={handleLogin}

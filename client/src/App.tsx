@@ -13,6 +13,10 @@ import Contact from "@/pages/Contact";
 import Dashboard from "@/pages/Dashboard";
 import Checkout from "@/pages/checkout";
 import NotFound from "@/pages/not-found";
+import Ministerios from "@/pages/Ministerios";
+import EscolaBiblica from "@/pages/EscolaBiblica";
+import Doacoes from "@/pages/Doacoes";
+import Recursos from "@/pages/Recursos";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -38,6 +42,10 @@ function Router() {
           <Route path="/culto" component={Worship} />
           <Route path="/eventos" component={Events} />
           <Route path="/contato" component={Contact} />
+          <Route path="/ministerios" component={Ministerios} />
+          <Route path="/escola-biblica" component={EscolaBiblica} />
+          <Route path="/doacoes" component={Doacoes} />
+          <Route path="/recursos" component={Recursos} />
           <Route path="/checkout/:eventId" component={Checkout} />
         </>
       ) : (
