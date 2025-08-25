@@ -37,18 +37,20 @@ export default function Events() {
     }
   ];
 
-  const recurringEvents = [
+  const weeklyServices = [
     {
-      title: "Escola Bíblica Dominical",
-      schedule: "Todos os Domingos às 8:30am",
-      description: "Estudo sistemático da Bíblia para todas as idades",
-      icon: Star
+      title: "Culto da Família",
+      schedule: "Domingos - 9:30AM e 11:30AM",
+      description: "1º Culto: 9:30AM (Presencial e Ao Vivo)\n2º Culto: 11:30AM (Presencial)",
+      icon: Users,
+      gradient: "from-blue-500 to-purple-600"
     },
     {
-      title: "Reunião de Oração",
-      schedule: "Terças-feiras às 7:00pm",
-      description: "Momento de intercessão e busca pela presença de Deus",
-      icon: Users
+      title: "Culto da Palavra",
+      schedule: "Quartas-feiras às 8:00PM",
+      description: "Presencial - Estudo profundo da Palavra de Deus",
+      icon: Star,
+      gradient: "from-purple-500 to-pink-600"
     }
   ];
 
@@ -67,15 +69,58 @@ export default function Events() {
               Eventos
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Participe dos nossos eventos especiais e atividades regulares da igreja
+              Confira nossa programação de cultos e eventos especiais da igreja
             </p>
           </div>
 
-          {/* Upcoming Events */}
+          {/* Weekly Services */}
           <div className="mb-20">
-            <h2 className={`text-3xl md:text-4xl font-bold text-foreground mb-12 text-center ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{animationDelay: '0.2s'}}>
-              Próximos Eventos
-            </h2>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                Cultos Semanais
+              </h2>
+              <p className="text-xl text-muted-foreground">
+                Nossa programação regular de cultos
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+              {weeklyServices.map((service, index) => {
+                const Icon = service.icon;
+                return (
+                  <div
+                    key={index}
+                    className={`glass-effect rounded-2xl p-8 hover:scale-105 transition-all duration-500 border border-white/10 hover:border-primary/30 group ${isVisible ? 'animate-slide-up' : 'opacity-0'}`}
+                    style={{animationDelay: `${0.2 + index * 0.2}s`}}
+                  >
+                    <div className={`w-16 h-16 bg-gradient-to-br ${service.gradient} rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 mb-6 animate-glow`}>
+                      <Icon className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                      {service.title}
+                    </h3>
+                    <div className="text-lg font-semibold text-primary mb-3">
+                      {service.schedule}
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+                      {service.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Special Events */}
+          <div className="mb-20">
+            <div className={`text-center mb-12 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{animationDelay: '0.6s'}}>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                Eventos Especiais
+              </h2>
+              <p className="text-xl text-muted-foreground">
+                Programações especiais criadas pelo painel administrativo
+              </p>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {upcomingEvents.map((event, index) => (
                 <div
@@ -111,39 +156,6 @@ export default function Events() {
             </div>
           </div>
 
-          {/* Recurring Events */}
-          <div>
-            <h2 className={`text-3xl md:text-4xl font-bold text-foreground mb-12 text-center ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{animationDelay: '0.6s'}}>
-              Atividades Regulares
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {recurringEvents.map((event, index) => {
-                const Icon = event.icon;
-                return (
-                  <div
-                    key={index}
-                    className={`glass-effect rounded-2xl p-8 hover:scale-105 transition-all duration-500 border border-white/10 hover:border-primary/30 group ${isVisible ? 'animate-slide-up' : 'opacity-0'}`}
-                    style={{animationDelay: `${0.7 + index * 0.1}s`}}
-                  >
-                    <div className="flex items-center gap-4 mb-6">
-                      <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                        <Icon className="w-6 h-6 text-white" />
-                      </div>
-                      <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-                        {event.title}
-                      </h3>
-                    </div>
-                    <div className="text-lg font-semibold text-secondary mb-3">
-                      {event.schedule}
-                    </div>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {event.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
 
           {/* Call to Action */}
           <div className={`text-center mt-16 ${isVisible ? 'animate-scale-in' : 'opacity-0'}`} style={{animationDelay: '1s'}}>
