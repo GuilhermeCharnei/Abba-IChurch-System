@@ -12,12 +12,10 @@ export default function Header() {
   };
 
   const menuItems = [
-    { label: "Início", href: "/" },
-    { label: "Sobre", href: "/sobre" },
-    { label: "Galeria", href: "/galeria" },
-    { label: "Cultos", href: "/culto" },
-    { label: "Eventos", href: "/eventos" },
-    { label: "Contato", href: "/contato" },
+    { label: "Quem Somos", href: "#about" },
+    { label: "Agenda", href: "#agenda" },
+    { label: "Notícias", href: "#noticias" },
+    { label: "Contato", href: "#contato" },
   ];
 
   return (
@@ -39,19 +37,14 @@ export default function Header() {
             
             <nav className="hidden lg:flex items-center space-x-8">
               {menuItems.map((item) => (
-                <Link
+                <a
                   key={item.label}
                   href={item.href}
-                  className={`relative text-slate-700 hover:text-blue-600 font-medium transition-all duration-300 py-2 ${
-                    location === item.href ? 'text-blue-600 font-semibold' : ''
-                  }`}
+                  className="text-slate-700 hover:text-blue-600 font-medium transition-colors"
                   data-testid={`nav-${item.label.toLowerCase()}`}
                 >
                   {item.label}
-                  <span className={`absolute bottom-0 left-0 h-0.5 bg-blue-600 transition-all duration-300 ${
-                    location === item.href ? 'w-full' : 'w-0 hover:w-full'
-                  }`}></span>
-                </Link>
+                </a>
               ))}
               <Button
                 onClick={handleLogin}

@@ -1,11 +1,10 @@
 import Header from "@/components/PublicSite/Header";
 import Hero from "@/components/PublicSite/Hero";
-import NewcomerSection from "@/components/PublicSite/NewcomerSection";
-import ChurchTimeline from "@/components/PublicSite/ChurchTimeline";
-import QuickAccess from "@/components/PublicSite/QuickAccess";
-import DigitalContent from "@/components/PublicSite/DigitalContent";
-import MobileApp from "@/components/PublicSite/MobileApp";
-import Newsletter from "@/components/PublicSite/Newsletter";
+import AboutChurch from "@/components/PublicSite/AboutChurch";
+import EventsAgenda from "@/components/PublicSite/EventsAgenda";
+import NewsSection from "@/components/PublicSite/NewsSection";
+import MediaGallery from "@/components/PublicSite/MediaGallery";
+import CallToAction from "@/components/PublicSite/CallToAction";
 import Footer from "@/components/PublicSite/Footer";
 
 export default function Landing() {
@@ -13,12 +12,11 @@ export default function Landing() {
     <div className="min-h-screen bg-background">
       <Header />
       <Hero />
-      <NewcomerSection />
-      <ChurchTimeline />
-      <QuickAccess />
-      <DigitalContent />
-      <MobileApp />
-      <Newsletter />
+      <AboutChurch />
+      <EventsAgenda />
+      <NewsSection />
+      <MediaGallery />
+      <CallToAction />
       <Footer />
     </div>
   );
