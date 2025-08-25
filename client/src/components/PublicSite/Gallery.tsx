@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Quote, Star } from "lucide-react";
+import { Quote } from "lucide-react";
 
 export default function Gallery() {
   const [isVisible, setIsVisible] = useState(false);
@@ -52,20 +52,6 @@ export default function Gallery() {
 
   const imagesToShow = publicPhotos.length > 0 ? publicPhotos.slice(0, 6) : fallbackImages;
 
-  const testimonials = [
-    {
-      name: "Maria Silva",
-      text: "A voz sagrada me ajudou a entender melhor a Bíblia e a compartilhar sua mensagem com outros.",
-      rating: 5,
-      gradient: "from-blue-500 to-purple-600"
-    },
-    {
-      name: "João Pereira", 
-      text: "O canal é inspirador e traz ensinamentos valiosos que tocam o coração e transformam vidas.",
-      rating: 5,
-      gradient: "from-purple-500 to-pink-600"
-    }
-  ];
 
   return (
     <section id="gallery" className="relative bg-gradient-to-br from-muted to-background py-20 overflow-hidden">
@@ -76,10 +62,10 @@ export default function Gallery() {
         {/* Header */}
         <div className={`text-center mb-16 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
           <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-6">
-            Galeria & Testemunhos
+            Galeria Institucional
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Explore imagens que celebram a divulgação da Bíblia Sagrada e ouça testemunhos transformadores
+            Explore imagens que celebram a divulgação da Bíblia Sagrada e nossa missão institucional
           </p>
         </div>
 
@@ -112,35 +98,6 @@ export default function Gallery() {
           ))}
         </div>
 
-        {/* Testimonials */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <div
-              key={index}
-              className={`glass-effect rounded-2xl p-8 hover:scale-105 transition-all duration-500 border border-white/10 hover:border-primary/30 group ${isVisible ? 'animate-slide-up' : 'opacity-0'}`}
-              style={{animationDelay: `${0.6 + index * 0.2}s`}}
-            >
-              <div className="flex items-center gap-4 mb-6">
-                <div className={`w-16 h-16 bg-gradient-to-br ${testimonial.gradient} rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                  <Quote className="w-8 h-8 text-white" />
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-                    {testimonial.name}
-                  </h4>
-                  <div className="flex gap-1">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <blockquote className="text-muted-foreground leading-relaxed text-lg italic">
-                "{testimonial.text}"
-              </blockquote>
-            </div>
-          ))}
-        </div>
 
         {publicPhotos.length === 0 && (
           <div className={`text-center mt-12 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{animationDelay: '1s'}}>

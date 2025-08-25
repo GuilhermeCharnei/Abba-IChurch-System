@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Users, Play, Sparkles } from "lucide-react";
+import { Users, BookOpen, MessageCircle, Sparkles, ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function Hero() {
@@ -13,9 +13,6 @@ export default function Hero() {
     window.location.href = "/api/login";
   };
 
-  const handleYouTubeClick = () => {
-    window.open("https://www.youtube.com/@abbainternationalchurch", "_blank");
-  };
 
   return (
     <section
@@ -67,15 +64,11 @@ export default function Hero() {
         <div className={`${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{animationDelay: '0.2s'}}>
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 text-white leading-tight">
             <span className="bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
-              Divulgando a
+              Abba International
             </span>
             <br />
             <span className="bg-gradient-to-r from-purple-200 via-pink-200 to-white bg-clip-text text-transparent">
-              Bíblia Sagrada
-            </span>
-            <br />
-            <span className="text-white/90 text-4xl md:text-5xl lg:text-6xl">
-              para todos
+              Church
             </span>
           </h1>
         </div>
@@ -83,9 +76,9 @@ export default function Hero() {
         {/* Subtitle */}
         <div className={`${isVisible ? 'animate-slide-up' : 'opacity-0'}`} style={{animationDelay: '0.4s'}}>
           <p className="text-xl md:text-2xl lg:text-3xl mb-12 max-w-4xl mx-auto text-white/90 font-light leading-relaxed">
-            Um canal no YouTube para
-            <span className="font-semibold text-white"> compartilhar a palavra de Deus </span>
-            com todos os povos
+            Divulgando a Bíblia Sagrada para
+            <span className="font-semibold text-white"> todos os povos </span>
+            através da fé e tecnologia
           </p>
         </div>
 
@@ -93,24 +86,26 @@ export default function Hero() {
         <div className={`flex flex-col sm:flex-row gap-6 justify-center items-center ${isVisible ? 'animate-slide-up' : 'opacity-0'}`} 
              style={{animationDelay: '0.6s'}}>
           <Button
-            onClick={handleYouTubeClick}
+            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
             size="lg"
-            className="group bg-red-600 hover:bg-red-700 text-white font-semibold px-10 py-4 text-lg rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl border-2 border-red-500/20"
-            data-testid="button-youtube"
+            className="group bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white font-semibold px-12 py-4 text-xl rounded-2xl transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+            data-testid="button-mission"
           >
-            <Play className="w-6 h-6 mr-3 group-hover:scale-110 transition-transform" />
-            Assista no YouTube
+            <BookOpen className="w-6 h-6 mr-3 group-hover:scale-110 transition-transform" />
+            Nossa Missão
             <Sparkles className="w-5 h-5 ml-2 group-hover:rotate-12 transition-transform" />
           </Button>
           
           <Button
-            onClick={handleLogin}
+            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            variant="outline"
             size="lg"
-            className="group glass-effect text-white hover:bg-white/20 font-semibold px-10 py-4 text-lg rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl border-2 border-white/30"
-            data-testid="button-area-membros"
+            className="group bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 font-semibold px-12 py-4 text-xl rounded-2xl transition-all duration-300 hover:scale-105"
+            data-testid="button-contact"
           >
-            <Users className="w-6 h-6 mr-3 group-hover:scale-110 transition-transform" />
-            Área de Membros
+            <MessageCircle className="w-6 h-6 mr-3 group-hover:scale-110 transition-transform" />
+            Entre em Contato
+            <ChevronDown className="w-5 h-5 ml-2 group-hover:translate-y-1 transition-transform" />
           </Button>
         </div>
 

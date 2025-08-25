@@ -1,6 +1,7 @@
 import Header from "@/components/PublicSite/Header";
 import Hero from "@/components/PublicSite/Hero";
 import About from "@/components/PublicSite/About";
+import Mission from "@/components/PublicSite/Mission";
 import Schedule from "@/components/PublicSite/Schedule";
 import Gallery from "@/components/PublicSite/Gallery";
 import Contact from "@/components/PublicSite/Contact";
@@ -50,6 +51,7 @@ export default function Landing() {
       </section>
 
       <About />
+      <Mission />
       <Schedule />
       <Gallery />
       <Contact />

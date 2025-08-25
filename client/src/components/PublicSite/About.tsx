@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Heart, Users, Globe, Play, Sparkles } from "lucide-react";
+import { BookOpen, Heart, Users, Globe, Calendar, Sparkles } from "lucide-react";
 
 export default function About() {
   const [isVisible, setIsVisible] = useState(false);
@@ -77,12 +77,12 @@ export default function About() {
             </div>
 
             <Button
-              onClick={() => window.open("https://www.youtube.com/@abbainternationalchurch", "_blank")}
+              onClick={() => document.getElementById('schedule')?.scrollIntoView({ behavior: 'smooth' })}
               size="lg"
-              className="group bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-semibold px-8 py-4 text-lg rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+              className="group bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white font-semibold px-8 py-4 text-lg rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl"
             >
-              <Play className="w-6 h-6 mr-3 group-hover:scale-110 transition-transform" />
-              Visite nosso Canal
+              <Calendar className="w-6 h-6 mr-3 group-hover:scale-110 transition-transform" />
+              Conheça Nossa Programação
               <Sparkles className="w-5 h-5 ml-2 group-hover:rotate-12 transition-transform" />
             </Button>
           </div>
@@ -94,7 +94,7 @@ export default function About() {
                 <div className="aspect-video bg-gradient-to-br from-primary/20 to-secondary/20 rounded-xl flex items-center justify-center">
                   <div className="text-center">
                     <div className="w-20 h-20 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4 animate-glow">
-                      <Play className="w-10 h-10 text-white" />
+                      <BookOpen className="w-10 h-10 text-white" />
                     </div>
                     <p className="text-muted-foreground font-medium">
                       Experiência Digital Imersiva
