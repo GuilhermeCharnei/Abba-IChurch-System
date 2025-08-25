@@ -1,4 +1,4 @@
-import { Church, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -6,8 +6,8 @@ export default function Footer() {
       <div className="container mx-auto px-4">
         <div className="text-center">
           <div className="flex items-center justify-center space-x-4 mb-6">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-              <Church className="w-5 h-5 text-primary-foreground" />
+            <div className="w-10 h-10 rounded-lg flex items-center justify-center overflow-hidden">
+              <img src="/abba-logo.png" alt="Abba International Church" className="w-10 h-10 object-cover" />
             </div>
             <h3 className="text-xl font-bold text-white">Abba International Church</h3>
           </div>

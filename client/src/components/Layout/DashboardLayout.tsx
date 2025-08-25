@@ -15,7 +15,6 @@ import {
   Image,
   Bell,
   LogOut,
-  Church,
   Settings
 } from "lucide-react";
 
@@ -73,8 +72,8 @@ export default function DashboardLayout({ children, activeSection }: DashboardLa
       <div className="fixed inset-y-0 left-0 w-64 bg-card shadow-lg z-40 border-r">
         <div className="p-6">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-              <Church className="w-5 h-5 text-primary-foreground" />
+            <div className="w-10 h-10 rounded-lg flex items-center justify-center overflow-hidden">
+              <img src="/abba-logo.png" alt="Abba International Church" className="w-10 h-10 object-cover" />
             </div>
             <div>
               <h2 className="font-bold text-foreground">Abba Church</h2>
