@@ -3,12 +3,12 @@ import { Youtube, Headphones, Play, ExternalLink } from "lucide-react";
 
 export default function DigitalContent() {
   return (
-    <section className="py-20 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
+    <section className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 text-white">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
               Conteúdo Digital
             </h2>
             <p className="text-xl text-blue-100 max-w-3xl mx-auto">
@@ -43,7 +43,7 @@ export default function DigitalContent() {
                 </div>
               </div>
               <Button 
-                className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl"
+                className="w-full bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 text-white py-3 rounded-xl"
                 onClick={() => window.open('https://www.youtube.com/@abbainternationalchurch', '_blank')}
               >
                 <Play className="w-5 h-5 mr-2" />
@@ -68,7 +68,7 @@ export default function DigitalContent() {
                 </p>
                 <Button 
                   variant="outline"
-                  className="w-full border-2 border-white/30 text-white hover:bg-white hover:text-slate-900 py-3 rounded-xl"
+                  className="w-full border-2 border-white/30 text-white hover:bg-gradient-to-r hover:from-blue-600 hover:to-purple-600 hover:border-transparent py-3 rounded-xl"
                 >
                   <Headphones className="w-5 h-5 mr-2" />
                   Em Breve
@@ -93,7 +93,7 @@ export default function DigitalContent() {
 
           {/* Social Media Links */}
           <div className="mt-16 text-center">
-            <h3 className="text-2xl font-bold mb-8">Siga-nos nas Redes Sociais</h3>
+            <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-8">Siga-nos nas Redes Sociais</h3>
             <div className="flex flex-wrap justify-center gap-4">
               <Button 
                 variant="outline"

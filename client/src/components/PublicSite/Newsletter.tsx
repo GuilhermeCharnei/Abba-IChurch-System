@@ -16,7 +16,7 @@ export default function Newsletter() {
                     <Mail className="w-8 h-8 text-blue-600" />
                   </div>
                   <div>
-                    <h3 className="text-2xl lg:text-3xl font-bold text-slate-800">
+                    <h3 className="text-2xl lg:text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                       Mantenha-se Atualizado
                     </h3>
                     <p className="text-blue-600 font-medium">Newsletter Abba International</p>
@@ -54,7 +54,7 @@ export default function Newsletter() {
                   <Button 
                     type="submit"
                     size="lg"
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl text-lg font-semibold"
+                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white py-4 rounded-xl text-lg font-semibold"
                   >
                     <Bell className="w-5 h-5 mr-2" />
                     Quero Receber as Novidades
@@ -63,7 +63,7 @@ export default function Newsletter() {
               </div>
 
               {/* Visual */}
-              <div className="bg-gradient-to-br from-blue-600 to-purple-700 flex items-center justify-center p-8 lg:p-12">
+              <div className="bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700 flex items-center justify-center p-8 lg:p-12">
                 <div className="text-center text-white">
                   <div className="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
                     <Bell className="w-16 h-16" />

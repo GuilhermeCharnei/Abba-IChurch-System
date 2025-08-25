@@ -55,7 +55,7 @@ export default function Header() {
               ))}
               <Button
                 onClick={handleLogin}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-all duration-300 hover:scale-105"
+                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-2 rounded-lg transition-all duration-300 hover:scale-105"
                 data-testid="button-area-restrita"
               >
                 <Users className="w-4 h-4 mr-2" />

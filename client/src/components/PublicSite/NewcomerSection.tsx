@@ -11,7 +11,7 @@ export default function NewcomerSection() {
             <div className="inline-block p-4 bg-blue-100 rounded-2xl mb-6">
               <Heart className="w-12 h-12 text-blue-600" />
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent mb-6">
               Seja Bem-vindo!
             </h2>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
@@ -60,7 +60,7 @@ export default function NewcomerSection() {
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button 
                     size="lg"
-                    className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl"
+                    className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-3 rounded-xl"
                     onClick={() => window.location.href = '/sobre'}
                   >
                     <BookOpen className="w-5 h-5 mr-2" />
@@ -80,7 +80,7 @@ export default function NewcomerSection() {
 
               {/* Image */}
               <div className="relative min-h-[400px] lg:min-h-0">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-600 to-purple-700 flex items-center justify-center">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700 flex items-center justify-center">
                   <div className="text-center text-white p-8">
                     <div className="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
                       <BookOpen className="w-16 h-16" />
