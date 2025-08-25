@@ -12,25 +12,39 @@ export default function Landing() {
       <Hero />
       
       {/* Stats Section */}
-      <section className="bg-white py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">2100+</div>
-              <div className="text-muted-foreground">Visualizações</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">102</div>
-              <div className="text-muted-foreground">Inscritos</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">50+</div>
-              <div className="text-muted-foreground">Vídeos</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">10k+</div>
-              <div className="text-muted-foreground">Pessoas Alcançadas</div>
-            </div>
+      <section className="relative bg-gradient-to-br from-background to-muted py-20 overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 tech-grid opacity-10"></div>
+        
+        <div className="relative container mx-auto px-4">
+          <div className="text-center mb-16 animate-fade-in">
+            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-4">
+              Impacto Global
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Levando a Palavra de Deus para todos os cantos do mundo através da tecnologia
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            {[
+              { number: "2100+", label: "Visualizações", icon: "👁️" },
+              { number: "102", label: "Inscritos", icon: "👥" },
+              { number: "50+", label: "Vídeos", icon: "🎥" },
+              { number: "10k+", label: "Pessoas Alcançadas", icon: "🌍" }
+            ].map((stat, index) => (
+              <div key={index} className="text-center animate-scale-in" style={{animationDelay: `${index * 0.1}s`}}>
+                <div className="glass-effect rounded-2xl p-8 hover:scale-105 transition-all duration-300 border border-white/10 hover:border-primary/30">
+                  <div className="text-4xl mb-4 animate-float" style={{animationDelay: `${index * 0.5}s`}}>
+                    {stat.icon}
+                  </div>
+                  <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2">
+                    {stat.number}
+                  </div>
+                  <div className="text-muted-foreground font-medium">{stat.label}</div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
