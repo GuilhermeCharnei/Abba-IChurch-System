@@ -6,53 +6,53 @@ export default function VideoLibrary() {
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
   const videoSeries = [
     {
-      title: "Série: Livro de Gênesis",
-      description: "Estudo completo sobre o livro de Gênesis - As origens",
+      title: "Efésios em Série: Teologia e Prática Cristã",
+      description: "Mergulhe na carta aos Efésios e descubra a profundidade da teologia cristã aplicada à vida prática",
       thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
       videoId: "zKOl7xc2pBY",
-      episodes: 12,
-      views: "2.1K"
-    },
-    {
-      title: "Série: Evangelho de João",
-      description: "Mergulhe profundamente no Evangelho de João",
-      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg", 
-      videoId: "zKOl7xc2pBY",
-      episodes: 21,
-      views: "3.5K"
-    },
-    {
-      title: "Série: Salmos",
-      description: "Adoração e louvor através dos Salmos",
-      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
-      videoId: "zKOl7xc2pBY", 
       episodes: 8,
-      views: "1.8K"
+      views: "1.2K"
+    },
+    {
+      title: "Vivendo o Sobrenatural",
+      description: "Descubra como viver uma vida sobrenatural no poder do Espírito Santo",
+      thumbnail: "https://img.youtube.com/vi/imGaLSghGE0/maxresdefault.jpg", 
+      videoId: "imGaLSghGE0",
+      episodes: 6,
+      views: "980"
+    },
+    {
+      title: "O Fim dos Tempos",
+      description: "Estudo profético sobre os últimos dias e a segunda vinda de Cristo",
+      thumbnail: "https://img.youtube.com/vi/Buvl2bevJws/maxresdefault.jpg",
+      videoId: "Buvl2bevJws", 
+      episodes: 10,
+      views: "1.5K"
     }
   ];
 
   const latestVideos = [
     {
-      title: "Culto da Palavra - Gênesis Cap. 1",
-      description: "No princípio criou Deus os céus e a terra",
+      title: "Efésios em Série - Episódio Mais Recente",
+      description: "Teologia e prática cristã fundamentada na Palavra",
       thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
       videoId: "zKOl7xc2pBY",
       uploadDate: "2 dias atrás",
       duration: "45:30"
     },
     {
-      title: "Culto da Família - Domingo",
-      description: "A família segundo o coração de Deus",
-      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
-      videoId: "zKOl7xc2pBY",
+      title: "Vivendo o Sobrenatural - Novo Episódio",
+      description: "Caminhando no poder do Espírito Santo",
+      thumbnail: "https://img.youtube.com/vi/imGaLSghGE0/maxresdefault.jpg",
+      videoId: "imGaLSghGE0",
       uploadDate: "5 dias atrás",
-      duration: "1:15:20"
+      duration: "38:45"
     },
     {
-      title: "Culto dos Jovens - Propósito",
-      description: "Descobrindo seu propósito em Cristo",
-      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
-      videoId: "zKOl7xc2pBY",
+      title: "O Fim dos Tempos - Episódio Recente",
+      description: "Compreendendo os sinais dos últimos dias",
+      thumbnail: "https://img.youtube.com/vi/Buvl2bevJws/maxresdefault.jpg",
+      videoId: "Buvl2bevJws",
       uploadDate: "1 semana atrás",
       duration: "52:15"
     }

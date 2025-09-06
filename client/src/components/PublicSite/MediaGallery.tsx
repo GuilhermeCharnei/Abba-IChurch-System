@@ -6,52 +6,52 @@ export default function MediaGallery() {
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
   const latestServices = [
     {
-      title: "Culto da Família - Domingo",
+      title: "Efésios em Série - Teologia Cristã",
       date: "Janeiro 2025",
-      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
-      type: "live",
-      duration: "1:20:45",
-      videoId: "zKOl7xc2pBY"
-    },
-    {
-      title: "Culto da Palavra - Gênesis",
-      date: "Esta semana",
       thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
       type: "study",
       duration: "45:30",
       videoId: "zKOl7xc2pBY"
     },
     {
-      title: "Culto dos Jovens",
-      date: "Sexta passada",
-      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
-      type: "youth",
+      title: "Vivendo o Sobrenatural",
+      date: "Esta semana",
+      thumbnail: "https://img.youtube.com/vi/imGaLSghGE0/maxresdefault.jpg",
+      type: "study",
+      duration: "38:45",
+      videoId: "imGaLSghGE0"
+    },
+    {
+      title: "O Fim dos Tempos",
+      date: "Dezembro 2024",
+      thumbnail: "https://img.youtube.com/vi/Buvl2bevJws/maxresdefault.jpg",
+      type: "study",
       duration: "52:15",
-      videoId: "zKOl7xc2pBY"
+      videoId: "Buvl2bevJws"
     },
     {
-      title: "Conferência Especial",
-      date: "Dezembro 2024",
-      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
-      type: "special",
-      duration: "2:10:30",
-      videoId: "zKOl7xc2pBY"
-    },
-    {
-      title: "Culto da Família - Natal",
-      date: "Dezembro 2024",
+      title: "Culto da Família - Domingo",
+      date: "Domingo passado",
       thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
       type: "live",
-      duration: "1:35:20",
+      duration: "1:20:45",
       videoId: "zKOl7xc2pBY"
     },
     {
-      title: "Série João - Capítulo 3",
-      date: "Dezembro 2024",
-      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
+      title: "Culto dos Jovens",
+      date: "Sexta passada",
+      thumbnail: "https://img.youtube.com/vi/imGaLSghGE0/maxresdefault.jpg",
+      type: "youth",
+      duration: "58:30",
+      videoId: "imGaLSghGE0"
+    },
+    {
+      title: "Culto da Palavra",
+      date: "Quarta passada",
+      thumbnail: "https://img.youtube.com/vi/Buvl2bevJws/maxresdefault.jpg",
       type: "study",
-      duration: "48:12",
-      videoId: "zKOl7xc2pBY"
+      duration: "42:18",
+      videoId: "Buvl2bevJws"
     }
   ];
 

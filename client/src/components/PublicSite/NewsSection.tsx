@@ -5,10 +5,10 @@ export default function NewsSection() {
   const highlights = [
     {
       type: "series",
-      title: "Nova Série: Livro de Gênesis",
-      subtitle: "As Origens da Fé",
-      description: "Mergulhe nas origens da criação e descubra os fundamentos da nossa fé através do primeiro livro da Bíblia.",
-      date: "Começou esta semana",
+      title: "Efésios em Série",
+      subtitle: "Teologia e Prática Cristã",
+      description: "Mergulhe na carta aos Efésios e descubra a profundidade da teologia cristã aplicada à vida prática do discípulo.",
+      date: "Série em andamento",
       action: "Assistir Episódios",
       gradient: "from-emerald-500 to-teal-600",
       icon: "📖",
