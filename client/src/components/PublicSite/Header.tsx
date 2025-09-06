@@ -24,10 +24,6 @@ export default function Header() {
       submenu: [
         { label: "Ministérios", href: "/ministerios" },
         { label: "Mural de Oração", href: "/oracao" },
-        { label: "Grupos", href: "/grupos" },
-        { label: "Escola Bíblica", href: "/escola-biblica" },
-        { label: "Doações", href: "/doacoes" },
-        { label: "App Download", href: "/app" },
         { label: "Transmissão Ao Vivo", href: "/live" }
       ]
     },

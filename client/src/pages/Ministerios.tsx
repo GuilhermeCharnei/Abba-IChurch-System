@@ -23,7 +23,7 @@ export default function Ministerios() {
       description: "Ministério dedicado a ajudar os necessitados da comunidade",
       icon: HandHeart,
       coordenador: "Adelaide",
-      contato: "adelaidemarinho@hotmail.com • (516) 633-3805",
+      contato: "adelaidemarinho@hotmail.com",
       categoria: "Social"
     },
     {
@@ -31,7 +31,7 @@ export default function Ministerios() {
       description: "Ministério focado no crescimento espiritual dos adolescentes",
       icon: Users,
       coordenador: "Wanessa",
-      contato: "(781) 521-2171",
+      contato: "",
       categoria: "Faixa Etária"
     },
     {
@@ -39,7 +39,7 @@ export default function Ministerios() {
       description: "Preparação e realização de batismos na igreja",
       icon: Droplets,
       coordenador: "Gustavo",
-      contato: "lgmartins@outlook.com • (954) 993-7828",
+      contato: "lgmartins@outlook.com",
       categoria: "Sacramento"
     },
     {
@@ -55,7 +55,7 @@ export default function Ministerios() {
       description: "Acompanhamento e consolidação de novos convertidos",
       icon: UserCheck,
       coordenador: "Pr. Eberval",
-      contato: "eberchef29@hotmail.com • (754) 235-2734",
+      contato: "eberchef29@hotmail.com",
       categoria: "Discipulado"
     },
     {
@@ -63,7 +63,7 @@ export default function Ministerios() {
       description: "Ministério infantil com ensino bíblico adaptado para crianças",
       icon: Baby,
       coordenador: "Marta e Ricardo Martins",
-      contato: "martarmg@gmail.com • (561) 674-5596",
+      contato: "martarmg@gmail.com",
       categoria: "Faixa Etária"
     },
     {
@@ -71,7 +71,7 @@ export default function Ministerios() {
       description: "Ministério diaconal servindo à igreja e comunidade",
       icon: Shield,
       coordenador: "Judson",
-      contato: "Judsonmt@yahoo.com.br • (516) 263-4878",
+      contato: "Judsonmt@yahoo.com.br",
       categoria: "Liderança"
     },
     {
@@ -79,7 +79,7 @@ export default function Ministerios() {
       description: "Coordenação de toda a parte musical e artística da igreja",
       icon: Music,
       coordenador: "Gilmar",
-      contato: "gilmar.moraes1@hotmail.com • (561) 929-1403",
+      contato: "gilmar.moraes1@hotmail.com",
       categoria: "Arte"
     },
     {
@@ -87,7 +87,7 @@ export default function Ministerios() {
       description: "Evangelização e formação de discípulos comprometidos",
       icon: Globe,
       coordenador: "Pastor José Soares",
-      contato: "bostonjsl@hotmail.com • (617) 606-2916",
+      contato: "bostonjsl@hotmail.com",
       categoria: "Evangelismo"
     },
     {
@@ -95,7 +95,7 @@ export default function Ministerios() {
       description: "Registro fotográfico dos eventos e atividades da igreja",
       icon: Camera,
       coordenador: "Patrícia",
-      contato: "patriciafarina@live.com • (954) 734-3427",
+      contato: "patriciafarina@live.com",
       categoria: "Mídia"
     },
     {
@@ -103,7 +103,7 @@ export default function Ministerios() {
       description: "Ministério masculino focado no crescimento espiritual dos homens",
       icon: Users,
       coordenador: "Pr. Rúben",
-      contato: "nossacasita2@hotmail.com • (954) 663-7690",
+      contato: "nossacasita2@hotmail.com",
       categoria: "Específico"
     },
     {
@@ -111,7 +111,7 @@ export default function Ministerios() {
       description: "Ministério jovem com atividades e ensino para juventude",
       icon: Users,
       coordenador: "Alessandro e Priscila",
-      contato: "alessandrojordao02@gmail.com • (561) 674-5036",
+      contato: "alessandrojordao02@gmail.com",
       categoria: "Faixa Etária"
     },
     {
@@ -119,7 +119,7 @@ export default function Ministerios() {
       description: "Recepção e acolhimento dos visitantes e membros",
       icon: Handshake,
       coordenador: "Pr. Paulo e Carla",
-      contato: "wanessalula@hotmail.com • (781) 521-2171",
+      contato: "wanessalula@hotmail.com",
       categoria: "Recepção"
     },
     {
@@ -127,7 +127,7 @@ export default function Ministerios() {
       description: "Gestão das redes sociais e comunicação digital da igreja",
       icon: Megaphone,
       coordenador: "Zal",
-      contato: "zal_dantas28@hotmail.com • (561) 350-2372",
+      contato: "zal_dantas28@hotmail.com",
       categoria: "Mídia"
     },
     {
@@ -135,7 +135,7 @@ export default function Ministerios() {
       description: "Trabalho missionário e evangelístico local e internacional",
       icon: Globe,
       coordenador: "Pr. Clésio e Vânia",
-      contato: "(561) 403-8421",
+      contato: "",
       categoria: "Missões"
     },
     {
@@ -143,7 +143,7 @@ export default function Ministerios() {
       description: "Ministério feminino dedicado ao crescimento espiritual das mulheres",
       icon: Users,
       coordenador: "Pra. Gisele",
-      contato: "gidental@yahoo.com • (561) 376-5839",
+      contato: "gidental@yahoo.com",
       categoria: "Específico"
     },
     {
@@ -151,7 +151,7 @@ export default function Ministerios() {
       description: "Ministério de oração e intercessão pela igreja e comunidade",
       icon: Heart,
       coordenador: "Pr. Jeozadaque e Pra. Rose",
-      contato: "jeozadaquerj@gmail.com • (561) 257-7663",
+      contato: "jeozadaquerj@gmail.com",
       categoria: "Oração"
     },
     {
@@ -159,7 +159,7 @@ export default function Ministerios() {
       description: "Produção de conteúdo audiovisual para os cultos e eventos",
       icon: Video,
       coordenador: "Eddie",
-      contato: "(561) 507-4752",
+      contato: "",
       categoria: "Mídia"
     },
     {
@@ -167,7 +167,7 @@ export default function Ministerios() {
       description: "Ministério teatral com apresentações e dramatizações bíblicas",
       icon: Drama,
       coordenador: "Kathleen Benevides",
-      contato: "kathleen_benevides@hotmail.com • +1 (561) 618-5961",
+      contato: "kathleen_benevides@hotmail.com",
       categoria: "Arte"
     }
   ];
@@ -197,8 +197,7 @@ export default function Ministerios() {
               </Button>
               <Button 
                 size="lg"
-                variant="outline"
-                className="border-white text-white hover:bg-white hover:text-blue-600 px-8 py-3"
+                className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-3"
               >
                 Como Participar
               </Button>
