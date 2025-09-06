@@ -50,7 +50,7 @@ export default function Contact() {
     {
       icon: Youtube,
       name: "YouTube",
-      url: "https://www.youtube.com/@abbainternationalchurch",
+      url: "https://www.youtube.com/@AbbaiChurch",
       color: "text-red-600"
     }
   ];

@@ -16,7 +16,7 @@ export default function Footer() {
     },
     {
       icon: Youtube,
-      url: "https://www.youtube.com/@abbainternationalchurch",
+      url: "https://www.youtube.com/@AbbaiChurch",
       name: "YouTube",
       color: "hover:text-red-600"
     }
