@@ -1,30 +1,31 @@
 import { Button } from "@/components/ui/button";
-import { Play, Youtube, BookOpen, Eye } from "lucide-react";
+import { Play, Youtube, BookOpen, Eye, X } from "lucide-react";
+import { useState } from "react";
 
 export default function VideoLibrary() {
-  // Vídeos de exemplo - podem ser atualizados dinamicamente via YouTube API
+  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
   const videoSeries = [
     {
       title: "Série: Livro de Gênesis",
       description: "Estudo completo sobre o livro de Gênesis - As origens",
-      thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
-      videoId: "dQw4w9WgXcQ",
+      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
+      videoId: "zKOl7xc2pBY",
       episodes: 12,
       views: "2.1K"
     },
     {
       title: "Série: Evangelho de João",
       description: "Mergulhe profundamente no Evangelho de João",
-      thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg", 
-      videoId: "dQw4w9WgXcQ",
+      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg", 
+      videoId: "zKOl7xc2pBY",
       episodes: 21,
       views: "3.5K"
     },
     {
       title: "Série: Salmos",
       description: "Adoração e louvor através dos Salmos",
-      thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
-      videoId: "dQw4w9WgXcQ", 
+      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
+      videoId: "zKOl7xc2pBY", 
       episodes: 8,
       views: "1.8K"
     }
@@ -34,24 +35,24 @@ export default function VideoLibrary() {
     {
       title: "Culto da Palavra - Gênesis Cap. 1",
       description: "No princípio criou Deus os céus e a terra",
-      thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
-      videoId: "dQw4w9WgXcQ",
+      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
+      videoId: "zKOl7xc2pBY",
       uploadDate: "2 dias atrás",
       duration: "45:30"
     },
     {
       title: "Culto da Família - Domingo",
       description: "A família segundo o coração de Deus",
-      thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
-      videoId: "dQw4w9WgXcQ",
+      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
+      videoId: "zKOl7xc2pBY",
       uploadDate: "5 dias atrás",
       duration: "1:15:20"
     },
     {
       title: "Culto dos Jovens - Propósito",
       description: "Descobrindo seu propósito em Cristo",
-      thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
-      videoId: "dQw4w9WgXcQ",
+      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
+      videoId: "zKOl7xc2pBY",
       uploadDate: "1 semana atrás",
       duration: "52:15"
     }
@@ -184,6 +185,38 @@ export default function VideoLibrary() {
           </div>
         </div>
       </div>
+
+      {/* Video Modal */}
+      {selectedVideo && (
+        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-4 border-b">
+              <h3 className="text-lg font-bold text-slate-800">Assistir Vídeo</h3>
+              <Button 
+                variant="ghost" 
+                size="sm"
+                onClick={() => setSelectedVideo(null)}
+                className="text-slate-500 hover:text-slate-700"
+              >
+                <X className="w-5 h-5" />
+              </Button>
+            </div>
+            <div className="aspect-video">
+              <iframe
+                width="100%"
+                height="100%"
+                src={`https://www.youtube.com/embed/${selectedVideo}?autoplay=1`}
+                title="YouTube video player"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="w-full h-full"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

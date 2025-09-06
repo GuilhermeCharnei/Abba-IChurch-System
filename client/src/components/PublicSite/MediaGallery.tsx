@@ -1,49 +1,57 @@
 import { Button } from "@/components/ui/button";
-import { Play, Youtube } from "lucide-react";
+import { Play, Youtube, X } from "lucide-react";
+import { useState } from "react";
 
 export default function MediaGallery() {
+  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
   const latestServices = [
     {
       title: "Culto da Família - Domingo",
       date: "Janeiro 2025",
-      thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
       type: "live",
-      duration: "1:20:45"
+      duration: "1:20:45",
+      videoId: "zKOl7xc2pBY"
     },
     {
       title: "Culto da Palavra - Gênesis",
       date: "Esta semana",
-      thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
       type: "study",
-      duration: "45:30"
+      duration: "45:30",
+      videoId: "zKOl7xc2pBY"
     },
     {
       title: "Culto dos Jovens",
       date: "Sexta passada",
-      thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
       type: "youth",
-      duration: "52:15"
+      duration: "52:15",
+      videoId: "zKOl7xc2pBY"
     },
     {
       title: "Conferência Especial",
       date: "Dezembro 2024",
-      thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
       type: "special",
-      duration: "2:10:30"
+      duration: "2:10:30",
+      videoId: "zKOl7xc2pBY"
     },
     {
       title: "Culto da Família - Natal",
       date: "Dezembro 2024",
-      thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
       type: "live",
-      duration: "1:35:20"
+      duration: "1:35:20",
+      videoId: "zKOl7xc2pBY"
     },
     {
       title: "Série João - Capítulo 3",
       date: "Dezembro 2024",
-      thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      thumbnail: "https://img.youtube.com/vi/zKOl7xc2pBY/maxresdefault.jpg",
       type: "study",
-      duration: "48:12"
+      duration: "48:12",
+      videoId: "zKOl7xc2pBY"
     }
   ];
 
@@ -88,6 +96,7 @@ export default function MediaGallery() {
               <div 
                 key={index}
                 className="group relative aspect-video bg-slate-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
+                onClick={() => setSelectedVideo(service.videoId)}
               >
                 {/* Thumbnail */}
                 <img 
@@ -142,6 +151,38 @@ export default function MediaGallery() {
           </div>
         </div>
       </div>
+
+      {/* Video Modal */}
+      {selectedVideo && (
+        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-4 border-b">
+              <h3 className="text-lg font-bold text-slate-800">Assistir Culto</h3>
+              <Button 
+                variant="ghost" 
+                size="sm"
+                onClick={() => setSelectedVideo(null)}
+                className="text-slate-500 hover:text-slate-700"
+              >
+                <X className="w-5 h-5" />
+              </Button>
+            </div>
+            <div className="aspect-video">
+              <iframe
+                width="100%"
+                height="100%"
+                src={`https://www.youtube.com/embed/${selectedVideo}?autoplay=1`}
+                title="YouTube video player"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="w-full h-full"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
