@@ -5,10 +5,13 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Landing from "@/pages/Landing";
-import About from "@/pages/About";
-import PhotoGallery from "@/pages/PhotoGallery";
-import Worship from "@/pages/Worship";
-import Events from "@/pages/Events";
+import Sobre from "@/pages/Sobre";
+import Agenda from "@/pages/Agenda";
+import Biblioteca from "@/pages/Biblioteca";
+import GaleriaPublica from "@/pages/GaleriaPublica";
+import Oracao from "@/pages/Oracao";
+import Grupos from "@/pages/Grupos";
+import AppDownloadPage from "@/pages/AppDownload";
 import Contact from "@/pages/Contact";
 import Dashboard from "@/pages/Dashboard";
 import Checkout from "@/pages/checkout";
@@ -37,10 +40,13 @@ function Router() {
       {!isAuthenticated ? (
         <>
           <Route path="/" component={Landing} />
-          <Route path="/sobre" component={About} />
-          <Route path="/galeria" component={PhotoGallery} />
-          <Route path="/culto" component={Worship} />
-          <Route path="/eventos" component={Events} />
+          <Route path="/sobre" component={Sobre} />
+          <Route path="/agenda" component={Agenda} />
+          <Route path="/biblioteca" component={Biblioteca} />
+          <Route path="/galeria" component={GaleriaPublica} />
+          <Route path="/oracao" component={Oracao} />
+          <Route path="/grupos" component={Grupos} />
+          <Route path="/app" component={AppDownloadPage} />
           <Route path="/contato" component={Contact} />
           <Route path="/ministerios" component={Ministerios} />
           <Route path="/escola-biblica" component={EscolaBiblica} />

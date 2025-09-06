@@ -13,21 +13,22 @@ export default function Header() {
   };
 
   const menuItems = [
-    { label: "Quem Somos", href: "#about" },
-    { label: "Agenda", href: "#agenda" },
-    { label: "Notícias", href: "#noticias" },
+    { label: "Quem Somos", href: "/sobre" },
+    { label: "Agenda", href: "/agenda" },
+    { label: "Biblioteca", href: "/biblioteca" },
+    { label: "Galeria", href: "/galeria" },
     { 
-      label: "Abba MAIS", 
+      label: "Comunidade", 
       href: "#", 
       hasDropdown: true,
       submenu: [
+        { label: "Mural de Oração", href: "/oracao" },
         { label: "Ministérios", href: "/ministerios" },
-        { label: "Escola Bíblica", href: "/escola-biblica" },
-        { label: "Doações", href: "/doacoes" },
-        { label: "Recursos", href: "/recursos" }
+        { label: "Grupos", href: "/grupos" },
+        { label: "App Download", href: "/app" }
       ]
     },
-    { label: "Contato", href: "#contato" },
+    { label: "Contato", href: "/contato" },
   ];
 
   return (
@@ -75,14 +76,14 @@ export default function Header() {
                     </HeadlessMenu.Items>
                   </HeadlessMenu>
                 ) : (
-                  <a
+                  <Link
                     key={item.label}
                     href={item.href}
                     className="text-slate-700 hover:text-blue-600 font-medium transition-colors"
                     data-testid={`nav-${item.label.toLowerCase()}`}
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 )
               ))}
               <Button
@@ -131,7 +132,7 @@ export default function Header() {
                     </div>
                   </div>
                 ) : (
-                  <a
+                  <Link
                     key={item.label}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
@@ -141,7 +142,7 @@ export default function Header() {
                     data-testid={`mobile-nav-${item.label.toLowerCase()}`}
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 )
               ))}
               <Button

@@ -1,27 +1,103 @@
 import Header from "@/components/PublicSite/Header";
 import Hero from "@/components/PublicSite/Hero";
-import AboutChurch from "@/components/PublicSite/AboutChurch";
-import EventsAgenda from "@/components/PublicSite/EventsAgenda";
-import VideoLibrary from "@/components/PublicSite/VideoLibrary";
-import NewsSection from "@/components/PublicSite/NewsSection";
-import MediaGallery from "@/components/PublicSite/MediaGallery";
-import PrayerWall from "@/components/PublicSite/PrayerWall";
-import AppDownload from "@/components/PublicSite/AppDownload";
 import CallToAction from "@/components/PublicSite/CallToAction";
 import Footer from "@/components/PublicSite/Footer";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
+import { ArrowRight, Calendar, BookOpen, Users, Camera, Heart, Smartphone } from "lucide-react";
 
 export default function Landing() {
+  const quickLinks = [
+    {
+      title: "Quem Somos",
+      description: "Conheça nossa história, missão e valores",
+      href: "/sobre",
+      icon: Users,
+      color: "from-blue-500 to-blue-600"
+    },
+    {
+      title: "Agenda de Eventos",
+      description: "Confira nossos próximos cultos e eventos",
+      href: "/agenda",
+      icon: Calendar,
+      color: "from-purple-500 to-purple-600"
+    },
+    {
+      title: "Biblioteca de Vídeos",
+      description: "Acesse nossas séries bíblicas e ensinamentos",
+      href: "/biblioteca",
+      icon: BookOpen,
+      color: "from-green-500 to-green-600"
+    },
+    {
+      title: "Galeria",
+      description: "Veja fotos dos nossos eventos e atividades",
+      href: "/galeria",
+      icon: Camera,
+      color: "from-pink-500 to-pink-600"
+    },
+    {
+      title: "Mural de Oração",
+      description: "Compartilhe seus pedidos de oração",
+      href: "/oracao",
+      icon: Heart,
+      color: "from-red-500 to-red-600"
+    },
+    {
+      title: "Baixe o App",
+      description: "Tenha a igreja sempre com você",
+      href: "/app",
+      icon: Smartphone,
+      color: "from-indigo-500 to-indigo-600"
+    }
+  ];
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <Hero />
-      <AboutChurch />
-      <EventsAgenda />
-      <VideoLibrary />
-      <NewsSection />
-      <MediaGallery />
-      <PrayerWall />
-      <AppDownload />
+      
+      {/* Quick Access Section */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
+                Explore Nossa Igreja
+              </h2>
+              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+                Descubra tudo o que a ABBA International Church tem para oferecer
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {quickLinks.map((link, index) => {
+                const IconComponent = link.icon;
+                return (
+                  <Link key={index} href={link.href}>
+                    <div className="group bg-white rounded-2xl p-8 shadow-lg border border-slate-200 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                      <div className={`w-16 h-16 bg-gradient-to-r ${link.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                        <IconComponent className="w-8 h-8 text-white" />
+                      </div>
+                      <h3 className="text-xl font-bold text-slate-800 mb-3 group-hover:text-blue-600 transition-colors">
+                        {link.title}
+                      </h3>
+                      <p className="text-slate-600 mb-4 leading-relaxed">
+                        {link.description}
+                      </p>
+                      <div className="flex items-center text-blue-600 group-hover:text-blue-700 font-medium">
+                        <span>Explorar</span>
+                        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+      
       <CallToAction />
       <Footer />
     </div>
