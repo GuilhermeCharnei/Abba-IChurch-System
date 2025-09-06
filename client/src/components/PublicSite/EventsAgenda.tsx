@@ -15,7 +15,14 @@ export default function EventsAgenda() {
       day: "Quartas-feiras",
       times: "8:00PM",
       location: "Presencial",
-      description: "Estudo profundo da Palavra de Deus"
+      description: "Estudo profundo da Palavra de Deus - séries sobre livros da Bíblia"
+    },
+    {
+      title: "Culto dos Jovens",
+      day: "Sextas-feiras",
+      times: "8:30PM",
+      location: "Presencial",
+      description: "Culto direcionado para a juventude com adoração e palavra"
     }
   ];
 
@@ -50,7 +57,7 @@ export default function EventsAgenda() {
             <h3 className="text-2xl font-bold text-slate-800 mb-8 text-center">
               Cultos Semanais
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
               {weeklyServices.map((service, index) => (
                 <div 
                   key={index} 

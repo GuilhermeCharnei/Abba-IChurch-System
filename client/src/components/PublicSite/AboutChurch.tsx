@@ -11,10 +11,16 @@ export default function AboutChurch() {
             {/* Conteúdo */}
             <div>
               <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
-                Sobre a Abba International Church
+                Conheça a Abba International Church
               </h2>
               
               <div className="space-y-6 mb-8">
+                <div>
+                  <p className="text-lg text-slate-700 mb-4 font-medium">
+                    Um canal dedicado a compartilhar a Bíblia Sagrada com todos os povos, promovendo a mensagem de amor e esperança através da tecnologia.
+                  </p>
+                </div>
+
                 <div>
                   <h3 className="text-xl font-bold text-slate-800 mb-2 flex items-center">
                     <Heart className="w-5 h-5 text-blue-600 mr-2" />
@@ -24,38 +30,53 @@ export default function AboutChurch() {
                     "Alcançar o mundo para Cristo, uma pessoa de cada vez."
                   </p>
                   <p className="text-slate-600">
-                    Esta é a nossa declaração e a vontade de Deus quando estabeleceu: que cada membro, depois de 
-                    firmado na Palavra, possa trabalhar e ajudar outros a fazer parte desse propósito. Alcançar vidas 
-                    na presença de Deus, requer algo muito especial de nós: o AMOR.
+                    Divulgar a Bíblia Sagrada para todas as nações através da tecnologia, 
+                    conectando corações e transformando vidas com a Palavra de Deus.
                   </p>
                 </div>
 
                 <div>
                   <h3 className="text-xl font-bold text-slate-800 mb-2 flex items-center">
                     <Users className="w-5 h-5 text-purple-600 mr-2" />
-                    Nosso Propósito
+                    Nossa Visão
                   </h3>
-                  <div className="text-slate-600 space-y-2 text-sm">
-                    <p>• Ser uma igreja relevante;</p>
-                    <p>• Alcançar nossa comunidade, servindo, educando e transformando vidas;</p>
-                    <p>• Trazer o mover sobrenatural de Deus através de cultos específicos;</p>
-                    <p>• Prestar assistência social aos necessitados;</p>
-                    <p>• Alcançar os perdidos;</p>
-                    <p>• Fazer de cada lar uma extensão da igreja.</p>
+                  <div className="text-slate-600 space-y-2">
+                    <p>Ser uma igreja que acompanha você onde quer que esteja, oferecendo experiências autênticas de adoração e comunhão tanto presencial quanto digital.</p>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                      <div className="text-center p-4 bg-blue-50 rounded-lg">
+                        <div className="text-2xl font-bold text-blue-600">2100+</div>
+                        <div className="text-sm text-slate-600">Visualizações</div>
+                      </div>
+                      <div className="text-center p-4 bg-purple-50 rounded-lg">
+                        <div className="text-2xl font-bold text-purple-600">102</div>
+                        <div className="text-sm text-slate-600">Inscritos</div>
+                      </div>
+                      <div className="text-center p-4 bg-indigo-50 rounded-lg">
+                        <div className="text-2xl font-bold text-indigo-600">10k+</div>
+                        <div className="text-sm text-slate-600">Pessoas Alcançadas</div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
                 <div>
                   <h3 className="text-xl font-bold text-slate-800 mb-2 flex items-center">
                     <Globe className="w-5 h-5 text-indigo-600 mr-2" />
-                    Nossos Valores
+                    Nossos Princípios
                   </h3>
-                  <div className="text-slate-600 space-y-1 text-sm">
-                    <p>• Valorizamos a igreja local como lugar escolhido por Deus;</p>
-                    <p>• Valorizamos a obra do Espírito Santo e seus dons;</p>
-                    <p>• Valorizamos o IDE, a Grande Comissão (Mt 28:19-20);</p>
-                    <p>• Valorizamos o ensino das Escrituras;</p>
-                    <p>• Valorizamos a família como célula Máter da Igreja.</p>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="text-center p-4 border border-slate-200 rounded-lg">
+                      <h4 className="font-semibold text-slate-800 mb-2">Conteúdo Inspirador</h4>
+                      <p className="text-sm text-slate-600">Vídeos que trazem ensinamentos e reflexões sobre a Bíblia Sagrada</p>
+                    </div>
+                    <div className="text-center p-4 border border-slate-200 rounded-lg">
+                      <h4 className="font-semibold text-slate-800 mb-2">Acessibilidade Total</h4>
+                      <p className="text-sm text-slate-600">Facilitamos o acesso à Palavra de Deus para todos os públicos e culturas</p>
+                    </div>
+                    <div className="text-center p-4 border border-slate-200 rounded-lg">
+                      <h4 className="font-semibold text-slate-800 mb-2">Comunidade de Fé</h4>
+                      <p className="text-sm text-slate-600">Conecte-se com outros que compartilham o amor pela Bíblia Sagrada</p>
+                    </div>
                   </div>
                 </div>
               </div>
