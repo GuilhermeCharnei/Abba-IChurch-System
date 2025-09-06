@@ -35,16 +35,16 @@ export default function Header() {
     <>
       <header className="bg-white shadow-lg sticky top-0 z-50">
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-20">
-            <Link href="/" className="flex items-center space-x-4 hover:opacity-90 transition-opacity">
+          <div className="flex items-center justify-between h-16 sm:h-20">
+            <Link href="/" className="flex items-center space-x-2 sm:space-x-3 hover:opacity-90 transition-opacity">
               <img
                 src="/abba-logo.png"
                 alt="Abba International Church"
-                className="w-12 h-12 rounded-full object-cover border-2 border-blue-100"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-blue-100"
               />
-              <div>
-                <h1 className="text-xl font-bold text-slate-800">Abba International Church</h1>
-                <p className="text-sm text-blue-600">Portal Oficial</p>
+              <div className="min-w-0">
+                <h1 className="text-sm sm:text-lg lg:text-xl font-bold text-slate-800 truncate">Abba International Church</h1>
+                <p className="text-xs sm:text-sm text-blue-600">Portal Oficial</p>
               </div>
             </Link>
             
@@ -97,14 +97,14 @@ export default function Header() {
             </nav>
             
             <button
-              className="lg:hidden text-slate-700 hover:text-blue-600"
+              className="lg:hidden text-slate-700 hover:text-blue-600 p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               data-testid="button-mobile-menu"
             >
               {mobileMenuOpen ? (
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5 sm:w-6 sm:h-6" />
               ) : (
-                <Menu className="w-6 h-6" />
+                <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
               )}
             </button>
           </div>
