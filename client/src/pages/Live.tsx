@@ -8,23 +8,23 @@ export default function Live() {
     {
       nome: "Culto da Família",
       dia: "Domingo",
-      horario: "10:30 AM - 12:45 PM",
+      horario: "9:30 AM e 11:30 AM",
       descricao: "Culto especial para toda família com mensagem e adoração",
       icone: "👨‍👩‍👧‍👦"
     },
     {
-      nome: "Culto do Clamor",
+      nome: "Culto da Palavra",
       dia: "Quarta-feira",
-      horario: "7:30 PM - 9:00 PM", 
-      descricao: "Momento de oração, súplica e busca pela presença de Deus",
-      icone: "🙏"
+      horario: "8:00 PM", 
+      descricao: "Estudo profundo da Palavra de Deus com ensinamentos bíblicos",
+      icone: "📖"
     },
     {
-      nome: "Culto do Propósito",
+      nome: "Culto dos Jovens",
       dia: "Sexta-feira",
-      horario: "8:00 PM - 9:30 PM",
-      descricao: "Culto focado no propósito de Deus para nossas vidas",
-      icone: "🎯"
+      horario: "8:30 PM",
+      descricao: "Culto direcionado para a juventude com adoração e palavra",
+      icone: "🔥"
     }
   ];
 
