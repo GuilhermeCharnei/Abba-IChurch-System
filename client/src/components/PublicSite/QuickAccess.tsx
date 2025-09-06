@@ -25,12 +25,12 @@ export default function QuickAccess() {
 
   const quickLinks = [
     {
-      icon: Heart,
+      icon: Users,
       title: "Quem Somos",
-      description: "Conheça nossa missão, valores e história",
+      description: "Conheça nossa história, missão e valores",
       href: "/sobre",
-      color: "from-rose-400 to-rose-600",
-      gradient: "bg-gradient-to-br from-rose-50 to-rose-100",
+      color: "from-blue-400 to-blue-600",
+      gradient: "bg-gradient-to-br from-blue-50 to-blue-100",
       expandedContent: {
         subtitle: "Nossa História",
         details: "Descubra a jornada da Abba International Church e como Deus tem nos guiado ao longo dos anos.",
@@ -39,11 +39,11 @@ export default function QuickAccess() {
     },
     {
       icon: Calendar,
-      title: "Agenda",
-      description: "Programação completa de cultos e eventos",
+      title: "Agenda de Eventos",
+      description: "Confira nossos próximos cultos e eventos",
       href: "/culto",
-      color: "from-amber-400 to-orange-500",
-      gradient: "bg-gradient-to-br from-amber-50 to-orange-100",
+      color: "from-purple-400 to-purple-600",
+      gradient: "bg-gradient-to-br from-purple-50 to-purple-100",
       expandedContent: {
         subtitle: "Programação Semanal",
         details: "Confira todos os nossos cultos, eventos especiais e atividades programadas.",
@@ -51,12 +51,12 @@ export default function QuickAccess() {
       }
     },
     {
-      icon: Play,
-      title: "Vídeos",
-      description: "Assista cultos e ensinamentos online",
+      icon: BookOpen,
+      title: "Biblioteca de Vídeos",
+      description: "Acesse nossas séries bíblicas e ensinamentos",
       href: "/live",
-      color: "from-red-400 to-red-600",
-      gradient: "bg-gradient-to-br from-red-50 to-red-100",
+      color: "from-emerald-400 to-emerald-600",
+      gradient: "bg-gradient-to-br from-emerald-50 to-emerald-100",
       expandedContent: {
         subtitle: "Conteúdo Digital",
         details: "Acesse nossa biblioteca de cultos, ensinamentos e transmissões ao vivo.",
@@ -66,10 +66,10 @@ export default function QuickAccess() {
     {
       icon: Camera,
       title: "Galeria",
-      description: "Momentos especiais da nossa comunidade",
+      description: "Veja fotos dos nossos eventos e atividades",
       href: "/galeria",
-      color: "from-purple-400 to-purple-600",
-      gradient: "bg-gradient-to-br from-purple-50 to-purple-100",
+      color: "from-pink-400 to-pink-600",
+      gradient: "bg-gradient-to-br from-pink-50 to-pink-100",
       expandedContent: {
         subtitle: "Nossos Momentos",
         details: "Reviva os momentos especiais da nossa igreja através das nossas fotos.",
@@ -78,11 +78,11 @@ export default function QuickAccess() {
     },
     {
       icon: Heart,
-      title: "Oração",
-      description: "Faça seu pedido de oração",
+      title: "Mural de Oração",
+      description: "Compartilhe seus pedidos de oração",
       href: "/contato",
-      color: "from-pink-400 to-rose-500",
-      gradient: "bg-gradient-to-br from-pink-50 to-rose-100",
+      color: "from-red-400 to-red-600",
+      gradient: "bg-gradient-to-br from-red-50 to-red-100",
       expandedContent: {
         subtitle: "Mural de Oração",
         details: "Compartilhe seus pedidos de oração conosco e deixe que nossa igreja ore por você.",
@@ -90,16 +90,16 @@ export default function QuickAccess() {
       }
     },
     {
-      icon: Users,
-      title: "Ministérios",
-      description: "Descubra como servir e crescer",
-      href: "/ministerios",
-      color: "from-teal-400 to-teal-600",
-      gradient: "bg-gradient-to-br from-teal-50 to-teal-100",
+      icon: Play,
+      title: "Baixe o App",
+      description: "Tenha a igreja sempre com você",
+      href: "/contato",
+      color: "from-indigo-400 to-indigo-600",
+      gradient: "bg-gradient-to-br from-indigo-50 to-indigo-100",
       expandedContent: {
-        subtitle: "Servindo Juntos",
-        details: "Encontre seu lugar de serviço e cresça espiritualmente através dos nossos ministérios.",
-        features: ["20+ Ministérios", "Grupos de Células", "Voluntariado", "Crescimento Espiritual"]
+        subtitle: "Aplicativo Mobile",
+        details: "Baixe nosso app e tenha acesso a conteúdos exclusivos, transmissões e muito mais.",
+        features: ["Transmissões ao Vivo", "Conteúdo Exclusivo", "Notificações", "Comunidade"]
       }
     }
   ];
@@ -108,16 +108,18 @@ export default function QuickAccess() {
     const baseClasses = "w-8 h-8 text-white transition-all duration-500";
     
     switch (icon) {
-      case Calendar:
-        return `${baseClasses} group-hover:animate-flip`;
-      case Play:
-        return `${baseClasses} group-hover:animate-pulse`;
-      case Heart:
-        return `${baseClasses} group-hover:animate-heartbeat`;
-      case Camera:
-        return `${baseClasses} group-hover:animate-flash`;
       case Users:
         return `${baseClasses} group-hover:animate-bounce`;
+      case Calendar:
+        return `${baseClasses} group-hover:animate-flip`;
+      case BookOpen:
+        return `${baseClasses} group-hover:animate-pulse`;
+      case Camera:
+        return `${baseClasses} group-hover:animate-flash`;
+      case Heart:
+        return `${baseClasses} group-hover:animate-heartbeat`;
+      case Play:
+        return `${baseClasses} group-hover:animate-pulse`;
       default:
         return `${baseClasses} group-hover:animate-pulse`;
     }
