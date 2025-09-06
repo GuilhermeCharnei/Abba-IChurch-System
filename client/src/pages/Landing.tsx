@@ -58,34 +58,34 @@ export default function Landing() {
       <Hero />
       
       {/* Quick Access Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
+            <div className="text-center mb-12 sm:mb-16">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800 mb-4">
                 Explore Nossa Igreja
               </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              <p className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto px-4">
                 Descubra tudo o que a ABBA International Church tem para oferecer
               </p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {quickLinks.map((link, index) => {
                 const IconComponent = link.icon;
                 return (
                   <Link key={index} href={link.href}>
-                    <div className="group bg-white rounded-2xl p-8 shadow-lg border border-slate-200 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
-                      <div className={`w-16 h-16 bg-gradient-to-r ${link.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                        <IconComponent className="w-8 h-8 text-white" />
+                    <div className="group bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-200 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                      <div className={`w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-r ${link.color} rounded-2xl flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                        <IconComponent className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
                       </div>
-                      <h3 className="text-xl font-bold text-slate-800 mb-3 group-hover:text-blue-600 transition-colors">
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-2 sm:mb-3 group-hover:text-blue-600 transition-colors">
                         {link.title}
                       </h3>
-                      <p className="text-slate-600 mb-4 leading-relaxed">
+                      <p className="text-slate-600 mb-3 sm:mb-4 leading-relaxed text-sm sm:text-base">
                         {link.description}
                       </p>
-                      <div className="flex items-center text-blue-600 group-hover:text-blue-700 font-medium">
+                      <div className="flex items-center text-blue-600 group-hover:text-blue-700 font-medium text-sm sm:text-base">
                         <span>Explorar</span>
                         <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                       </div>

@@ -33,21 +33,21 @@ export default function Footer() {
   return (
     <footer className="bg-slate-800 text-white">
       <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {/* Church Info */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-4 mb-6">
+            <div className="flex items-center gap-3 sm:gap-4 mb-6">
               <img
                 src="/abba-logo.png"
                 alt="Abba International Church"
-                className="w-16 h-16 rounded-full object-cover border-2 border-blue-400"
+                className="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-blue-400"
               />
               <div>
-                <h3 className="text-2xl font-bold text-white">Abba International Church</h3>
-                <p className="text-blue-200">Divulgando a Bíblia Sagrada</p>
+                <h3 className="text-lg sm:text-2xl font-bold text-white">Abba International Church</h3>
+                <p className="text-blue-200 text-sm sm:text-base">Divulgando a Bíblia Sagrada</p>
               </div>
             </div>
-            <p className="text-slate-300 leading-relaxed mb-6">
+            <p className="text-slate-300 leading-relaxed mb-6 text-sm sm:text-base">
               Nossa missão é divulgar a Bíblia Sagrada para todas as nações, 
               compartilhando a palavra de Deus através de conteúdo digital 
               inspirador que toca corações e transforma vidas.
@@ -61,7 +61,7 @@ export default function Footer() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center text-slate-300 ${social.color} transition-all duration-300 hover:scale-110`}
+                    className={`w-8 h-8 sm:w-10 sm:h-10 bg-slate-700 rounded-full flex items-center justify-center text-slate-300 ${social.color} transition-all duration-300 hover:scale-110`}
                     aria-label={social.name}
                   >
                     <Icon className="w-5 h-5" />

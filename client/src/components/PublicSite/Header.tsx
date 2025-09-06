@@ -112,8 +112,8 @@ export default function Header() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-slate-200 shadow-lg">
-            <div className="container mx-auto px-4 py-4 space-y-4">
+          <div className="lg:hidden bg-white border-t border-slate-200 shadow-lg absolute top-full left-0 right-0 z-40">
+            <div className="container mx-auto px-4 py-4 space-y-4 max-h-screen overflow-y-auto">
               {menuItems.map((item) => (
                 item.hasDropdown ? (
                   <div key={item.label} className="space-y-2">
