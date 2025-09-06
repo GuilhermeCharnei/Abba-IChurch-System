@@ -13,6 +13,7 @@ export default function Header() {
   };
 
   const menuItems = [
+    { label: "HOME", href: "/" },
     { label: "Quem Somos", href: "/sobre" },
     { label: "Agenda", href: "/agenda" },
     { label: "Biblioteca", href: "/biblioteca" },
