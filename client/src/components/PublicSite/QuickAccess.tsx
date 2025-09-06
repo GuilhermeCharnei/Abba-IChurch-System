@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Calendar, MapPin, Mail, BookOpen, Users, Heart, Play, Camera, ChevronRight, X } from "lucide-react";
+import { Calendar, MapPin, Mail, BookOpen, Users, Heart, Play, Camera, ChevronRight, X, Building2, CalendarDays, Video, ImageIcon, MessageCircleHeart, Smartphone } from "lucide-react";
 
 export default function QuickAccess() {
   const [isVisible, setIsVisible] = useState(false);
@@ -25,12 +25,12 @@ export default function QuickAccess() {
 
   const quickLinks = [
     {
-      icon: Users,
+      icon: Building2,
       title: "Quem Somos",
       description: "Conheça nossa história, missão e valores",
       href: "/sobre",
-      color: "from-blue-400 to-blue-600",
-      gradient: "bg-gradient-to-br from-blue-50 to-blue-100",
+      color: "from-slate-600 to-slate-800",
+      gradient: "bg-gradient-to-br from-slate-50 to-slate-100",
       expandedContent: {
         subtitle: "Nossa História",
         details: "Descubra a jornada da Abba International Church e como Deus tem nos guiado ao longo dos anos.",
@@ -38,12 +38,12 @@ export default function QuickAccess() {
       }
     },
     {
-      icon: Calendar,
+      icon: CalendarDays,
       title: "Agenda de Eventos",
       description: "Confira nossos próximos cultos e eventos",
       href: "/culto",
-      color: "from-purple-400 to-purple-600",
-      gradient: "bg-gradient-to-br from-purple-50 to-purple-100",
+      color: "from-amber-600 to-orange-700",
+      gradient: "bg-gradient-to-br from-amber-50 to-orange-100",
       expandedContent: {
         subtitle: "Programação Semanal",
         details: "Confira todos os nossos cultos, eventos especiais e atividades programadas.",
@@ -51,12 +51,12 @@ export default function QuickAccess() {
       }
     },
     {
-      icon: BookOpen,
+      icon: Video,
       title: "Biblioteca de Vídeos",
       description: "Acesse nossas séries bíblicas e ensinamentos",
       href: "/live",
-      color: "from-emerald-400 to-emerald-600",
-      gradient: "bg-gradient-to-br from-emerald-50 to-emerald-100",
+      color: "from-emerald-600 to-teal-700",
+      gradient: "bg-gradient-to-br from-emerald-50 to-teal-100",
       expandedContent: {
         subtitle: "Conteúdo Digital",
         details: "Acesse nossa biblioteca de cultos, ensinamentos e transmissões ao vivo.",
@@ -64,12 +64,12 @@ export default function QuickAccess() {
       }
     },
     {
-      icon: Camera,
+      icon: ImageIcon,
       title: "Galeria",
       description: "Veja fotos dos nossos eventos e atividades",
       href: "/galeria",
-      color: "from-pink-400 to-pink-600",
-      gradient: "bg-gradient-to-br from-pink-50 to-pink-100",
+      color: "from-violet-600 to-purple-700",
+      gradient: "bg-gradient-to-br from-violet-50 to-purple-100",
       expandedContent: {
         subtitle: "Nossos Momentos",
         details: "Reviva os momentos especiais da nossa igreja através das nossas fotos.",
@@ -77,12 +77,12 @@ export default function QuickAccess() {
       }
     },
     {
-      icon: Heart,
+      icon: MessageCircleHeart,
       title: "Mural de Oração",
       description: "Compartilhe seus pedidos de oração",
       href: "/contato",
-      color: "from-red-400 to-red-600",
-      gradient: "bg-gradient-to-br from-red-50 to-red-100",
+      color: "from-rose-600 to-pink-700",
+      gradient: "bg-gradient-to-br from-rose-50 to-pink-100",
       expandedContent: {
         subtitle: "Mural de Oração",
         details: "Compartilhe seus pedidos de oração conosco e deixe que nossa igreja ore por você.",
@@ -90,12 +90,12 @@ export default function QuickAccess() {
       }
     },
     {
-      icon: Play,
+      icon: Smartphone,
       title: "Baixe o App",
       description: "Tenha a igreja sempre com você",
       href: "/contato",
-      color: "from-indigo-400 to-indigo-600",
-      gradient: "bg-gradient-to-br from-indigo-50 to-indigo-100",
+      color: "from-blue-600 to-indigo-700",
+      gradient: "bg-gradient-to-br from-blue-50 to-indigo-100",
       expandedContent: {
         subtitle: "Aplicativo Mobile",
         details: "Baixe nosso app e tenha acesso a conteúdos exclusivos, transmissões e muito mais.",
@@ -108,17 +108,17 @@ export default function QuickAccess() {
     const baseClasses = "w-8 h-8 text-white transition-all duration-500";
     
     switch (icon) {
-      case Users:
+      case Building2:
         return `${baseClasses} group-hover:animate-bounce`;
-      case Calendar:
+      case CalendarDays:
         return `${baseClasses} group-hover:animate-flip`;
-      case BookOpen:
+      case Video:
         return `${baseClasses} group-hover:animate-pulse`;
-      case Camera:
+      case ImageIcon:
         return `${baseClasses} group-hover:animate-flash`;
-      case Heart:
+      case MessageCircleHeart:
         return `${baseClasses} group-hover:animate-heartbeat`;
-      case Play:
+      case Smartphone:
         return `${baseClasses} group-hover:animate-pulse`;
       default:
         return `${baseClasses} group-hover:animate-pulse`;
