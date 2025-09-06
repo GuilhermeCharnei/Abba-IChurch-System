@@ -18,14 +18,17 @@ export default function Header() {
     { label: "Biblioteca", href: "/biblioteca" },
     { label: "Galeria", href: "/galeria" },
     { 
-      label: "Comunidade", 
+      label: "MAIS", 
       href: "#", 
       hasDropdown: true,
       submenu: [
-        { label: "Mural de Oração", href: "/oracao" },
         { label: "Ministérios", href: "/ministerios" },
+        { label: "Mural de Oração", href: "/oracao" },
         { label: "Grupos", href: "/grupos" },
-        { label: "App Download", href: "/app" }
+        { label: "Escola Bíblica", href: "/escola-biblica" },
+        { label: "Doações", href: "/doacoes" },
+        { label: "App Download", href: "/app" },
+        { label: "Transmissão Ao Vivo", href: "/live" }
       ]
     },
     { label: "Contato", href: "/contato" },

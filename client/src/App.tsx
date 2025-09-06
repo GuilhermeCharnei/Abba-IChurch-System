@@ -12,6 +12,7 @@ import GaleriaPublica from "@/pages/GaleriaPublica";
 import Oracao from "@/pages/Oracao";
 import Grupos from "@/pages/Grupos";
 import AppDownloadPage from "@/pages/AppDownload";
+import Live from "@/pages/Live";
 import Contact from "@/pages/Contact";
 import Dashboard from "@/pages/Dashboard";
 import Checkout from "@/pages/checkout";
@@ -47,6 +48,7 @@ function Router() {
           <Route path="/oracao" component={Oracao} />
           <Route path="/grupos" component={Grupos} />
           <Route path="/app" component={AppDownloadPage} />
+          <Route path="/live" component={Live} />
           <Route path="/contato" component={Contact} />
           <Route path="/ministerios" component={Ministerios} />
           <Route path="/escola-biblica" component={EscolaBiblica} />

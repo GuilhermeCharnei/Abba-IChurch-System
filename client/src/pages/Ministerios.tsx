@@ -1,51 +1,181 @@
 import { Button } from "@/components/ui/button";
-import { Heart, Users, Globe, ArrowRight, Calendar, MapPin, Music, Video, Image, BookOpen } from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
-import type { Ministry } from "@shared/schema";
+import Header from "@/components/PublicSite/Header";
+import Footer from "@/components/PublicSite/Footer";
+import { 
+  Heart, Users, Globe, ArrowRight, Calendar, MapPin, Music, Video, Image, BookOpen,
+  Baby, UserCheck, Droplets, GraduationCap, Camera, Megaphone, Handshake, Shield,
+  Mic, Monitor, Drama, Cross, School, HandHeart
+} from "lucide-react";
 
 export default function Ministerios() {
-  const { data: ministriesData = [], isLoading } = useQuery<Ministry[]>({
-    queryKey: ["/api/ministries"],
-  });
+  // Ministérios reais do site oficial da ABBA International Church
+  const ministerios = [
+    {
+      title: "Abba Christian Academy",
+      description: "Academia cristã com ensino de qualidade baseado em valores bíblicos",
+      icon: School,
+      coordenador: "Pr. Clewson Oliveira",
+      contato: "",
+      categoria: "Educação"
+    },
+    {
+      title: "Ação Social", 
+      description: "Ministério dedicado a ajudar os necessitados da comunidade",
+      icon: HandHeart,
+      coordenador: "Adelaide",
+      contato: "adelaidemarinho@hotmail.com • (516) 633-3805",
+      categoria: "Social"
+    },
+    {
+      title: "Adolescentes",
+      description: "Ministério focado no crescimento espiritual dos adolescentes",
+      icon: Users,
+      coordenador: "Wanessa",
+      contato: "(781) 521-2171",
+      categoria: "Faixa Etária"
+    },
+    {
+      title: "Batismo",
+      description: "Preparação e realização de batismos na igreja",
+      icon: Droplets,
+      coordenador: "Gustavo",
+      contato: "lgmartins@outlook.com • (954) 993-7828",
+      categoria: "Sacramento"
+    },
+    {
+      title: "Casais",
+      description: "Fortalecimento de relacionamentos matrimoniais segundo a Palavra",
+      icon: Heart,
+      coordenador: "Pr. Eduardo Ramos e Pra. Renata",
+      contato: "",
+      categoria: "Família"
+    },
+    {
+      title: "Consolidação",
+      description: "Acompanhamento e consolidação de novos convertidos",
+      icon: UserCheck,
+      coordenador: "Pr. Eberval",
+      contato: "eberchef29@hotmail.com • (754) 235-2734",
+      categoria: "Discipulado"
+    },
+    {
+      title: "Crianças",
+      description: "Ministério infantil com ensino bíblico adaptado para crianças",
+      icon: Baby,
+      coordenador: "Marta e Ricardo Martins",
+      contato: "martarmg@gmail.com • (561) 674-5596",
+      categoria: "Faixa Etária"
+    },
+    {
+      title: "Diáconos",
+      description: "Ministério diaconal servindo à igreja e comunidade",
+      icon: Shield,
+      coordenador: "Judson",
+      contato: "Judsonmt@yahoo.com.br • (516) 263-4878",
+      categoria: "Liderança"
+    },
+    {
+      title: "Diretor de Música e Arte",
+      description: "Coordenação de toda a parte musical e artística da igreja",
+      icon: Music,
+      coordenador: "Gilmar",
+      contato: "gilmar.moraes1@hotmail.com • (561) 929-1403",
+      categoria: "Arte"
+    },
+    {
+      title: "Evangelismo e Discipulado",
+      description: "Evangelização e formação de discípulos comprometidos",
+      icon: Globe,
+      coordenador: "Pastor José Soares",
+      contato: "bostonjsl@hotmail.com • (617) 606-2916",
+      categoria: "Evangelismo"
+    },
+    {
+      title: "Fotografia",
+      description: "Registro fotográfico dos eventos e atividades da igreja",
+      icon: Camera,
+      coordenador: "Patrícia",
+      contato: "patriciafarina@live.com • (954) 734-3427",
+      categoria: "Mídia"
+    },
+    {
+      title: "Homens",
+      description: "Ministério masculino focado no crescimento espiritual dos homens",
+      icon: Users,
+      coordenador: "Pr. Rúben",
+      contato: "nossacasita2@hotmail.com • (954) 663-7690",
+      categoria: "Específico"
+    },
+    {
+      title: "Jovens",
+      description: "Ministério jovem com atividades e ensino para juventude",
+      icon: Users,
+      coordenador: "Alessandro e Priscila",
+      contato: "alessandrojordao02@gmail.com • (561) 674-5036",
+      categoria: "Faixa Etária"
+    },
+    {
+      title: "Junta Diaconal e Recepção",
+      description: "Recepção e acolhimento dos visitantes e membros",
+      icon: Handshake,
+      coordenador: "Pr. Paulo e Carla",
+      contato: "wanessalula@hotmail.com • (781) 521-2171",
+      categoria: "Recepção"
+    },
+    {
+      title: "Mídia Social",
+      description: "Gestão das redes sociais e comunicação digital da igreja",
+      icon: Megaphone,
+      coordenador: "Zal",
+      contato: "zal_dantas28@hotmail.com • (561) 350-2372",
+      categoria: "Mídia"
+    },
+    {
+      title: "Missões",
+      description: "Trabalho missionário e evangelístico local e internacional",
+      icon: Globe,
+      coordenador: "Pr. Clésio e Vânia",
+      contato: "(561) 403-8421",
+      categoria: "Missões"
+    },
+    {
+      title: "Mulheres",
+      description: "Ministério feminino dedicado ao crescimento espiritual das mulheres",
+      icon: Users,
+      coordenador: "Pra. Gisele",
+      contato: "gidental@yahoo.com • (561) 376-5839",
+      categoria: "Específico"
+    },
+    {
+      title: "Oração e Intercessão",
+      description: "Ministério de oração e intercessão pela igreja e comunidade",
+      icon: Heart,
+      coordenador: "Pr. Jeozadaque e Pra. Rose",
+      contato: "jeozadaquerj@gmail.com • (561) 257-7663",
+      categoria: "Oração"
+    },
+    {
+      title: "Produção Audiovisual",
+      description: "Produção de conteúdo audiovisual para os cultos e eventos",
+      icon: Video,
+      coordenador: "Eddie",
+      contato: "(561) 507-4752",
+      categoria: "Mídia"
+    },
+    {
+      title: "Teatro",
+      description: "Ministério teatral com apresentações e dramatizações bíblicas",
+      icon: Drama,
+      coordenador: "Kathleen Benevides",
+      contato: "kathleen_benevides@hotmail.com • +1 (561) 618-5961",
+      categoria: "Arte"
+    }
+  ];
 
-  // Map database data to display format
-  const ministerios = ministriesData.map(ministry => {
-    // Map icon names to actual icon components
-    const getIcon = (iconName: string) => {
-      const iconMap: { [key: string]: any } = {
-        BookOpen,
-        Heart,
-        Globe,
-        Users,
-        Music,
-        Video,
-        Image,
-      };
-      return iconMap[iconName] || Users;
-    };
-
-    return {
-      title: ministry.title,
-      description: ministry.description,
-      icon: getIcon(ministry.icon),
-      coordenador: ministry.coordinator,
-      contato: ministry.contact || "",
-      categoria: ministry.category
-    };
-  });
-
-
-  // Loading state
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full"></div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-slate-50">
+      <Header />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700 text-white py-20">
         <div className="container mx-auto px-4">
@@ -206,6 +336,8 @@ export default function Ministerios() {
           </div>
         </div>
       </section>
+      
+      <Footer />
     </div>
   );
 }
