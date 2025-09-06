@@ -17,7 +17,7 @@ export default function Contact() {
     {
       icon: MapPin,
       title: "Endereço",
-      details: "Em breve mais informações",
+      details: "4171 W Hillsboro Blvd, Suite 5\nCoconut Creek, FL 33073",
       gradient: "from-blue-500 to-purple-600"
     },
     {

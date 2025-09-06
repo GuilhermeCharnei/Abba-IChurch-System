@@ -102,9 +102,12 @@ export default function Footer() {
                 <Phone className="w-5 h-5 text-blue-400" />
                 <span className="text-slate-300">Em breve</span>
               </div>
-              <div className="flex items-center gap-3">
-                <MapPin className="w-5 h-5 text-blue-400" />
-                <span className="text-slate-300">Em breve</span>
+              <div className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-blue-400 mt-0.5" />
+                <div className="text-slate-300">
+                  <div>4171 W Hillsboro Blvd, Suite 5</div>
+                  <div>Coconut Creek, FL 33073</div>
+                </div>
               </div>
             </div>
 
