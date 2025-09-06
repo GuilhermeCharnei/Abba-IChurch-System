@@ -4,7 +4,7 @@ import CallToAction from "@/components/PublicSite/CallToAction";
 import Footer from "@/components/PublicSite/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, Calendar, BookOpen, Users, Camera, Heart, Smartphone } from "lucide-react";
+import { ArrowRight, CalendarDays, Video, Building2, ImageIcon, MessageCircleHeart, Smartphone } from "lucide-react";
 
 export default function Landing() {
   const quickLinks = [
@@ -12,43 +12,43 @@ export default function Landing() {
       title: "Quem Somos",
       description: "Conheça nossa história, missão e valores",
       href: "/sobre",
-      icon: Users,
-      color: "from-blue-500 to-blue-600"
+      icon: Building2,
+      color: "from-slate-600 to-slate-800"
     },
     {
       title: "Agenda de Eventos",
       description: "Confira nossos próximos cultos e eventos",
       href: "/agenda",
-      icon: Calendar,
-      color: "from-purple-500 to-purple-600"
+      icon: CalendarDays,
+      color: "from-amber-600 to-orange-700"
     },
     {
       title: "Biblioteca de Vídeos",
       description: "Acesse nossas séries bíblicas e ensinamentos",
       href: "/biblioteca",
-      icon: BookOpen,
-      color: "from-green-500 to-green-600"
+      icon: Video,
+      color: "from-emerald-600 to-teal-700"
     },
     {
       title: "Galeria",
       description: "Veja fotos dos nossos eventos e atividades",
       href: "/galeria",
-      icon: Camera,
-      color: "from-pink-500 to-pink-600"
+      icon: ImageIcon,
+      color: "from-violet-600 to-purple-700"
     },
     {
       title: "Mural de Oração",
       description: "Compartilhe seus pedidos de oração",
       href: "/oracao",
-      icon: Heart,
-      color: "from-red-500 to-red-600"
+      icon: MessageCircleHeart,
+      color: "from-rose-600 to-pink-700"
     },
     {
       title: "Baixe o App",
       description: "Tenha a igreja sempre com você",
       href: "/app",
       icon: Smartphone,
-      color: "from-indigo-500 to-indigo-600"
+      color: "from-blue-600 to-indigo-700"
     }
   ];
 

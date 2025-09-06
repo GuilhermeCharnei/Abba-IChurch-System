@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Users, ChevronDown } from "lucide-react";
+import { Menu, X, LogIn, ChevronDown } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Menu as HeadlessMenu } from "@headlessui/react";
 
@@ -90,7 +90,7 @@ export default function Header() {
                 className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-2 rounded-lg font-semibold"
                 data-testid="button-entrar"
               >
-                <Users className="w-4 h-4 mr-2" />
+                <LogIn className="w-4 h-4 mr-2" />
                 ENTRAR
               </Button>
             </nav>
@@ -149,7 +149,7 @@ export default function Header() {
                 className="w-full bg-blue-600 hover:bg-blue-700 text-white mt-4"
                 data-testid="mobile-button-entrar"
               >
-                <Users className="w-4 h-4 mr-2" />
+                <LogIn className="w-4 h-4 mr-2" />
                 ENTRAR
               </Button>
             </div>
