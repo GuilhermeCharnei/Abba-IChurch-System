@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Calendar, Users, Heart, Gift, ArrowRight } from "lucide-react";
+import { Calendar, Users, Heart, ArrowRight } from "lucide-react";
 
 export default function CallToAction() {
   return (
@@ -19,7 +19,7 @@ export default function CallToAction() {
           </div>
 
           {/* Cards de Ação */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             
             {/* Próximo Culto */}
             <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 text-center text-white border border-white/20 hover:bg-white/15 transition-all duration-300">
@@ -28,7 +28,7 @@ export default function CallToAction() {
               </div>
               <h3 className="text-xl font-bold mb-4">Próximo Culto</h3>
               <p className="text-blue-100 mb-6">
-                Domingo, 10:30h<br />
+                Domingo, 9:30h e 11:30h<br />
                 Culto da Família
               </p>
               <Button className="w-full bg-white text-blue-700 hover:bg-blue-50">
@@ -53,20 +53,6 @@ export default function CallToAction() {
               </Button>
             </div>
 
-            {/* Doe Agora */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 text-center text-white border border-white/20 hover:bg-white/15 transition-all duration-300">
-              <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Gift className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-bold mb-4">Apoie Nossa Missão</h3>
-              <p className="text-blue-100 mb-6">
-                Contribua para levar a<br />
-                Palavra a mais pessoas
-              </p>
-              <Button className="w-full bg-yellow-500 text-yellow-900 hover:bg-yellow-400">
-                Doar Agora
-              </Button>
-            </div>
           </div>
 
           {/* Seção Principal de CTA */}
