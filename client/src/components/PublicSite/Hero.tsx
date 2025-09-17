@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Play, Calendar, MapPin } from "lucide-react";
+import { Play, MapPin } from "lucide-react";
+import EventCarousel from "./EventCarousel";
 
 export default function Hero() {
   return (
@@ -58,31 +59,9 @@ export default function Hero() {
             </Button>
           </div>
 
-          {/* Schedule Info */}
-          <div className="mt-8 sm:mt-12 p-4 sm:p-6 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 max-w-2xl mx-4 sm:mx-auto animate-fade-in" style={{animationDelay: '0.6s'}}>
-            <div className="flex items-center justify-center mb-4">
-              <Calendar className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3 text-blue-300" />
-              <h3 className="text-lg sm:text-xl font-semibold text-white">Programação de Cultos</h3>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-sm">
-              <div className="text-center">
-                <div className="font-semibold text-blue-200">Domingo</div>
-                <div className="text-white/90">Culto da Família</div>
-                <div className="text-blue-100 text-xs space-y-1">
-                  <div>9:30AM e 11:30AM</div>
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="font-semibold text-blue-200">Quarta-feira</div>
-                <div className="text-white/90">Culto da Palavra</div>
-                <div className="text-blue-100 text-xs">8:00PM</div>
-              </div>
-              <div className="text-center">
-                <div className="font-semibold text-blue-200">Sexta-feira</div>
-                <div className="text-white/90">Culto dos Jovens</div>
-                <div className="text-blue-100 text-xs">8:30PM</div>
-              </div>
-            </div>
+          {/* Event Carousel */}
+          <div className="mt-8 sm:mt-12 max-w-4xl mx-4 sm:mx-auto animate-fade-in" style={{animationDelay: '0.6s'}}>
+            <EventCarousel />
           </div>
         </div>
       </div>

@@ -1,6 +1,5 @@
 import Header from "@/components/PublicSite/Header";
 import Hero from "@/components/PublicSite/Hero";
-import EventCarousel from "@/components/PublicSite/EventCarousel";
 import CallToAction from "@/components/PublicSite/CallToAction";
 import Footer from "@/components/PublicSite/Footer";
 import { Button } from "@/components/ui/button";
@@ -57,7 +56,6 @@ export default function Landing() {
     <div className="min-h-screen bg-background">
       <Header />
       <Hero />
-      <EventCarousel />
       
       {/* Quick Access Section */}
       <section className="py-12 sm:py-16 lg:py-20 bg-white">
