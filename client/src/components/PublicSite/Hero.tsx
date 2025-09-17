@@ -39,8 +39,13 @@ export default function Hero() {
             Divulgando a Bíblia Sagrada para todos os povos. Com você onde quer que esteja - presencial ou ao vivo
           </p>
 
+          {/* Event Carousel */}
+          <div className="mt-8 sm:mt-12 max-w-4xl mx-4 sm:mx-auto animate-fade-in" style={{animationDelay: '0.4s'}}>
+            <EventCarousel />
+          </div>
+
           {/* CTA Buttons */}
-          <div className="flex flex-col gap-4 sm:gap-6 justify-center items-center animate-slide-up px-4" style={{animationDelay: '0.4s'}}>
+          <div className="flex flex-col gap-4 sm:gap-6 justify-center items-center animate-slide-up px-4 mt-8 sm:mt-12" style={{animationDelay: '0.6s'}}>
             <Button 
               size="lg"
               className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg rounded-xl transition-all duration-300 hover:scale-105 shadow-xl"
@@ -57,11 +62,6 @@ export default function Hero() {
               <MapPin className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3" />
               Fazer Pedido de Oração
             </Button>
-          </div>
-
-          {/* Event Carousel */}
-          <div className="mt-8 sm:mt-12 max-w-4xl mx-4 sm:mx-auto animate-fade-in" style={{animationDelay: '0.6s'}}>
-            <EventCarousel />
           </div>
         </div>
       </div>
