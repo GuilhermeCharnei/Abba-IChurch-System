@@ -10,16 +10,7 @@ import { eq } from "drizzle-orm";
 // TODO: Enable object storage when dependencies are available
 // import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
 // import { ObjectPermission } from "./objectAcl";
-import Stripe from "stripe";
 import { randomUUID } from "crypto";
-
-// Only initialize Stripe if the secret key is available
-let stripe: Stripe | null = null;
-if (process.env.STRIPE_SECRET_KEY) {
-  stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-    apiVersion: "2023-10-16",
-  });
-}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
