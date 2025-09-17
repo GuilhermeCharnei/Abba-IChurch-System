@@ -56,20 +56,25 @@ export default function Landing() {
       <Header />
       <EventCarousel />
       
-      {/* Conheça nossa Igreja - Similar ao PIB "Sou Novo por aqui" */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
+      {/* Conheça nossa Igreja - Com background escuro */}
+      <section className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="h-full w-full bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[length:50px_50px]"></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
               Conheça Nossa Igreja
             </h2>
-            <p className="text-xl text-slate-600 mb-8 leading-relaxed">
+            <p className="text-xl text-blue-100 mb-8 leading-relaxed">
               Descubra aqui os seus primeiros passos com a gente!
               Venha fazer parte da família Abba International Church.
             </p>
             <Button 
               size="lg"
-              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 text-lg rounded-xl font-semibold transition-all duration-300 hover:scale-105 shadow-xl"
+              className="bg-white/20 border-2 border-white/50 text-white hover:bg-white hover:text-slate-900 px-8 py-4 text-lg rounded-xl font-semibold transition-all duration-300 hover:scale-105 shadow-xl backdrop-blur-sm"
               onClick={() => window.location.href = '/sobre'}
               data-testid="button-conhecer-igreja"
             >
