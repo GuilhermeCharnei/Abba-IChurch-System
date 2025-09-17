@@ -1,71 +1,111 @@
 import { Button } from "@/components/ui/button";
-import { Play, MapPin } from "lucide-react";
+import { Play, MapPin, ArrowRight } from "lucide-react";
 import EventCarousel from "./EventCarousel";
+import { useLocation } from "wouter";
 
 export default function Hero() {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Video/Image */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
-        <div className="absolute inset-0 bg-black/40"></div>
-        {/* Pattern overlay */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="h-full w-full bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[length:50px_50px]"></div>
-        </div>
-      </div>
+  const [, navigate] = useLocation();
 
-      {/* Content */}
-      <div className="relative container mx-auto px-4 text-center text-white">
-        <div className="max-w-4xl mx-auto">
+  return (
+    <section className="bg-gray-50 dark:bg-gray-900">
+      {/* Primeiro Banner - Conheça a Abba International Church */}
+      <div 
+        className="relative min-h-[50vh] md:min-h-[60vh] bg-gradient-to-r from-blue-900 via-purple-900 to-indigo-900 flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-[1.01]"
+        onClick={() => navigate('/sobre')}
+        data-testid="banner-conheca-abba"
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            navigate('/sobre');
+          }
+        }}
+        aria-label="Clique para conhecer mais sobre a Abba International Church"
+      >
+        {/* Background overlay */}
+        <div className="absolute inset-0 bg-black/30" />
+        
+        {/* Pattern overlay */}
+        <div className="absolute inset-0 opacity-20">
+          <div className="h-full w-full bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[length:60px_60px]"></div>
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 text-center text-white px-4">
           {/* Logo */}
-          <div className="mb-8 animate-fade-in">
+          <div className="mb-6">
             <img
               src="/abba-logo.png"
               alt="Abba International Church"
-              className="w-24 h-24 mx-auto rounded-full object-cover shadow-2xl border-4 border-white/20"
+              className="w-20 h-20 mx-auto rounded-full object-cover shadow-2xl border-4 border-white/30"
             />
           </div>
 
-          {/* Main Title */}
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-6 animate-slide-up px-4">
-            <span className="block text-white">Abba International</span>
-            <span className="block bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-              Church
-            </span>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            CONHEÇA A <span className="text-yellow-300">ABBA INTERNATIONAL CHURCH</span>
           </h1>
-
-          {/* Subtitle */}
-          <p className="text-lg sm:text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed animate-slide-up px-4" style={{animationDelay: '0.2s'}}>
-            Divulgando a Bíblia Sagrada para todos os povos. Com você onde quer que esteja - presencial ou ao vivo
+          
+          <p className="text-xl text-blue-100 mb-6 max-w-2xl mx-auto">
+            Divulgando a Bíblia Sagrada para todos os povos
           </p>
 
-          {/* Event Carousel */}
-          <div className="mt-8 sm:mt-12 max-w-4xl mx-4 sm:mx-auto animate-fade-in" style={{animationDelay: '0.4s'}}>
+          <Button 
+            size="lg"
+            className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold px-8 py-3 rounded-full transition-all duration-300 hover:scale-105 shadow-xl"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate('/sobre');
+            }}
+          >
+            SEJA BEM-VINDO!
+            <ArrowRight className="w-5 h-5 ml-2" />
+          </Button>
+        </div>
+      </div>
+
+      {/* Segundo Banner - Próximos Eventos */}
+      <div className="bg-white dark:bg-gray-800 py-8">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-6">
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              Próximos Eventos
+            </h2>
+            <p className="text-gray-600 dark:text-gray-300">
+              Confira nossa programação especial
+            </p>
+          </div>
+          
+          {/* Event Carousel - Ajustado para mostrar imagens completas */}
+          <div className="max-w-6xl mx-auto">
             <EventCarousel />
           </div>
+        </div>
+      </div>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col gap-4 sm:gap-6 justify-center items-center animate-slide-up px-4 mt-8 sm:mt-12" style={{animationDelay: '0.6s'}}>
+      {/* CTA Buttons */}
+      <div className="bg-gradient-to-r from-blue-600 to-purple-600 py-8">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button 
               size="lg"
-              className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg rounded-xl transition-all duration-300 hover:scale-105 shadow-xl"
+              className="w-full sm:w-auto bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 text-lg rounded-xl transition-all duration-300 hover:scale-105 shadow-xl font-semibold"
               onClick={() => window.open('https://www.youtube.com/@AbbaiChurch', '_blank')}
             >
-              <Play className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3" />
+              <Play className="w-6 h-6 mr-3" />
               Assistir ao Vivo
             </Button>
             <Button 
               size="lg"
-              className="w-full sm:w-auto bg-white/20 border-2 border-white/50 text-white hover:bg-white hover:text-slate-900 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg rounded-xl transition-all duration-300 hover:scale-105 shadow-xl backdrop-blur-sm"
-              onClick={() => window.location.href = '/contato'}
+              className="w-full sm:w-auto bg-transparent border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 text-lg rounded-xl transition-all duration-300 hover:scale-105 shadow-xl font-semibold"
+              onClick={() => navigate('/oracao')}
             >
-              <MapPin className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3" />
+              <MapPin className="w-6 h-6 mr-3" />
               Fazer Pedido de Oração
             </Button>
           </div>
         </div>
       </div>
-
     </section>
   );
 }
