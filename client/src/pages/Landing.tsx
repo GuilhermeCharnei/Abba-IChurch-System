@@ -56,8 +56,8 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <Hero />
       <EventCarousel />
+      <Hero />
       
       {/* Quick Access Section */}
       <section className="py-12 sm:py-16 lg:py-20 bg-white">
