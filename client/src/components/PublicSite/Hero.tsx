@@ -43,7 +43,7 @@ export default function Hero() {
           </div>
 
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            CONHEÇA A <span className="text-yellow-300">ABBA INTERNATIONAL CHURCH</span>
+            CONHEÇA A <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">ABBA INTERNATIONAL CHURCH</span>
           </h1>
           
           <p className="text-xl text-blue-100 mb-6 max-w-2xl mx-auto">
