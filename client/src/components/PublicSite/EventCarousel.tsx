@@ -16,8 +16,6 @@ interface Event {
 export default function EventCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  // Debug: Vou simplificar primeiro para garantir que aparece
-  console.log("EventCarousel está renderizando");
 
   const events: Event[] = [
     {

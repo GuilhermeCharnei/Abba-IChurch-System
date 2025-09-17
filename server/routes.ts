@@ -58,65 +58,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Stripe payment routes
-  app.post("/api/create-payment-intent", async (req, res) => {
-    try {
-      if (!stripe) {
-        return res.status(500).json({ message: "Stripe not configured. Please add STRIPE_SECRET_KEY in settings." });
-      }
-      
-      const { amount, eventId, userId } = req.body;
-      
-      const paymentIntent = await stripe.paymentIntents.create({
-        amount: Math.round(amount * 100), // Convert to cents
-        currency: "brl",
-        metadata: {
-          eventId,
-          userId,
-        },
-      });
-      
-      res.json({ clientSecret: paymentIntent.client_secret });
-    } catch (error: any) {
-      res.status(500).json({ message: "Error creating payment intent: " + error.message });
-    }
-  });
-
-  // Stripe webhook for payment confirmation
-  app.post("/api/stripe/webhook", async (req, res) => {
-    if (!stripe) {
-      return res.status(500).json({ message: "Stripe not configured" });
-    }
-    
-    const sig = req.headers['stripe-signature'] as string;
-    let event;
-
-    try {
-      event = stripe.webhooks.constructEvent(req.body, sig, process.env.STRIPE_WEBHOOK_SECRET!);
-    } catch (err: any) {
-      console.error('Webhook signature verification failed:', err.message);
-      return res.status(400).send(`Webhook Error: ${err.message}`);
-    }
-
-    if (event.type === 'payment_intent.succeeded') {
-      const paymentIntent = event.data.object as Stripe.PaymentIntent;
-      const { eventId, userId } = paymentIntent.metadata;
-
-      if (eventId && userId) {
-        // Generate QR code for the ticket
-        const qrCode = randomUUID();
-        
-        await storage.createEventRegistration({
-          eventId,
-          userId,
-          stripePaymentIntentId: paymentIntent.id,
-          qrCode,
-        });
-      }
-    }
-
-    res.json({ received: true });
-  });
 
   // Dashboard API routes
   
@@ -367,7 +308,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(403).json({ message: "Access denied. Admin role required." });
       }
       
-      const { sendgridApiKey, stripeSecretKey, stripePublicKey } = req.body;
+      const { sendgridApiKey } = req.body;
       const userId = req.user?.claims?.sub;
       
       // Update or create each setting
@@ -383,25 +324,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }));
       }
       
-      if (stripeSecretKey) {
-        updates.push(storage.upsertSystemSetting({
-          settingKey: 'stripe_secret_key',
-          settingValue: stripeSecretKey,
-          description: 'Stripe Secret Key for payment processing',
-          isEncrypted: true,
-          updatedBy: userId,
-        }));
-      }
-      
-      if (stripePublicKey) {
-        updates.push(storage.upsertSystemSetting({
-          settingKey: 'stripe_public_key',
-          settingValue: stripePublicKey,
-          description: 'Stripe Public Key for payment processing',
-          isEncrypted: false,
-          updatedBy: userId,
-        }));
-      }
       
       await Promise.all(updates);
       
