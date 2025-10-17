@@ -209,56 +209,190 @@ export async function setupLocalAuth(app: Express) {
     });
   });
 
-  // Página de teste simples em HTML puro
-  app.get("/test-login", (req, res) => {
+  // Nova rota /academyabba para login sem interferência
+  app.get("/academyabba", (req, res) => {
     res.send(`
       <!DOCTYPE html>
       <html>
       <head>
-        <title>Teste de Login</title>
+        <title>Abba Academy - Login</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <style>
+          * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+          }
           body {
-            font-family: Arial, sans-serif;
-            max-width: 400px;
-            margin: 100px auto;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             padding: 20px;
           }
-          input, button {
-            display: block;
+          .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
             width: 100%;
-            padding: 10px;
-            margin: 10px 0;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+          }
+          .logo {
+            width: 80px;
+            height: 80px;
+            background: #667eea;
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+          }
+          h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+          }
+          .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+          }
+          .form-group {
+            margin-bottom: 20px;
+          }
+          label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+          }
+          input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+          }
+          input:focus {
+            outline: none;
+            border-color: #667eea;
           }
           button {
-            background: #4CAF50;
+            width: 100%;
+            padding: 14px;
+            background: #667eea;
             color: white;
             border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
+            transition: background 0.3s;
           }
-          #result {
+          button:hover {
+            background: #5568d3;
+          }
+          button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+          }
+          .message {
             margin-top: 20px;
-            padding: 10px;
-            background: #f0f0f0;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+          }
+          .message.success {
+            background: #d4edda;
+            color: #155724;
+          }
+          .message.error {
+            background: #f8d7da;
+            color: #721c24;
+          }
+          .test-creds {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+          }
+          .test-creds h3 {
+            font-size: 14px;
+            color: #667eea;
+            margin-bottom: 10px;
+          }
+          .test-creds p {
+            font-size: 13px;
+            color: #666;
+            margin: 5px 0;
           }
         </style>
       </head>
       <body>
-        <h1>🧪 Página de Teste - Login Local</h1>
-        <p>Esta é uma página HTML pura para testar o login</p>
-        
-        <input type="email" id="email" placeholder="Email" value="guilherme.charnei@gmail.com">
-        <input type="password" id="password" placeholder="Senha" value="admin123">
-        <button onclick="fazerLogin()">TESTAR LOGIN</button>
-        
-        <div id="result"></div>
+        <div class="card">
+          <div class="logo">🎓</div>
+          <h1>Abba Academy</h1>
+          <p class="subtitle">Sistema de Gestão Eclesiástica</p>
+          
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                required 
+                autocomplete="email"
+                placeholder="seu@email.com"
+              >
+            </div>
+            
+            <div class="form-group">
+              <label for="password">Senha</label>
+              <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                required 
+                autocomplete="current-password"
+                placeholder="Digite sua senha"
+              >
+            </div>
+            
+            <button type="submit" id="submitBtn">ENTRAR</button>
+          </form>
+          
+          <div id="message"></div>
+          
+          <div class="test-creds">
+            <h3>🔐 Credenciais de Teste</h3>
+            <p><strong>Email:</strong> guilherme.charnei@gmail.com</p>
+            <p><strong>Senha:</strong> admin123</p>
+          </div>
+        </div>
         
         <script>
-          async function fazerLogin() {
+          async function handleLogin(event) {
+            event.preventDefault();
+            
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
-            const resultDiv = document.getElementById('result');
+            const submitBtn = document.getElementById('submitBtn');
+            const messageDiv = document.getElementById('message');
             
-            resultDiv.innerHTML = '⏳ Testando...';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Entrando...';
+            messageDiv.innerHTML = '';
             
             try {
               const response = await fetch('/api/login', {
@@ -271,15 +405,22 @@ export async function setupLocalAuth(app: Express) {
               const data = await response.json();
               
               if (response.ok) {
-                resultDiv.innerHTML = '✅ LOGIN OK! Dados: ' + JSON.stringify(data);
+                messageDiv.className = 'message success';
+                messageDiv.textContent = '✅ Login realizado com sucesso!';
                 setTimeout(() => {
                   window.location.href = '/dashboard/overview';
-                }, 1500);
+                }, 1000);
               } else {
-                resultDiv.innerHTML = '❌ Erro: ' + data.message;
+                messageDiv.className = 'message error';
+                messageDiv.textContent = '❌ ' + (data.message || 'Erro ao fazer login');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'ENTRAR';
               }
             } catch (err) {
-              resultDiv.innerHTML = '❌ Erro de conexão: ' + err.message;
+              messageDiv.className = 'message error';
+              messageDiv.textContent = '❌ Erro de conexão com o servidor';
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'ENTRAR';
             }
           }
         </script>

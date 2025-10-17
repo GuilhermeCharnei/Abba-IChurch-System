@@ -102,7 +102,7 @@ export default function Landing() {
       <Footer />
       
       {/* Admin Login Link - Fixed Position */}
-      <Link href="/auth">
+      <a href="/academyabba">
         <div className="fixed bottom-4 right-4 z-50">
           <Button
             variant="outline"
@@ -114,7 +114,7 @@ export default function Landing() {
             Admin Login
           </Button>
         </div>
-      </Link>
+      </a>
     </div>
   );
 }
