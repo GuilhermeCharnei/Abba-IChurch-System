@@ -407,10 +407,54 @@ export default function Members() {
                 accept=".xlsx,.xls"
                 className="hidden"
                 id="excel-upload"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+
+                  const formData = new FormData();
+                  formData.append('file', file);
+
+                  try {
+                    const response = await fetch('/api/members/import', {
+                      method: 'POST',
+                      body: formData,
+                      credentials: 'include',
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                      queryClient.invalidateQueries({ queryKey: ['/api/members'] });
+                      setUploadDialogOpen(false);
+                      toast({
+                        title: "Importação concluída",
+                        description: result.message,
+                      });
+                      if (result.errors.length > 0) {
+                        console.error('Erros durante importação:', result.errors);
+                      }
+                    } else {
+                      toast({
+                        title: "Erro",
+                        description: result.message || "Erro ao importar arquivo",
+                        variant: "destructive",
+                      });
+                    }
+                  } catch (error) {
+                    toast({
+                      title: "Erro",
+                      description: "Erro ao processar arquivo",
+                      variant: "destructive",
+                    });
+                  }
+
+                  e.target.value = '';
+                }}
               />
               <Button
                 variant="outline"
                 onClick={() => document.getElementById('excel-upload')?.click()}
+                data-testid="button-select-file"
               >
                 Selecionar Arquivo
               </Button>

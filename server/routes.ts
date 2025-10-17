@@ -12,6 +12,8 @@ import { eq } from "drizzle-orm";
 // import { ObjectPermission } from "./objectAcl";
 import { randomUUID } from "crypto";
 import { hasRole, isAuthenticated } from "./permissions";
+import multer from "multer";
+import XLSX from "xlsx";
 
 // Middleware to check if user is authenticated (legacy - keeping for backwards compatibility)
 function isAuthenticatedOld(req: any, res: any, next: any) {
@@ -214,6 +216,132 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error updating user role:", error);
       res.status(500).json({ message: "Failed to update user role" });
+    }
+  });
+
+  // Configure multer for Excel file upload
+  const upload = multer({ storage: multer.memoryStorage() });
+
+  app.post('/api/members/import', isAuthenticated, upload.single('file'), async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "Nenhum arquivo enviado" });
+      }
+
+      const workbook = XLSX.read(req.file.buffer, { type: 'buffer' });
+      const sheetName = workbook.SheetNames[0];
+      const worksheet = workbook.Sheets[sheetName];
+      const data = XLSX.utils.sheet_to_json(worksheet);
+
+      const results = {
+        created: 0,
+        skipped: 0,
+        errors: [] as string[],
+      };
+
+      for (const row of data as any[]) {
+        try {
+          const email = row['Email'] || row['email'] || row['E-mail'];
+          const firstName = row['Nome'] || row['First Name'] || row['firstName'];
+          const lastName = row['Sobrenome'] || row['Last Name'] || row['lastName'];
+          const phone = row['Telefone'] || row['Phone'] || row['phone'];
+          const address = row['Endereço'] || row['Endereco'] || row['Address'] || row['address'];
+          const birthDate = row['Data de Nascimento'] || row['Birth Date'] || row['birthDate'];
+
+          if (!firstName || !lastName || !email) {
+            results.errors.push(`Linha ${data.indexOf(row) + 2}: Nome, sobrenome e email são obrigatórios`);
+            continue;
+          }
+
+          const existingUser = await storage.getUserByEmail(email);
+          if (existingUser) {
+            results.skipped++;
+            continue;
+          }
+
+          await storage.createUser({
+            firstName,
+            lastName,
+            email,
+            phone,
+            address,
+            birthDate: birthDate ? new Date(birthDate) : undefined,
+            role: 'member',
+            isActive: true,
+            joinDate: new Date(),
+          });
+
+          results.created++;
+        } catch (error) {
+          results.errors.push(`Erro na linha ${data.indexOf(row) + 2}: ${error}`);
+        }
+      }
+
+      res.json({
+        message: `Importação concluída: ${results.created} criados, ${results.skipped} ignorados`,
+        ...results,
+      });
+    } catch (error) {
+      console.error("Error importing members:", error);
+      res.status(500).json({ message: "Erro ao importar membros" });
+    }
+  });
+
+  // Bulk create members
+  app.post('/api/members/bulk', isAuthenticated, async (req, res) => {
+    try {
+      const { members } = req.body;
+
+      if (!Array.isArray(members) || members.length === 0) {
+        return res.status(400).json({ message: "Lista de membros inválida" });
+      }
+
+      const results = {
+        created: 0,
+        skipped: 0,
+        errors: [] as string[],
+      };
+
+      for (const member of members) {
+        try {
+          const { firstName, lastName, email, phone, address, birthDate } = member;
+
+          if (!firstName || !lastName || !email) {
+            results.errors.push(`${email || 'Email não informado'}: Nome, sobrenome e email são obrigatórios`);
+            continue;
+          }
+
+          const existingUser = await storage.getUserByEmail(email);
+          if (existingUser) {
+            results.skipped++;
+            continue;
+          }
+
+          await storage.createUser({
+            firstName,
+            lastName,
+            email,
+            phone,
+            address,
+            birthDate: birthDate ? new Date(birthDate) : undefined,
+            role: 'member',
+            isActive: true,
+            joinDate: new Date(),
+          });
+
+          results.created++;
+        } catch (error) {
+          results.errors.push(`${member.email}: ${error}`);
+        }
+      }
+
+      res.json({
+        message: `Criação em lote concluída: ${results.created} criados, ${results.skipped} ignorados`,
+        ...results,
+      });
+    } catch (error) {
+      console.error("Error bulk creating members:", error);
+      res.status(500).json({ message: "Erro ao criar membros em lote" });
     }
   });
 
