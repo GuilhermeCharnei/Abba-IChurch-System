@@ -4,7 +4,7 @@ import CallToAction from "@/components/PublicSite/CallToAction";
 import Footer from "@/components/PublicSite/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, CalendarDays, Video, Building2, ImageIcon, MessageCircleHeart, Smartphone } from "lucide-react";
+import { ArrowRight, CalendarDays, Video, Building2, ImageIcon, MessageCircleHeart, Smartphone, Shield } from "lucide-react";
 
 export default function Landing() {
   const quickLinks = [
@@ -100,6 +100,21 @@ export default function Landing() {
       
       <CallToAction />
       <Footer />
+      
+      {/* Admin Login Link - Fixed Position */}
+      <Link href="/auth">
+        <div className="fixed bottom-4 right-4 z-50">
+          <Button
+            variant="outline"
+            size="sm"
+            className="shadow-lg bg-white/90 backdrop-blur-sm hover:bg-primary hover:text-primary-foreground transition-all"
+            data-testid="button-admin-login"
+          >
+            <Shield className="w-4 h-4 mr-2" />
+            Admin Login
+          </Button>
+        </div>
+      </Link>
     </div>
   );
 }
