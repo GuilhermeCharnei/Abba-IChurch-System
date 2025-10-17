@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupLocalAuth, hashPassword } from "./localAuth";
-import { ministries, insertMinistrySchema, news, type News, type InsertNews } from "@shared/schema";
+import { ministries, insertMinistrySchema, news, type News, type InsertNews, insertEventSchema } from "@shared/schema";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 import { db } from "./db";
@@ -406,14 +406,55 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/events', isAuthenticated, async (req, res) => {
     try {
-      const event = await storage.createEvent({
+      // Clean up optional fields
+      const cleanedBody = {
         ...req.body,
+        maxAttendees: req.body.maxAttendees !== undefined && req.body.maxAttendees !== "" && req.body.maxAttendees !== null ? req.body.maxAttendees : undefined,
+        price: req.body.price !== undefined && req.body.price !== "" && req.body.price !== null ? req.body.price : undefined,
+        endDate: req.body.endDate !== undefined && req.body.endDate !== "" && req.body.endDate !== null ? req.body.endDate : undefined,
+        location: req.body.location !== undefined && req.body.location !== "" && req.body.location !== null ? req.body.location : undefined,
+        bannerUrl: req.body.bannerUrl !== undefined && req.body.bannerUrl !== "" && req.body.bannerUrl !== null ? req.body.bannerUrl : undefined,
+        description: req.body.description !== undefined && req.body.description !== "" && req.body.description !== null ? req.body.description : undefined,
         createdBy: req.user.id,
-      });
+      };
+
+      // Validate requiresPayment -> price requirement
+      if (cleanedBody.requiresPayment && !cleanedBody.price) {
+        return res.status(400).json({ message: "Price is required for paid events" });
+      }
+
+      const event = await storage.createEvent(cleanedBody);
       res.json(event);
     } catch (error) {
       console.error("Error creating event:", error);
       res.status(500).json({ message: "Failed to create event" });
+    }
+  });
+
+  app.put('/api/events/:id', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+      // Clean up optional fields
+      const cleanedBody = {
+        ...req.body,
+        maxAttendees: req.body.maxAttendees !== undefined && req.body.maxAttendees !== "" && req.body.maxAttendees !== null ? req.body.maxAttendees : undefined,
+        price: req.body.price !== undefined && req.body.price !== "" && req.body.price !== null ? req.body.price : undefined,
+        endDate: req.body.endDate !== undefined && req.body.endDate !== "" && req.body.endDate !== null ? req.body.endDate : undefined,
+        location: req.body.location !== undefined && req.body.location !== "" && req.body.location !== null ? req.body.location : undefined,
+        bannerUrl: req.body.bannerUrl !== undefined && req.body.bannerUrl !== "" && req.body.bannerUrl !== null ? req.body.bannerUrl : undefined,
+        description: req.body.description !== undefined && req.body.description !== "" && req.body.description !== null ? req.body.description : undefined,
+      };
+
+      // Validate requiresPayment -> price requirement
+      if (cleanedBody.requiresPayment && !cleanedBody.price) {
+        return res.status(400).json({ message: "Price is required for paid events" });
+      }
+
+      const event = await storage.updateEvent(id, cleanedBody);
+      res.json(event);
+    } catch (error) {
+      console.error("Error updating event:", error);
+      res.status(500).json({ message: "Failed to update event" });
     }
   });
 
@@ -460,6 +501,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error creating teaching:", error);
       res.status(500).json({ message: "Failed to create teaching" });
+    }
+  });
+
+  app.put('/api/teachings/:id', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const teaching = await storage.updateTeaching(id, req.body);
+      res.json(teaching);
+    } catch (error) {
+      console.error("Error updating teaching:", error);
+      res.status(500).json({ message: "Failed to update teaching" });
+    }
+  });
+
+  app.delete('/api/teachings/:id', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.deleteTeaching(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting teaching:", error);
+      res.status(500).json({ message: "Failed to delete teaching" });
     }
   });
 
