@@ -95,13 +95,13 @@ export default function DashboardLayout({ children, activeSection }: DashboardLa
           <div className="space-y-2">
             {navigationItems
               .filter((item) => {
-                // Filter financial section - only show to admin/financial roles
+                // Filter financial section - only show to admin/financial/secretary roles
                 if (item.id === 'financial') {
-                  return user?.role && ['admin', 'financial'].includes(user.role);
+                  return user?.role && ['admin', 'financial', 'secretary'].includes(user.role);
                 }
-                // Filter seminary section - only show to admin/leader roles
+                // Filter seminary section - only show to admin/leader/secretary roles
                 if (item.id === 'seminary') {
-                  return user?.role && ['admin', 'leader'].includes(user.role);
+                  return user?.role && ['admin', 'leader', 'secretary'].includes(user.role);
                 }
                 return true;
               })
