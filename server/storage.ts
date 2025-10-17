@@ -57,7 +57,7 @@ export interface IStorage {
   
   // Members management
   getAllUsers(): Promise<User[]>;
-  updateUserRole(id: string, role: 'admin' | 'financial' | 'leader' | 'media' | 'member'): Promise<User>;
+  updateUserRole(id: string, role: 'admin' | 'financial' | 'secretary' | 'leader' | 'media' | 'youth' | 'member'): Promise<User>;
   getUsersByRole(role: string): Promise<User[]>;
   getBirthdayUsers(month: number): Promise<User[]>;
   
@@ -220,7 +220,7 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(users).orderBy(users.firstName, users.lastName);
   }
 
-  async updateUserRole(id: string, role: 'admin' | 'financial' | 'leader' | 'media' | 'member'): Promise<User> {
+  async updateUserRole(id: string, role: 'admin' | 'financial' | 'secretary' | 'leader' | 'media' | 'youth' | 'member'): Promise<User> {
     const [user] = await db
       .update(users)
       .set({ role, updatedAt: new Date() })

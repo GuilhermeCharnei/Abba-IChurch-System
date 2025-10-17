@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupLocalAuth } from "./localAuth";
+import { setupLocalAuth, hashPassword } from "./localAuth";
 import { ministries, insertMinistrySchema, news, type News, type InsertNews } from "@shared/schema";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -11,9 +11,10 @@ import { eq } from "drizzle-orm";
 // import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
 // import { ObjectPermission } from "./objectAcl";
 import { randomUUID } from "crypto";
+import { hasRole, isAuthenticated } from "./permissions";
 
-// Middleware to check if user is authenticated
-function isAuthenticated(req: any, res: any, next: any) {
+// Middleware to check if user is authenticated (legacy - keeping for backwards compatibility)
+function isAuthenticatedOld(req: any, res: any, next: any) {
   if (req.isAuthenticated()) {
     return next();
   }
@@ -24,6 +25,74 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware with local auth
   await setupLocalAuth(app);
 
+  // User Management Routes (Admin only)
+  app.get("/api/users", hasRole("admin"), async (req, res) => {
+    try {
+      const users = await storage.getAllUsers();
+      res.json(users);
+    } catch (error) {
+      console.error("Error fetching users:", error);
+      res.status(500).json({ message: "Erro ao buscar usuários" });
+    }
+  });
+
+  app.post("/api/users", hasRole("admin"), async (req, res) => {
+    try {
+      const { email, password, firstName, lastName, role } = req.body;
+
+      if (!email || !password) {
+        return res.status(400).json({ message: "Email e senha são obrigatórios" });
+      }
+
+      const existingUser = await storage.getUserByEmail(email);
+      if (existingUser) {
+        return res.status(400).json({ message: "Email já cadastrado" });
+      }
+
+      const hashedPassword = await hashPassword(password);
+      const user = await storage.createUser({
+        email,
+        password: hashedPassword,
+        firstName,
+        lastName,
+        role: role || "member",
+      });
+
+      res.status(201).json({
+        id: user.id,
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        role: user.role,
+      });
+    } catch (error) {
+      console.error("Error creating user:", error);
+      res.status(500).json({ message: "Erro ao criar usuário" });
+    }
+  });
+
+  app.put("/api/users/:id/role", hasRole("admin"), async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { role } = req.body;
+
+      if (!role) {
+        return res.status(400).json({ message: "Role é obrigatória" });
+      }
+
+      const user = await storage.getUser(id);
+      if (!user) {
+        return res.status(404).json({ message: "Usuário não encontrado" });
+      }
+
+      await storage.updateUserRole(id, role);
+      res.json({ message: "Role atualizada com sucesso" });
+    } catch (error) {
+      console.error("Error updating user role:", error);
+      res.status(500).json({ message: "Erro ao atualizar role" });
+    }
+  });
+
   // TODO: Enable object storage routes when dependencies are available
   /*
   const objectStorageService = new ObjectStorageService();
@@ -32,7 +101,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   */
 
   // Temporary media route without object storage
-  app.put("/api/media", isAuthenticated, async (req, res) => {
+  app.put("/api/media", isAuthenticatedOld, async (req, res) => {
     const userId = req.user.id;
     try {
       // Create media item in database

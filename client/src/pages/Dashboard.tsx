@@ -12,6 +12,7 @@ import Settings from "@/components/Dashboard/Settings";
 import MinistryManagement from "@/components/admin/MinistryManagement";
 import NewsManagement from "@/components/admin/NewsManagement";
 import Seminary from "@/components/Dashboard/Seminary";
+import UserManagement from "@/components/Dashboard/UserManagement";
 
 export default function Dashboard() {
   const { section } = useParams<{ section?: string }>();
@@ -23,6 +24,8 @@ export default function Dashboard() {
         return <Overview />;
       case "members":
         return <Members />;
+      case "users":
+        return <UserManagement />;
       case "groups":
         return <Groups />;
       case "financial":

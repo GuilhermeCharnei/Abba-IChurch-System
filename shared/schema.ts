@@ -27,7 +27,7 @@ export const sessions = pgTable(
 );
 
 // User roles enum
-export const userRoleEnum = pgEnum('user_role', ['admin', 'financial', 'leader', 'media', 'member']);
+export const userRoleEnum = pgEnum('user_role', ['admin', 'financial', 'secretary', 'media', 'youth', 'member']);
 
 // User storage table
 export const users = pgTable("users", {
@@ -96,6 +96,9 @@ export const transactions = pgTable("transactions", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Status enum for approval workflow
+export const approvalStatusEnum = pgEnum('approval_status', ['pending', 'approved', 'rejected']);
+
 // Events table
 export const events = pgTable("events", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -112,6 +115,9 @@ export const events = pgTable("events", {
   stripePriceId: varchar("stripe_price_id"),
   bannerUrl: varchar("banner_url"),
   createdBy: varchar("created_by").references(() => users.id),
+  approvalStatus: approvalStatusEnum("approval_status").default('approved'), // Default approved for media/admin
+  approvedBy: varchar("approved_by").references(() => users.id),
+  approvedAt: timestamp("approved_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -153,6 +159,9 @@ export const mediaItems = pgTable("media_items", {
   albumId: varchar("album_id"),
   uploadedBy: varchar("uploaded_by").references(() => users.id),
   isPublic: boolean("is_public").default(true),
+  approvalStatus: approvalStatusEnum("approval_status").default('approved'),
+  approvedBy: varchar("approved_by").references(() => users.id),
+  approvedAt: timestamp("approved_at"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -176,6 +185,9 @@ export const announcements = pgTable("announcements", {
   priority: varchar("priority").default('normal'), // 'high', 'normal', 'low'
   expiresAt: timestamp("expires_at"),
   createdBy: varchar("created_by").references(() => users.id),
+  approvalStatus: approvalStatusEnum("approval_status").default('approved'),
+  approvedBy: varchar("approved_by").references(() => users.id),
+  approvedAt: timestamp("approved_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -360,6 +372,9 @@ export const news = pgTable("news", {
   type: varchar("type", { enum: ["news", "announcement"] }).notNull(),
   authorId: varchar("author_id").references(() => users.id).notNull(),
   isActive: boolean("is_active").default(true),
+  approvalStatus: approvalStatusEnum("approval_status").default('approved'),
+  approvedBy: varchar("approved_by").references(() => users.id),
+  approvedAt: timestamp("approved_at"),
   publishedAt: timestamp("published_at").defaultNow(),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
