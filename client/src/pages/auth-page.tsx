@@ -129,7 +129,7 @@ export default function AuthPage() {
           </CardHeader>
           <CardContent>
             {isLogin ? (
-              <form onSubmit={handleLogin} className="space-y-4">
+              <div className="space-y-4">
                 <div className="space-y-2">
                   <label htmlFor="email" className="text-sm font-medium">Email</label>
                   <Input
@@ -138,7 +138,7 @@ export default function AuthPage() {
                     placeholder="seu@email.com"
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    required
+                    onKeyDown={(e) => e.key === 'Enter' && handleLogin(e)}
                     data-testid="input-email"
                   />
                 </div>
@@ -150,12 +150,12 @@ export default function AuthPage() {
                     placeholder="••••••••"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    required
+                    onKeyDown={(e) => e.key === 'Enter' && handleLogin(e)}
                     data-testid="input-password"
                   />
                 </div>
                 <Button
-                  type="submit"
+                  onClick={handleLogin}
                   className="w-full"
                   disabled={isLoading}
                   data-testid="button-login"
@@ -169,9 +169,9 @@ export default function AuthPage() {
                     </>
                   )}
                 </Button>
-              </form>
+              </div>
             ) : (
-              <form onSubmit={handleRegister} className="space-y-4">
+              <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label htmlFor="firstName" className="text-sm font-medium">Nome</label>
@@ -180,7 +180,6 @@ export default function AuthPage() {
                       placeholder="João"
                       value={registerFirstName}
                       onChange={(e) => setRegisterFirstName(e.target.value)}
-                      required
                       data-testid="input-firstname"
                     />
                   </div>
@@ -191,7 +190,6 @@ export default function AuthPage() {
                       placeholder="Silva"
                       value={registerLastName}
                       onChange={(e) => setRegisterLastName(e.target.value)}
-                      required
                       data-testid="input-lastname"
                     />
                   </div>
@@ -204,7 +202,6 @@ export default function AuthPage() {
                     placeholder="seu@email.com"
                     value={registerEmail}
                     onChange={(e) => setRegisterEmail(e.target.value)}
-                    required
                     data-testid="input-email"
                   />
                 </div>
@@ -216,13 +213,12 @@ export default function AuthPage() {
                     placeholder="••••••••"
                     value={registerPassword}
                     onChange={(e) => setRegisterPassword(e.target.value)}
-                    required
-                    minLength={6}
+                    onKeyDown={(e) => e.key === 'Enter' && handleRegister(e)}
                     data-testid="input-password"
                   />
                 </div>
                 <Button
-                  type="submit"
+                  onClick={handleRegister}
                   className="w-full"
                   disabled={isLoading}
                   data-testid="button-register"
@@ -236,7 +232,7 @@ export default function AuthPage() {
                     </>
                   )}
                 </Button>
-              </form>
+              </div>
             )}
           </CardContent>
           <CardFooter>
