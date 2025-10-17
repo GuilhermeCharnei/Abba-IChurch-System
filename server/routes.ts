@@ -740,6 +740,194 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // ========== SEMINARY ROUTES ==========
+  
+  // Get all seminary students
+  app.get('/api/seminary/students', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const students = await storage.getAllSeminaryStudents();
+      res.json(students);
+    } catch (error) {
+      console.error("Error fetching seminary students:", error);
+      res.status(500).json({ message: "Failed to fetch students" });
+    }
+  });
+
+  // Create seminary student
+  app.post('/api/seminary/students', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const student = await storage.createSeminaryStudent(req.body);
+      res.json(student);
+    } catch (error) {
+      console.error("Error creating seminary student:", error);
+      res.status(500).json({ message: "Failed to create student" });
+    }
+  });
+
+  // Update seminary student
+  app.put('/api/seminary/students/:id', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const student = await storage.updateSeminaryStudent(req.params.id, req.body);
+      res.json(student);
+    } catch (error) {
+      console.error("Error updating seminary student:", error);
+      res.status(500).json({ message: "Failed to update student" });
+    }
+  });
+
+  // Delete seminary student
+  app.delete('/api/seminary/students/:id', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (user?.role !== 'admin') {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      await storage.deleteSeminaryStudent(req.params.id);
+      res.json({ message: "Student deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting seminary student:", error);
+      res.status(500).json({ message: "Failed to delete student" });
+    }
+  });
+
+  // Get all seminary classes
+  app.get('/api/seminary/classes', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const classes = await storage.getAllSeminaryClasses();
+      res.json(classes);
+    } catch (error) {
+      console.error("Error fetching seminary classes:", error);
+      res.status(500).json({ message: "Failed to fetch classes" });
+    }
+  });
+
+  // Create seminary class
+  app.post('/api/seminary/classes', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const semClass = await storage.createSeminaryClass(req.body);
+      res.json(semClass);
+    } catch (error) {
+      console.error("Error creating seminary class:", error);
+      res.status(500).json({ message: "Failed to create class" });
+    }
+  });
+
+  // Get all seminary subjects
+  app.get('/api/seminary/subjects', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const subjects = await storage.getAllSeminarySubjects();
+      res.json(subjects);
+    } catch (error) {
+      console.error("Error fetching seminary subjects:", error);
+      res.status(500).json({ message: "Failed to fetch subjects" });
+    }
+  });
+
+  // Create seminary subject
+  app.post('/api/seminary/subjects', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const subject = await storage.createSeminarySubject(req.body);
+      res.json(subject);
+    } catch (error) {
+      console.error("Error creating seminary subject:", error);
+      res.status(500).json({ message: "Failed to create subject" });
+    }
+  });
+
+  // Get seminary grades by enrollment
+  app.get('/api/seminary/grades/enrollment/:enrollmentId', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const grades = await storage.getSeminaryGradesByEnrollment(req.params.enrollmentId);
+      res.json(grades);
+    } catch (error) {
+      console.error("Error fetching seminary grades:", error);
+      res.status(500).json({ message: "Failed to fetch grades" });
+    }
+  });
+
+  // Create seminary grade
+  app.post('/api/seminary/grades', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const grade = await storage.createSeminaryGrade({
+        ...req.body,
+        registeredBy: user.id
+      });
+      res.json(grade);
+    } catch (error) {
+      console.error("Error creating seminary grade:", error);
+      res.status(500).json({ message: "Failed to create grade" });
+    }
+  });
+
+  // Get seminary attendance by enrollment
+  app.get('/api/seminary/attendance/enrollment/:enrollmentId', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const attendance = await storage.getSeminaryAttendanceByEnrollment(req.params.enrollmentId);
+      res.json(attendance);
+    } catch (error) {
+      console.error("Error fetching seminary attendance:", error);
+      res.status(500).json({ message: "Failed to fetch attendance" });
+    }
+  });
+
+  // Create seminary attendance
+  app.post('/api/seminary/attendance', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const attendance = await storage.createSeminaryAttendance({
+        ...req.body,
+        registeredBy: user.id
+      });
+      res.json(attendance);
+    } catch (error) {
+      console.error("Error creating seminary attendance:", error);
+      res.status(500).json({ message: "Failed to create attendance" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

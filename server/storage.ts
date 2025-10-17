@@ -9,6 +9,12 @@ import {
   announcements,
   financialCategories,
   systemSettings,
+  seminaryStudents,
+  seminaryClasses,
+  seminarySubjects,
+  seminarySubjectEnrollments,
+  seminaryGrades,
+  seminaryAttendance,
   type User,
   type UpsertUser,
   type Group,
@@ -27,6 +33,16 @@ import {
   type InsertAnnouncement,
   type SystemSetting,
   type InsertSystemSetting,
+  type SeminaryStudent,
+  type InsertSeminaryStudent,
+  type SeminaryClass,
+  type InsertSeminaryClass,
+  type SeminarySubject,
+  type InsertSeminarySubject,
+  type SeminaryGrade,
+  type InsertSeminaryGrade,
+  type SeminaryAttendance,
+  type InsertSeminaryAttendance,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, gte, lte, like, sql } from "drizzle-orm";
@@ -105,6 +121,43 @@ export interface IStorage {
   getSystemSetting(key: string): Promise<SystemSetting | undefined>;
   upsertSystemSetting(setting: InsertSystemSetting): Promise<SystemSetting>;
   deleteSystemSetting(id: string): Promise<void>;
+  
+  // Seminary - Students
+  getAllSeminaryStudents(): Promise<SeminaryStudent[]>;
+  getSeminaryStudentById(id: string): Promise<SeminaryStudent | undefined>;
+  createSeminaryStudent(student: InsertSeminaryStudent): Promise<SeminaryStudent>;
+  updateSeminaryStudent(id: string, student: Partial<InsertSeminaryStudent>): Promise<SeminaryStudent>;
+  deleteSeminaryStudent(id: string): Promise<void>;
+  getSeminaryStudentsByStatus(status: string): Promise<SeminaryStudent[]>;
+  
+  // Seminary - Classes
+  getAllSeminaryClasses(): Promise<SeminaryClass[]>;
+  getSeminaryClassById(id: string): Promise<SeminaryClass | undefined>;
+  createSeminaryClass(semClass: InsertSeminaryClass): Promise<SeminaryClass>;
+  updateSeminaryClass(id: string, semClass: Partial<InsertSeminaryClass>): Promise<SeminaryClass>;
+  deleteSeminaryClass(id: string): Promise<void>;
+  getActiveSeminaryClasses(): Promise<SeminaryClass[]>;
+  
+  // Seminary - Subjects
+  getAllSeminarySubjects(): Promise<SeminarySubject[]>;
+  getSeminarySubjectById(id: string): Promise<SeminarySubject | undefined>;
+  createSeminarySubject(subject: InsertSeminarySubject): Promise<SeminarySubject>;
+  updateSeminarySubject(id: string, subject: Partial<InsertSeminarySubject>): Promise<SeminarySubject>;
+  deleteSeminarySubject(id: string): Promise<void>;
+  getSeminarySubjectsByYearLevel(yearLevel: string): Promise<SeminarySubject[]>;
+  
+  // Seminary - Grades
+  getSeminaryGradesByEnrollment(enrollmentId: string): Promise<SeminaryGrade[]>;
+  createSeminaryGrade(grade: InsertSeminaryGrade): Promise<SeminaryGrade>;
+  updateSeminaryGrade(id: string, grade: Partial<InsertSeminaryGrade>): Promise<SeminaryGrade>;
+  deleteSeminaryGrade(id: string): Promise<void>;
+  getStudentGradesBySubject(studentId: string, subjectId: string, year: number): Promise<SeminaryGrade[]>;
+  
+  // Seminary - Attendance
+  getSeminaryAttendanceByEnrollment(enrollmentId: string): Promise<SeminaryAttendance[]>;
+  createSeminaryAttendance(attendance: InsertSeminaryAttendance): Promise<SeminaryAttendance>;
+  updateSeminaryAttendance(id: string, attendance: Partial<InsertSeminaryAttendance>): Promise<SeminaryAttendance>;
+  deleteSeminaryAttendance(id: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -467,6 +520,188 @@ export class DatabaseStorage implements IStorage {
   
   async deleteSystemSetting(id: string): Promise<void> {
     await db.delete(systemSettings).where(eq(systemSettings.id, id));
+  }
+  
+  // Seminary - Students
+  async getAllSeminaryStudents(): Promise<SeminaryStudent[]> {
+    return await db.select().from(seminaryStudents).orderBy(seminaryStudents.fullName);
+  }
+
+  async getSeminaryStudentById(id: string): Promise<SeminaryStudent | undefined> {
+    const [student] = await db.select().from(seminaryStudents).where(eq(seminaryStudents.id, id));
+    return student;
+  }
+
+  async createSeminaryStudent(student: InsertSeminaryStudent): Promise<SeminaryStudent> {
+    const [newStudent] = await db.insert(seminaryStudents).values(student).returning();
+    return newStudent;
+  }
+
+  async updateSeminaryStudent(id: string, student: Partial<InsertSeminaryStudent>): Promise<SeminaryStudent> {
+    const [updatedStudent] = await db
+      .update(seminaryStudents)
+      .set({ ...student, updatedAt: new Date() })
+      .where(eq(seminaryStudents.id, id))
+      .returning();
+    return updatedStudent;
+  }
+
+  async deleteSeminaryStudent(id: string): Promise<void> {
+    await db.delete(seminaryStudents).where(eq(seminaryStudents.id, id));
+  }
+
+  async getSeminaryStudentsByStatus(status: string): Promise<SeminaryStudent[]> {
+    return await db.select().from(seminaryStudents).where(sql`${seminaryStudents.status} = ${status}`);
+  }
+
+  // Seminary - Classes
+  async getAllSeminaryClasses(): Promise<SeminaryClass[]> {
+    return await db.select().from(seminaryClasses).orderBy(desc(seminaryClasses.year), seminaryClasses.name);
+  }
+
+  async getSeminaryClassById(id: string): Promise<SeminaryClass | undefined> {
+    const [semClass] = await db.select().from(seminaryClasses).where(eq(seminaryClasses.id, id));
+    return semClass;
+  }
+
+  async createSeminaryClass(semClass: InsertSeminaryClass): Promise<SeminaryClass> {
+    const [newClass] = await db.insert(seminaryClasses).values(semClass).returning();
+    return newClass;
+  }
+
+  async updateSeminaryClass(id: string, semClass: Partial<InsertSeminaryClass>): Promise<SeminaryClass> {
+    const [updatedClass] = await db
+      .update(seminaryClasses)
+      .set({ ...semClass, updatedAt: new Date() })
+      .where(eq(seminaryClasses.id, id))
+      .returning();
+    return updatedClass;
+  }
+
+  async deleteSeminaryClass(id: string): Promise<void> {
+    await db.delete(seminaryClasses).where(eq(seminaryClasses.id, id));
+  }
+
+  async getActiveSeminaryClasses(): Promise<SeminaryClass[]> {
+    return await db
+      .select()
+      .from(seminaryClasses)
+      .where(eq(seminaryClasses.isActive, true))
+      .orderBy(desc(seminaryClasses.year), seminaryClasses.name);
+  }
+
+  // Seminary - Subjects
+  async getAllSeminarySubjects(): Promise<SeminarySubject[]> {
+    return await db.select().from(seminarySubjects).orderBy(seminarySubjects.yearLevel, seminarySubjects.name);
+  }
+
+  async getSeminarySubjectById(id: string): Promise<SeminarySubject | undefined> {
+    const [subject] = await db.select().from(seminarySubjects).where(eq(seminarySubjects.id, id));
+    return subject;
+  }
+
+  async createSeminarySubject(subject: InsertSeminarySubject): Promise<SeminarySubject> {
+    const [newSubject] = await db.insert(seminarySubjects).values(subject).returning();
+    return newSubject;
+  }
+
+  async updateSeminarySubject(id: string, subject: Partial<InsertSeminarySubject>): Promise<SeminarySubject> {
+    const [updatedSubject] = await db
+      .update(seminarySubjects)
+      .set({ ...subject, updatedAt: new Date() })
+      .where(eq(seminarySubjects.id, id))
+      .returning();
+    return updatedSubject;
+  }
+
+  async deleteSeminarySubject(id: string): Promise<void> {
+    await db.delete(seminarySubjects).where(eq(seminarySubjects.id, id));
+  }
+
+  async getSeminarySubjectsByYearLevel(yearLevel: string): Promise<SeminarySubject[]> {
+    return await db
+      .select()
+      .from(seminarySubjects)
+      .where(sql`${seminarySubjects.yearLevel} = ${yearLevel}`)
+      .orderBy(seminarySubjects.name);
+  }
+
+  // Seminary - Grades
+  async getSeminaryGradesByEnrollment(enrollmentId: string): Promise<SeminaryGrade[]> {
+    return await db
+      .select()
+      .from(seminaryGrades)
+      .where(eq(seminaryGrades.enrollmentId, enrollmentId))
+      .orderBy(seminaryGrades.bimester);
+  }
+
+  async createSeminaryGrade(grade: InsertSeminaryGrade): Promise<SeminaryGrade> {
+    const [newGrade] = await db.insert(seminaryGrades).values(grade).returning();
+    return newGrade;
+  }
+
+  async updateSeminaryGrade(id: string, grade: Partial<InsertSeminaryGrade>): Promise<SeminaryGrade> {
+    const [updatedGrade] = await db
+      .update(seminaryGrades)
+      .set({ ...grade, updatedAt: new Date() })
+      .where(eq(seminaryGrades.id, id))
+      .returning();
+    return updatedGrade;
+  }
+
+  async deleteSeminaryGrade(id: string): Promise<void> {
+    await db.delete(seminaryGrades).where(eq(seminaryGrades.id, id));
+  }
+
+  async getStudentGradesBySubject(studentId: string, subjectId: string, year: number): Promise<any[]> {
+    return await db
+      .select({
+        id: seminaryGrades.id,
+        enrollmentId: seminaryGrades.enrollmentId,
+        bimester: seminaryGrades.bimester,
+        grade: seminaryGrades.grade,
+        comments: seminaryGrades.comments,
+        registeredBy: seminaryGrades.registeredBy,
+        createdAt: seminaryGrades.createdAt,
+        updatedAt: seminaryGrades.updatedAt,
+      })
+      .from(seminaryGrades)
+      .innerJoin(seminarySubjectEnrollments, eq(seminaryGrades.enrollmentId, seminarySubjectEnrollments.id))
+      .where(
+        and(
+          eq(seminarySubjectEnrollments.studentId, studentId),
+          eq(seminarySubjectEnrollments.subjectId, subjectId),
+          eq(seminarySubjectEnrollments.year, year)
+        )
+      )
+      .orderBy(seminaryGrades.bimester);
+  }
+
+  // Seminary - Attendance
+  async getSeminaryAttendanceByEnrollment(enrollmentId: string): Promise<SeminaryAttendance[]> {
+    return await db
+      .select()
+      .from(seminaryAttendance)
+      .where(eq(seminaryAttendance.enrollmentId, enrollmentId))
+      .orderBy(desc(seminaryAttendance.attendanceDate));
+  }
+
+  async createSeminaryAttendance(attendance: InsertSeminaryAttendance): Promise<SeminaryAttendance> {
+    const [newAttendance] = await db.insert(seminaryAttendance).values(attendance).returning();
+    return newAttendance;
+  }
+
+  async updateSeminaryAttendance(id: string, attendance: Partial<InsertSeminaryAttendance>): Promise<SeminaryAttendance> {
+    const [updatedAttendance] = await db
+      .update(seminaryAttendance)
+      .set(attendance)
+      .where(eq(seminaryAttendance.id, id))
+      .returning();
+    return updatedAttendance;
+  }
+
+  async deleteSeminaryAttendance(id: string): Promise<void> {
+    await db.delete(seminaryAttendance).where(eq(seminaryAttendance.id, id));
   }
 }
 
