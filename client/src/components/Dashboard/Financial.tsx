@@ -5,18 +5,22 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { DollarSign, TrendingUp, TrendingDown, Wallet, Plus } from "lucide-react";
+import { DollarSign, TrendingUp, TrendingDown, Wallet, Plus, ShieldAlert } from "lucide-react";
 
 export default function Financial() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: stats } = useQuery({
-    queryKey: ["/api/dashboard/stats"],
+  const { data: currentUser } = useQuery({ queryKey: ["/api/auth/user"] });
+
+  const { data: stats, error: statsError } = useQuery({
+    queryKey: ["/api/financial/summary"],
+    enabled: !!currentUser && ['admin', 'financial'].includes(currentUser.role),
   });
 
-  const { data: transactions, isLoading } = useQuery({
+  const { data: transactions, isLoading, error: transactionsError } = useQuery({
     queryKey: ["/api/transactions"],
+    enabled: !!currentUser && ['admin', 'financial'].includes(currentUser.role),
   });
 
   const formatCurrency = (value: number) => {
@@ -27,6 +31,25 @@ export default function Financial() {
   };
 
   const recentTransactions = transactions?.slice(0, 10) || [];
+
+  // Access control
+  if (!currentUser || !['admin', 'financial'].includes(currentUser.role)) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <Card className="max-w-md">
+          <CardContent className="pt-6">
+            <div className="text-center">
+              <ShieldAlert className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+              <h3 className="text-lg font-semibold mb-2">Acesso Restrito</h3>
+              <p className="text-muted-foreground">
+                Apenas usuários com permissão de Admin ou Financeiro podem acessar esta seção.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (

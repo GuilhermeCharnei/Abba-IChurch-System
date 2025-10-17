@@ -736,6 +736,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // ========== FINANCIAL ROUTES ==========
+  
+  // Financial summary (admin/financial only)
+  app.get('/api/financial/summary', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'financial'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied. Admin or financial role required." });
+      }
+
+      const currentDate = new Date();
+      const currentMonth = currentDate.getMonth() + 1;
+      const currentYear = currentDate.getFullYear();
+
+      const financialSummary = await storage.getFinancialSummary(currentMonth, currentYear);
+
+      res.json({
+        monthlyRevenue: financialSummary.totalIncome,
+        monthlyExpenses: financialSummary.totalExpenses,
+        balance: financialSummary.balance,
+      });
+    } catch (error) {
+      console.error("Error fetching financial summary:", error);
+      res.status(500).json({ message: "Failed to fetch financial summary" });
+    }
+  });
+
   // ========== SEMINARY ROUTES ==========
   
   // Get all seminary students

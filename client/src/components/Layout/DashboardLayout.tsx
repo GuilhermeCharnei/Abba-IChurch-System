@@ -90,7 +90,15 @@ export default function DashboardLayout({ children, activeSection }: DashboardLa
         
         <nav className="px-6 pb-6">
           <div className="space-y-2">
-            {navigationItems.map((item) => {
+            {navigationItems
+              .filter((item) => {
+                // Filter financial section - only show to admin/financial roles
+                if (item.id === 'financial') {
+                  return user?.role && ['admin', 'financial'].includes(user.role);
+                }
+                return true;
+              })
+              .map((item) => {
               const Icon = item.icon;
               const isActive = activeSection === item.id;
               
