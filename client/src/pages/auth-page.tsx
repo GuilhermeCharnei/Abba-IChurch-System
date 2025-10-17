@@ -35,8 +35,11 @@ export default function AuthPage() {
     e.preventDefault();
     e.stopPropagation();
     
+    console.log("handleLogin called with:", { loginEmail, loginPassword });
+    
     setIsLoading(true);
     try {
+      console.log("Making POST request to /api/login");
       const response = await fetch("/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -46,6 +49,7 @@ export default function AuthPage() {
           password: loginPassword 
         }),
       });
+      console.log("Response received:", response.status);
 
       if (!response.ok) {
         const error = await response.json();
