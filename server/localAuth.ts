@@ -200,6 +200,15 @@ export async function setupLocalAuth(app: Express) {
     res.json(req.user);
   });
 
+  // API de teste para verificar se o servidor está funcionando
+  app.get("/api/test", (req, res) => {
+    res.json({ 
+      message: "✅ Servidor Express funcionando!",
+      timestamp: new Date().toISOString(),
+      auth: req.isAuthenticated() ? "autenticado" : "não autenticado"
+    });
+  });
+
   // Página de teste simples em HTML puro
   app.get("/test-login", (req, res) => {
     res.send(`
