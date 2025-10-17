@@ -57,7 +57,8 @@ export default function AuthPage() {
     },
   });
 
-  const handleLogin = async (data: LoginFormData) => {
+  const handleLogin = async (data: LoginFormData, e?: any) => {
+    e?.preventDefault();
     setIsLoading(true);
     try {
       const response = await fetch("/api/login", {
@@ -140,7 +141,7 @@ export default function AuthPage() {
           <CardContent>
             {isLogin ? (
               <Form {...loginForm}>
-                <form onSubmit={loginForm.handleSubmit(handleLogin)} className="space-y-4">
+                <form onSubmit={(e) => { e.preventDefault(); loginForm.handleSubmit(handleLogin)(e); }} className="space-y-4">
                   <FormField
                     control={loginForm.control}
                     name="email"
@@ -196,7 +197,7 @@ export default function AuthPage() {
               </Form>
             ) : (
               <Form {...registerForm}>
-                <form onSubmit={registerForm.handleSubmit(handleRegister)} className="space-y-4">
+                <form onSubmit={(e) => { e.preventDefault(); registerForm.handleSubmit(handleRegister)(e); }} className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <FormField
                       control={registerForm.control}
