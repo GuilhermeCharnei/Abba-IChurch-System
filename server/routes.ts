@@ -951,6 +951,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get seminary enrollments by student
+  app.get('/api/seminary/enrollments/student/:studentId', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const enrollments = await storage.getSeminaryEnrollmentsByStudent(req.params.studentId);
+      res.json(enrollments);
+    } catch (error) {
+      console.error("Error fetching seminary enrollments:", error);
+      res.status(500).json({ message: "Failed to fetch enrollments" });
+    }
+  });
+
+  // Create seminary enrollment
+  app.post('/api/seminary/enrollments', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user?.claims?.sub);
+      if (!user || !['admin', 'leader'].includes(user.role || '')) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      // Validate request body with Zod schema
+      const { insertSeminarySubjectEnrollmentSchema } = await import("@shared/schema");
+      const validatedData = insertSeminarySubjectEnrollmentSchema.parse(req.body);
+      
+      const enrollment = await storage.createSeminaryEnrollment(validatedData);
+      res.json(enrollment);
+    } catch (error: any) {
+      console.error("Error creating seminary enrollment:", error);
+      if (error.name === 'ZodError') {
+        return res.status(400).json({ 
+          message: "Dados inválidos", 
+          errors: error.errors 
+        });
+      }
+      res.status(500).json({ message: "Failed to create enrollment" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

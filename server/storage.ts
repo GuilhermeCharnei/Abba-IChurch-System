@@ -153,6 +153,12 @@ export interface IStorage {
   deleteSeminaryGrade(id: string): Promise<void>;
   getStudentGradesBySubject(studentId: string, subjectId: string, year: number): Promise<SeminaryGrade[]>;
   
+  // Seminary - Subject Enrollments
+  getSeminaryEnrollmentsByStudent(studentId: string): Promise<SeminarySubjectEnrollment[]>;
+  getSeminaryEnrollmentsBySubject(subjectId: string): Promise<SeminarySubjectEnrollment[]>;
+  createSeminaryEnrollment(enrollment: InsertSeminarySubjectEnrollment): Promise<SeminarySubjectEnrollment>;
+  deleteSeminaryEnrollment(id: string): Promise<void>;
+
   // Seminary - Attendance
   getSeminaryAttendanceByEnrollment(enrollmentId: string): Promise<SeminaryAttendance[]>;
   createSeminaryAttendance(attendance: InsertSeminaryAttendance): Promise<SeminaryAttendance>;
@@ -702,6 +708,30 @@ export class DatabaseStorage implements IStorage {
 
   async deleteSeminaryAttendance(id: string): Promise<void> {
     await db.delete(seminaryAttendance).where(eq(seminaryAttendance.id, id));
+  }
+
+  // Seminary - Subject Enrollments
+  async getSeminaryEnrollmentsByStudent(studentId: string): Promise<SeminarySubjectEnrollment[]> {
+    return await db
+      .select()
+      .from(seminarySubjectEnrollments)
+      .where(eq(seminarySubjectEnrollments.studentId, studentId));
+  }
+
+  async getSeminaryEnrollmentsBySubject(subjectId: string): Promise<SeminarySubjectEnrollment[]> {
+    return await db
+      .select()
+      .from(seminarySubjectEnrollments)
+      .where(eq(seminarySubjectEnrollments.subjectId, subjectId));
+  }
+
+  async createSeminaryEnrollment(enrollment: InsertSeminarySubjectEnrollment): Promise<SeminarySubjectEnrollment> {
+    const [newEnrollment] = await db.insert(seminarySubjectEnrollments).values(enrollment).returning();
+    return newEnrollment;
+  }
+
+  async deleteSeminaryEnrollment(id: string): Promise<void> {
+    await db.delete(seminarySubjectEnrollments).where(eq(seminarySubjectEnrollments.id, id));
   }
 }
 

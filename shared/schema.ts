@@ -595,6 +595,11 @@ export const insertSeminaryAttendanceSchema = createInsertSchema(seminaryAttenda
   createdAt: true,
 });
 
+export const insertSeminarySubjectEnrollmentSchema = createInsertSchema(seminarySubjectEnrollments).omit({
+  id: true,
+  enrolledAt: true,
+});
+
 // Seminary types
 export type SeminaryStudent = typeof seminaryStudents.$inferSelect;
 export type InsertSeminaryStudent = z.infer<typeof insertSeminaryStudentSchema>;
@@ -606,6 +611,8 @@ export type SeminaryGrade = typeof seminaryGrades.$inferSelect;
 export type InsertSeminaryGrade = z.infer<typeof insertSeminaryGradeSchema>;
 export type SeminaryAttendance = typeof seminaryAttendance.$inferSelect;
 export type InsertSeminaryAttendance = z.infer<typeof insertSeminaryAttendanceSchema>;
+export type SeminarySubjectEnrollment = typeof seminarySubjectEnrollments.$inferSelect;
+export type InsertSeminarySubjectEnrollment = z.infer<typeof insertSeminarySubjectEnrollmentSchema>;
 
 // Zod schemas for form validation
 export const insertMinistrySchema = createInsertSchema(ministries, {

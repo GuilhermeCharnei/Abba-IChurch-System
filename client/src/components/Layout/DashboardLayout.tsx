@@ -17,7 +17,8 @@ import {
   LogOut,
   Settings,
   Heart,
-  Newspaper
+  Newspaper,
+  GraduationCap
 } from "lucide-react";
 
 interface DashboardLayoutProps {
@@ -32,6 +33,7 @@ const navigationItems = [
   { id: "ministries", label: "Ministérios", icon: Heart, path: "/dashboard/ministries" },
   { id: "news", label: "Notícias e Avisos", icon: Newspaper, path: "/dashboard/news" },
   { id: "financial", label: "Financeiro", icon: DollarSign, path: "/dashboard/financial" },
+  { id: "seminary", label: "Seminário", icon: GraduationCap, path: "/dashboard/seminary" },
   { id: "events", label: "Eventos", icon: Calendar, path: "/dashboard/events" },
   { id: "tickets", label: "Ingressos", icon: Ticket, path: "/dashboard/tickets" },
   { id: "teaching", label: "Ensino", icon: BookOpen, path: "/dashboard/teaching" },
@@ -47,6 +49,7 @@ const getTitleForSection = (section: string) => {
     ministries: "Gestão de Ministérios",
     news: "Notícias e Avisos",
     financial: "Gestão Financeira",
+    seminary: "Seminário Teológico",
     events: "Eventos e Agenda",
     tickets: "Sistema de Ingressos",
     teaching: "Ensino e Discipulado",
@@ -95,6 +98,10 @@ export default function DashboardLayout({ children, activeSection }: DashboardLa
                 // Filter financial section - only show to admin/financial roles
                 if (item.id === 'financial') {
                   return user?.role && ['admin', 'financial'].includes(user.role);
+                }
+                // Filter seminary section - only show to admin/leader roles
+                if (item.id === 'seminary') {
+                  return user?.role && ['admin', 'leader'].includes(user.role);
                 }
                 return true;
               })

@@ -11,6 +11,7 @@ import Media from "@/components/Dashboard/Media";
 import Settings from "@/components/Dashboard/Settings";
 import MinistryManagement from "@/components/admin/MinistryManagement";
 import NewsManagement from "@/components/admin/NewsManagement";
+import Seminary from "@/components/Dashboard/Seminary";
 
 export default function Dashboard() {
   const { section } = useParams<{ section?: string }>();
@@ -38,6 +39,8 @@ export default function Dashboard() {
         return <MinistryManagement />;
       case "news":
         return <NewsManagement />;
+      case "seminary":
+        return <Seminary />;
       case "settings":
         return <Settings />;
       default:
