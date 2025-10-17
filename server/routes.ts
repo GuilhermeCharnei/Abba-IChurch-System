@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupLocalAuth } from "./localAuth";
 import { ministries, insertMinistrySchema, news, type News, type InsertNews } from "@shared/schema";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -12,21 +12,17 @@ import { eq } from "drizzle-orm";
 // import { ObjectPermission } from "./objectAcl";
 import { randomUUID } from "crypto";
 
-export async function registerRoutes(app: Express): Promise<Server> {
-  // Auth middleware
-  await setupAuth(app);
+// Middleware to check if user is authenticated
+function isAuthenticated(req: any, res: any, next: any) {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  res.status(401).json({ message: "Não autenticado" });
+}
 
-  // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Auth middleware with local auth
+  await setupLocalAuth(app);
 
   // TODO: Enable object storage routes when dependencies are available
   /*
@@ -37,7 +33,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Temporary media route without object storage
   app.put("/api/media", isAuthenticated, async (req, res) => {
-    const userId = req.user?.claims?.sub;
+    const userId = req.user.id;
     try {
       // Create media item in database
       const mediaItem = await storage.createMediaItem({
@@ -135,7 +131,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const group = await storage.createGroup({
         ...req.body,
-        createdBy: req.user?.claims?.sub,
+        createdBy: req.user.id,
       });
       res.json(group);
     } catch (error) {
@@ -159,7 +155,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const transaction = await storage.createTransaction({
         ...req.body,
-        userId: req.user?.claims?.sub,
+        userId: req.user.id,
       });
       res.json(transaction);
     } catch (error) {
@@ -183,7 +179,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const event = await storage.createEvent({
         ...req.body,
-        createdBy: req.user?.claims?.sub,
+        createdBy: req.user.id,
       });
       res.json(event);
     } catch (error) {
@@ -229,7 +225,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const teaching = await storage.createTeaching({
         ...req.body,
-        createdBy: req.user?.claims?.sub,
+        createdBy: req.user.id,
       });
       res.json(teaching);
     } catch (error) {
@@ -270,7 +266,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const announcement = await storage.createAnnouncement({
         ...req.body,
-        createdBy: req.user?.claims?.sub,
+        createdBy: req.user.id,
       });
       res.json(announcement);
     } catch (error) {
@@ -283,7 +279,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/settings', isAuthenticated, async (req, res) => {
     try {
       // Only admins can view settings
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (user?.role !== 'admin') {
         return res.status(403).json({ message: "Access denied. Admin role required." });
       }
@@ -299,13 +295,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put('/api/settings', isAuthenticated, async (req, res) => {
     try {
       // Only admins can update settings
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (user?.role !== 'admin') {
         return res.status(403).json({ message: "Access denied. Admin role required." });
       }
       
       const { sendgridApiKey } = req.body;
-      const userId = req.user?.claims?.sub;
+      const userId = req.user.id;
       
       // Update or create each setting
       const updates = [];
@@ -349,7 +345,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all ministries (admin only - includes inactive)
   app.get('/api/admin/ministries', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied. Admin or leader role required." });
       }
@@ -401,7 +397,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create news/announcement (leaders only)
   app.post('/api/news', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied. Admin or leader role required." });
       }
@@ -428,7 +424,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Update news/announcement (leaders only)
   app.put('/api/news/:id', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied. Admin or leader role required." });
       }
@@ -460,7 +456,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Delete news/announcement (leaders only)
   app.delete('/api/news/:id', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied. Admin or leader role required." });
       }
@@ -650,7 +646,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create new ministry
   app.post('/api/ministries', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied. Admin or leader role required." });
       }
@@ -678,7 +674,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Update ministry
   app.put('/api/ministries/:id', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied. Admin or leader role required." });
       }
@@ -712,7 +708,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Delete ministry (soft delete)
   app.delete('/api/ministries/:id', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (user?.role !== 'admin') {
         return res.status(403).json({ message: "Access denied. Admin role required." });
       }
@@ -741,7 +737,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Financial summary (admin/financial only)
   app.get('/api/financial/summary', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'financial'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied. Admin or financial role required." });
       }
@@ -768,7 +764,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all seminary students
   app.get('/api/seminary/students', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }
@@ -783,7 +779,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create seminary student
   app.post('/api/seminary/students', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }
@@ -798,7 +794,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Update seminary student
   app.put('/api/seminary/students/:id', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }
@@ -813,7 +809,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Delete seminary student
   app.delete('/api/seminary/students/:id', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (user?.role !== 'admin') {
         return res.status(403).json({ message: "Admin access required" });
       }
@@ -828,7 +824,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all seminary classes
   app.get('/api/seminary/classes', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }
@@ -843,7 +839,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create seminary class
   app.post('/api/seminary/classes', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }
@@ -858,7 +854,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all seminary subjects
   app.get('/api/seminary/subjects', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }
@@ -873,7 +869,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create seminary subject
   app.post('/api/seminary/subjects', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }
@@ -888,7 +884,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get seminary grades by enrollment
   app.get('/api/seminary/grades/enrollment/:enrollmentId', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }
@@ -903,7 +899,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create seminary grade
   app.post('/api/seminary/grades', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }
@@ -921,7 +917,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get seminary attendance by enrollment
   app.get('/api/seminary/attendance/enrollment/:enrollmentId', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }
@@ -936,7 +932,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create seminary attendance
   app.post('/api/seminary/attendance', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }
@@ -954,7 +950,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get seminary enrollments by student
   app.get('/api/seminary/enrollments/student/:studentId', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }
@@ -969,7 +965,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create seminary enrollment
   app.post('/api/seminary/enrollments', isAuthenticated, async (req, res) => {
     try {
-      const user = await storage.getUser(req.user?.claims?.sub);
+      const user = await storage.getUser(req.user.id);
       if (!user || !['admin', 'leader'].includes(user.role || '')) {
         return res.status(403).json({ message: "Access denied" });
       }

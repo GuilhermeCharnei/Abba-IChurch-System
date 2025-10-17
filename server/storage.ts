@@ -48,8 +48,10 @@ import { db } from "./db";
 import { eq, desc, and, gte, lte, like, sql } from "drizzle-orm";
 
 export interface IStorage {
-  // User operations (required for Replit Auth)
+  // User operations
   getUser(id: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  createUser(user: Partial<User>): Promise<User>;
   upsertUser(user: UpsertUser): Promise<User>;
   updateUserStripeInfo(id: string, info: { stripeCustomerId?: string; stripeSubscriptionId?: string }): Promise<User>;
   
@@ -167,10 +169,26 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
-  // User operations (required for Replit Auth)
+  // User operations
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user;
+  }
+
+  async createUser(user: Partial<User>): Promise<User> {
+    const [newUser] = await db.insert(users).values({
+      email: user.email!,
+      password: user.password,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      role: user.role || 'member',
+    }).returning();
+    return newUser;
   }
 
   async upsertUser(userData: UpsertUser): Promise<User> {
