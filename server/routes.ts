@@ -961,6 +961,117 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // ========== MINISTRY CATEGORIES ROUTES ==========
+  
+  // Get all ministry categories
+  app.get('/api/ministry-categories', isAuthenticated, async (req, res) => {
+    try {
+      const { ministryCategories } = await import("@shared/schema");
+      const categories = await db.select().from(ministryCategories);
+      res.json(categories);
+    } catch (error) {
+      console.error("Error fetching ministry categories:", error);
+      res.status(500).json({ message: "Failed to fetch ministry categories" });
+    }
+  });
+
+  // Create ministry category
+  app.post('/api/ministry-categories', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user.id);
+      if (user?.role !== 'admin') {
+        return res.status(403).json({ message: "Access denied. Admin role required." });
+      }
+
+      const { ministryCategories, insertMinistryCategorySchema } = await import("@shared/schema");
+      const validatedData = insertMinistryCategorySchema.parse(req.body);
+      
+      const [newCategory] = await db
+        .insert(ministryCategories)
+        .values(validatedData)
+        .returning();
+      
+      res.status(201).json(newCategory);
+    } catch (error: any) {
+      console.error("Error creating ministry category:", error);
+      if (error.code === '23505') { // Unique constraint violation
+        return res.status(400).json({ message: "Esta categoria já existe" });
+      }
+      if (error.name === 'ZodError') {
+        return res.status(400).json({ 
+          message: "Dados inválidos", 
+          errors: error.errors 
+        });
+      }
+      res.status(500).json({ message: "Failed to create ministry category" });
+    }
+  });
+
+  // Update ministry category
+  app.put('/api/ministry-categories/:id', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user.id);
+      if (user?.role !== 'admin') {
+        return res.status(403).json({ message: "Access denied. Admin role required." });
+      }
+
+      const { id } = req.params;
+      const { ministryCategories, insertMinistryCategorySchema } = await import("@shared/schema");
+      const validatedData = insertMinistryCategorySchema.parse(req.body);
+      
+      const [updatedCategory] = await db
+        .update(ministryCategories)
+        .set(validatedData)
+        .where(eq(ministryCategories.id, id))
+        .returning();
+      
+      if (!updatedCategory) {
+        return res.status(404).json({ message: "Category not found" });
+      }
+      
+      res.json(updatedCategory);
+    } catch (error: any) {
+      console.error("Error updating ministry category:", error);
+      if (error.code === '23505') {
+        return res.status(400).json({ message: "Esta categoria já existe" });
+      }
+      if (error.name === 'ZodError') {
+        return res.status(400).json({ 
+          message: "Dados inválidos", 
+          errors: error.errors 
+        });
+      }
+      res.status(500).json({ message: "Failed to update ministry category" });
+    }
+  });
+
+  // Delete ministry category
+  app.delete('/api/ministry-categories/:id', isAuthenticated, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user.id);
+      if (user?.role !== 'admin') {
+        return res.status(403).json({ message: "Access denied. Admin role required." });
+      }
+
+      const { id } = req.params;
+      const { ministryCategories } = await import("@shared/schema");
+      
+      const [deletedCategory] = await db
+        .delete(ministryCategories)
+        .where(eq(ministryCategories.id, id))
+        .returning();
+      
+      if (!deletedCategory) {
+        return res.status(404).json({ message: "Category not found" });
+      }
+      
+      res.json({ message: "Category deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting ministry category:", error);
+      res.status(500).json({ message: "Failed to delete ministry category" });
+    }
+  });
+
   // ========== FINANCIAL ROUTES ==========
   
   // Financial summary (admin/financial only)

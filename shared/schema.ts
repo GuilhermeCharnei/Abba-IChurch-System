@@ -418,6 +418,13 @@ export const ministries = pgTable("ministries", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Ministry categories table
+export const ministryCategories = pgTable("ministry_categories", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: varchar("name").notNull().unique(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Seminary status enum
 export const seminaryStatusEnum = pgEnum('seminary_status', ['active', 'graduated', 'dropped', 'suspended']);
 
@@ -646,6 +653,17 @@ export const insertMinistrySchema = createInsertSchema(ministries, {
 
 export type InsertMinistry = typeof ministries.$inferInsert;
 export type Ministry = typeof ministries.$inferSelect;
+
+export const insertMinistryCategorySchema = createInsertSchema(ministryCategories, {
+  name: z.string().min(1, "Nome é obrigatório"),
+}).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type MinistryCategory = typeof ministryCategories.$inferSelect;
+export type InsertMinistryCategory = z.infer<typeof insertMinistryCategorySchema>;
+
 export type Group = typeof groups.$inferSelect;
 export type InsertGroup = z.infer<typeof insertGroupSchema>;
 export type Transaction = typeof transactions.$inferSelect;

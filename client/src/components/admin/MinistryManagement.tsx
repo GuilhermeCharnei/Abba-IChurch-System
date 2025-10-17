@@ -30,6 +30,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -38,7 +39,7 @@ import type { Ministry } from "@shared/schema";
 import { z } from "zod";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Edit, Trash2, Users, Heart, Globe, Music, Video, Image, BookOpen } from "lucide-react";
+import { Plus, Edit, Trash2, Users, Heart, Globe, Music, Video, Image, BookOpen, Settings, X } from "lucide-react";
 
 type FormData = z.infer<typeof insertMinistrySchema>;
 
@@ -52,7 +53,7 @@ const iconOptions = [
   { value: "BookOpen", label: "Livro", icon: BookOpen },
 ];
 
-const categoryOptions = [
+const defaultCategories = [
   "Educação",
   "Social", 
   "Faixa Etária",
@@ -72,13 +73,22 @@ const categoryOptions = [
 
 export default function MinistryManagement() {
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [editingMinistry, setEditingMinistry] = useState<Ministry | null>(null);
+  const [editingCategory, setEditingCategory] = useState<{ id: string; name: string } | null>(null);
+  const [newCategory, setNewCategory] = useState("");
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const { data: ministries = [], isLoading } = useQuery<Ministry[]>({
     queryKey: ["/api/admin/ministries"],
   });
+
+  const { data: categories = [] } = useQuery<{ id: string; name: string }[]>({
+    queryKey: ["/api/ministry-categories"],
+  });
+
+  const categoryOptions = categories.map(c => c.name);
 
   const form = useForm<FormData>({
     resolver: zodResolver(insertMinistrySchema),
@@ -194,6 +204,78 @@ export default function MinistryManagement() {
     return iconOption ? iconOption.icon : Users;
   };
 
+  const createCategoryMutation = useMutation({
+    mutationFn: async (name: string) => {
+      return await apiRequest("POST", "/api/ministry-categories", { name });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/ministry-categories"] });
+      setNewCategory("");
+      toast({
+        title: "Categoria adicionada",
+        description: "A categoria foi adicionada com sucesso.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Erro",
+        description: error.message || "Erro ao adicionar categoria",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const updateCategoryMutation = useMutation({
+    mutationFn: async ({ id, name }: { id: string; name: string }) => {
+      return await apiRequest("PUT", `/api/ministry-categories/${id}`, { name });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/ministry-categories"] });
+      setEditingCategory(null);
+      toast({
+        title: "Categoria atualizada",
+        description: "A categoria foi atualizada com sucesso.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Erro",
+        description: error.message || "Erro ao atualizar categoria",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const deleteCategoryMutation = useMutation({
+    mutationFn: async (id: string) => {
+      return await apiRequest("DELETE", `/api/ministry-categories/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/ministry-categories"] });
+      toast({
+        title: "Categoria removida",
+        description: "A categoria foi removida com sucesso.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Erro",
+        description: error.message || "Erro ao remover categoria",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const addCategory = () => {
+    if (newCategory.trim()) {
+      createCategoryMutation.mutate(newCategory.trim());
+    }
+  };
+
+  const removeCategory = (id: string) => {
+    deleteCategoryMutation.mutate(id);
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-8">
@@ -211,16 +293,109 @@ export default function MinistryManagement() {
             Gerencie os ministérios da igreja
           </p>
         </div>
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogTrigger asChild>
-            <Button onClick={() => {
-              setEditingMinistry(null);
-              form.reset();
-            }}>
-              <Plus className="w-4 h-4 mr-2" />
-              Novo Ministério
-            </Button>
-          </DialogTrigger>
+        <div className="flex gap-2">
+          <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" data-testid="button-ministry-settings">
+                <Settings className="w-4 h-4 mr-2" />
+                Configurar Categorias
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[500px]">
+              <DialogHeader>
+                <DialogTitle>Configurar Categorias</DialogTitle>
+                <DialogDescription>
+                  Adicione ou remova categorias personalizadas para os ministérios.
+                </DialogDescription>
+              </DialogHeader>
+              
+              <div className="space-y-4 py-4">
+                <div className="flex gap-2">
+                  <Input
+                    placeholder="Nova categoria"
+                    value={newCategory}
+                    onChange={(e) => setNewCategory(e.target.value)}
+                    onKeyPress={(e) => e.key === 'Enter' && addCategory()}
+                    data-testid="input-new-category"
+                  />
+                  <Button onClick={addCategory} data-testid="button-add-category">
+                    <Plus className="w-4 h-4" />
+                  </Button>
+                </div>
+
+                <div className="space-y-2 max-h-60 overflow-y-auto">
+                  {categories.map((category) => (
+                    <div
+                      key={category.id}
+                      className="flex items-center justify-between p-2 border rounded-md"
+                    >
+                      {editingCategory?.id === category.id ? (
+                        <Input
+                          value={editingCategory.name}
+                          onChange={(e) => setEditingCategory({ ...editingCategory, name: e.target.value })}
+                          onKeyPress={(e) => {
+                            if (e.key === 'Enter') {
+                              updateCategoryMutation.mutate(editingCategory);
+                            }
+                          }}
+                          className="flex-1 mr-2"
+                          autoFocus
+                        />
+                      ) : (
+                        <span>{category.name}</span>
+                      )}
+                      <div className="flex gap-1">
+                        {editingCategory?.id === category.id ? (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => updateCategoryMutation.mutate(editingCategory)}
+                            disabled={updateCategoryMutation.isPending}
+                          >
+                            Salvar
+                          </Button>
+                        ) : (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setEditingCategory(category)}
+                          >
+                            <Edit className="w-4 h-4" />
+                          </Button>
+                        )}
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => removeCategory(category.id)}
+                          data-testid={`button-remove-category-${category.name}`}
+                          disabled={deleteCategoryMutation.isPending}
+                        >
+                          <X className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <DialogFooter>
+                <Button onClick={() => setSettingsOpen(false)}>
+                  Fechar
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            <DialogTrigger asChild>
+              <Button onClick={() => {
+                setEditingMinistry(null);
+                form.reset();
+              }}>
+                <Plus className="w-4 h-4 mr-2" />
+                Novo Ministério
+              </Button>
+            </DialogTrigger>
           <DialogContent className="sm:max-w-[500px]">
             <form onSubmit={form.handleSubmit(handleSubmit)}>
               <DialogHeader>
@@ -347,6 +522,7 @@ export default function MinistryManagement() {
             </form>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       <div className="grid gap-4">
