@@ -199,4 +199,83 @@ export async function setupLocalAuth(app: Express) {
     }
     res.json(req.user);
   });
+
+  // Página de teste simples em HTML puro
+  app.get("/test-login", (req, res) => {
+    res.send(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Teste de Login</title>
+        <style>
+          body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 20px;
+          }
+          input, button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+          }
+          button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+          }
+          #result {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>🧪 Página de Teste - Login Local</h1>
+        <p>Esta é uma página HTML pura para testar o login</p>
+        
+        <input type="email" id="email" placeholder="Email" value="guilherme.charnei@gmail.com">
+        <input type="password" id="password" placeholder="Senha" value="admin123">
+        <button onclick="fazerLogin()">TESTAR LOGIN</button>
+        
+        <div id="result"></div>
+        
+        <script>
+          async function fazerLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const resultDiv = document.getElementById('result');
+            
+            resultDiv.innerHTML = '⏳ Testando...';
+            
+            try {
+              const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ email, password })
+              });
+              
+              const data = await response.json();
+              
+              if (response.ok) {
+                resultDiv.innerHTML = '✅ LOGIN OK! Dados: ' + JSON.stringify(data);
+                setTimeout(() => {
+                  window.location.href = '/dashboard/overview';
+                }, 1500);
+              } else {
+                resultDiv.innerHTML = '❌ Erro: ' + data.message;
+              }
+            } catch (err) {
+              resultDiv.innerHTML = '❌ Erro de conexão: ' + err.message;
+            }
+          }
+        </script>
+      </body>
+      </html>
+    `);
+  });
 }
