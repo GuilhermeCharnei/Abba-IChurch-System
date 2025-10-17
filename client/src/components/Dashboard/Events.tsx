@@ -91,11 +91,16 @@ export default function Events() {
 
   const createMutation = useMutation({
     mutationFn: async (data: EventFormData) => {
-      return await fetch("/api/events", {
+      const res = await fetch("/api/events", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
-      }).then(r => r.json());
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || 'Failed to create event');
+      }
+      return await res.json();
     },
     onSuccess: () => {
       toast({
@@ -117,11 +122,16 @@ export default function Events() {
 
   const updateMutation = useMutation({
     mutationFn: async ({ id, data }: { id: string; data: EventFormData }) => {
-      return await fetch(`/api/events/${id}`, {
+      const res = await fetch(`/api/events/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
-      }).then(r => r.json());
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || 'Failed to update event');
+      }
+      return await res.json();
     },
     onSuccess: () => {
       toast({
