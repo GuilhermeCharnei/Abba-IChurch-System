@@ -371,6 +371,8 @@ export const news = pgTable("news", {
   content: text("content").notNull(),
   type: varchar("type", { enum: ["news", "announcement"] }).notNull(),
   authorId: varchar("author_id").references(() => users.id).notNull(),
+  bannerUrl: varchar("banner_url"),
+  expiryDate: timestamp("expiry_date"),
   isActive: boolean("is_active").default(true),
   approvalStatus: approvalStatusEnum("approval_status").default('approved'),
   approvedBy: varchar("approved_by").references(() => users.id),

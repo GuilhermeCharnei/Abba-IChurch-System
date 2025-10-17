@@ -22,6 +22,8 @@ const newsSchema = z.object({
   title: z.string().min(1, "Título é obrigatório"),
   content: z.string().min(1, "Conteúdo é obrigatório"),
   type: z.enum(["news", "announcement"], { required_error: "Tipo é obrigatório" }),
+  bannerUrl: z.string().url("URL inválida").optional().or(z.literal('')),
+  expiryDate: z.string().optional(),
   isActive: z.boolean().default(true),
 });
 
@@ -39,6 +41,8 @@ export default function NewsManagement() {
       title: "",
       content: "",
       type: "news" as const,
+      bannerUrl: "",
+      expiryDate: "",
       isActive: true,
     },
   });
@@ -114,10 +118,16 @@ export default function NewsManagement() {
   });
 
   const handleSubmit = (data: NewsFormData) => {
+    const transformedData = {
+      ...data,
+      bannerUrl: data.bannerUrl || undefined,
+      expiryDate: data.expiryDate || undefined,
+    };
+    
     if (editingNews) {
-      updateMutation.mutate({ id: editingNews.id, data });
+      updateMutation.mutate({ id: editingNews.id, data: transformedData });
     } else {
-      createMutation.mutate(data);
+      createMutation.mutate(transformedData);
     }
   };
 
@@ -127,6 +137,8 @@ export default function NewsManagement() {
       title: newsItem.title,
       content: newsItem.content,
       type: newsItem.type as "news" | "announcement",
+      bannerUrl: newsItem.bannerUrl || "",
+      expiryDate: newsItem.expiryDate ? new Date(newsItem.expiryDate).toISOString().split('T')[0] : "",
       isActive: newsItem.isActive,
     });
     setIsDialogOpen(true);
@@ -242,6 +254,42 @@ export default function NewsManagement() {
                           placeholder="Digite o conteúdo..."
                           className="min-h-32"
                           data-testid="textarea-news-content"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="bannerUrl"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>URL do Banner (Opcional)</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="https://exemplo.com/imagem.jpg"
+                          data-testid="input-banner-url"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="expiryDate"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Data de Expiração (Opcional)</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="date"
+                          data-testid="input-expiry-date"
                           {...field}
                         />
                       </FormControl>
