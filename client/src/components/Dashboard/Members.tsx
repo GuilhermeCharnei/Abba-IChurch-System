@@ -3,36 +3,85 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { Users, Plus, Edit, Eye, Search } from "lucide-react";
+import { Users, Plus, Edit, Eye, Search, Upload, UserPlus } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+const memberSchema = z.object({
+  firstName: z.string().min(1, "Nome é obrigatório"),
+  lastName: z.string().min(1, "Sobrenome é obrigatório"),
+  email: z.string().email("Email inválido"),
+  phone: z.string().optional(),
+  address: z.string().optional(),
+  birthDate: z.string().optional(),
+});
+
+type MemberForm = z.infer<typeof memberSchema>;
 
 const roleColors = {
   admin: "bg-red-100 text-red-800",
   financial: "bg-blue-100 text-blue-800",
-  leader: "bg-purple-100 text-purple-800",
+  secretary: "bg-purple-100 text-purple-800",
+  leader: "bg-indigo-100 text-indigo-800",
   media: "bg-green-100 text-green-800",
+  youth: "bg-yellow-100 text-yellow-800",
   member: "bg-gray-100 text-gray-800",
 };
 
 const roleLabels = {
   admin: "Administrador",
   financial: "Financeiro",
+  secretary: "Secretário",
   leader: "Líder",
-  media: "Mídia",
+  media: "Mídia Abba",
+  youth: "Jovens Abba",
   member: "Membro",
 };
 
 export default function Members() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedRole, setSelectedRole] = useState("all");
+  const [createDialogOpen, setCreateDialogOpen] = useState(false);
+  const [uploadDialogOpen, setUploadDialogOpen] = useState(false);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const { data: members, isLoading } = useQuery({
     queryKey: ["/api/members"],
+  });
+
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<MemberForm>({
+    resolver: zodResolver(memberSchema),
+  });
+
+  const createMemberMutation = useMutation({
+    mutationFn: async (data: MemberForm) => {
+      return await apiRequest("POST", "/api/members", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/members"] });
+      setCreateDialogOpen(false);
+      reset();
+      toast({
+        title: "Membro cadastrado",
+        description: "O membro foi cadastrado com sucesso.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Erro",
+        description: "Erro ao cadastrar membro.",
+        variant: "destructive",
+      });
+    },
   });
 
   const updateRoleMutation = useMutation({
@@ -66,6 +115,10 @@ export default function Members() {
     return matchesSearch && matchesRole;
   });
 
+  const onSubmit = (data: MemberForm) => {
+    createMemberMutation.mutate(data);
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -85,10 +138,23 @@ export default function Members() {
             <Users className="w-5 h-5" />
             Gestão de Membros
           </CardTitle>
-          <Button data-testid="button-new-member">
-            <Plus className="w-4 h-4 mr-2" />
-            Novo Membro
-          </Button>
+          <div className="flex gap-2">
+            <Button 
+              variant="outline" 
+              onClick={() => setUploadDialogOpen(true)}
+              data-testid="button-upload-members"
+            >
+              <Upload className="w-4 h-4 mr-2" />
+              Importar Excel
+            </Button>
+            <Button 
+              onClick={() => setCreateDialogOpen(true)}
+              data-testid="button-new-member"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              Novo Membro
+            </Button>
+          </div>
         </div>
       </CardHeader>
       <CardContent>
@@ -112,11 +178,9 @@ export default function Members() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todos os Cargos</SelectItem>
-                <SelectItem value="admin">Administrador</SelectItem>
-                <SelectItem value="financial">Financeiro</SelectItem>
-                <SelectItem value="leader">Líder</SelectItem>
-                <SelectItem value="media">Mídia</SelectItem>
-                <SelectItem value="member">Membro</SelectItem>
+                {Object.entries(roleLabels).map(([key, label]) => (
+                  <SelectItem key={key} value={key}>{label}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -149,11 +213,8 @@ export default function Members() {
                         <p className="font-medium text-foreground">
                           {member.firstName} {member.lastName}
                         </p>
-                        <p className="text-muted-foreground">
-                          {member.joinDate ? 
-                            `Membro desde ${new Date(member.joinDate).getFullYear()}` : 
-                            'Data de entrada não informada'
-                          }
+                        <p className="text-muted-foreground text-xs">
+                          {member.phone || 'Sem telefone'}
                         </p>
                       </div>
                     </div>
@@ -169,11 +230,9 @@ export default function Members() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="admin">Administrador</SelectItem>
-                        <SelectItem value="financial">Financeiro</SelectItem>
-                        <SelectItem value="leader">Líder</SelectItem>
-                        <SelectItem value="media">Mídia</SelectItem>
-                        <SelectItem value="member">Membro</SelectItem>
+                        {Object.entries(roleLabels).map(([key, label]) => (
+                          <SelectItem key={key} value={key}>{label}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </td>
@@ -224,6 +283,147 @@ export default function Members() {
           )}
         </div>
       </CardContent>
+
+      {/* Create Member Dialog */}
+      <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <UserPlus className="w-5 h-5" />
+              Cadastrar Novo Membro
+            </DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="firstName">Nome *</Label>
+                <Input
+                  id="firstName"
+                  {...register("firstName")}
+                  data-testid="input-first-name"
+                />
+                {errors.firstName && (
+                  <p className="text-sm text-red-500 mt-1">{errors.firstName.message}</p>
+                )}
+              </div>
+              <div>
+                <Label htmlFor="lastName">Sobrenome *</Label>
+                <Input
+                  id="lastName"
+                  {...register("lastName")}
+                  data-testid="input-last-name"
+                />
+                {errors.lastName && (
+                  <p className="text-sm text-red-500 mt-1">{errors.lastName.message}</p>
+                )}
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="email">Email *</Label>
+              <Input
+                id="email"
+                type="email"
+                {...register("email")}
+                data-testid="input-email"
+              />
+              {errors.email && (
+                <p className="text-sm text-red-500 mt-1">{errors.email.message}</p>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="phone">Telefone</Label>
+                <Input
+                  id="phone"
+                  {...register("phone")}
+                  placeholder="(00) 00000-0000"
+                  data-testid="input-phone"
+                />
+              </div>
+              <div>
+                <Label htmlFor="birthDate">Data de Nascimento</Label>
+                <Input
+                  id="birthDate"
+                  type="date"
+                  {...register("birthDate")}
+                  data-testid="input-birth-date"
+                />
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="address">Endereço</Label>
+              <Textarea
+                id="address"
+                {...register("address")}
+                placeholder="Rua, número, bairro, cidade..."
+                data-testid="input-address"
+              />
+            </div>
+
+            <div className="flex gap-2 justify-end pt-4">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  setCreateDialogOpen(false);
+                  reset();
+                }}
+                data-testid="button-cancel"
+              >
+                Cancelar
+              </Button>
+              <Button
+                type="submit"
+                disabled={createMemberMutation.isPending}
+                data-testid="button-submit"
+              >
+                {createMemberMutation.isPending ? "Cadastrando..." : "Cadastrar Membro"}
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Upload Dialog */}
+      <Dialog open={uploadDialogOpen} onOpenChange={setUploadDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Upload className="w-5 h-5" />
+              Importar Membros via Excel
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
+              <Upload className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+              <p className="text-sm text-muted-foreground mb-2">
+                Arraste e solte o arquivo Excel aqui ou clique para selecionar
+              </p>
+              <Input
+                type="file"
+                accept=".xlsx,.xls"
+                className="hidden"
+                id="excel-upload"
+              />
+              <Button
+                variant="outline"
+                onClick={() => document.getElementById('excel-upload')?.click()}
+              >
+                Selecionar Arquivo
+              </Button>
+            </div>
+            <div className="bg-muted p-4 rounded-lg">
+              <p className="text-sm font-medium mb-2">Formato do arquivo:</p>
+              <p className="text-xs text-muted-foreground">
+                O arquivo Excel deve conter as colunas: Nome, Sobrenome, Email, Telefone, Endereço, Data de Nascimento
+              </p>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </Card>
   );
 }

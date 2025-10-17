@@ -173,6 +173,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.post('/api/members', isAuthenticated, async (req, res) => {
+    try {
+      const { firstName, lastName, email, phone, address, birthDate } = req.body;
+
+      if (!firstName || !lastName || !email) {
+        return res.status(400).json({ message: "Nome, sobrenome e email são obrigatórios" });
+      }
+
+      const existingUser = await storage.getUserByEmail(email);
+      if (existingUser) {
+        return res.status(400).json({ message: "Email já cadastrado" });
+      }
+
+      const member = await storage.createUser({
+        firstName,
+        lastName,
+        email,
+        phone,
+        address,
+        birthDate: birthDate ? new Date(birthDate) : undefined,
+        role: 'member',
+        isActive: true,
+        joinDate: new Date(),
+      });
+
+      res.status(201).json(member);
+    } catch (error) {
+      console.error("Error creating member:", error);
+      res.status(500).json({ message: "Failed to create member" });
+    }
+  });
+
   app.put('/api/members/:id/role', isAuthenticated, async (req, res) => {
     try {
       const { id } = req.params;
