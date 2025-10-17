@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Users, UserCheck, DollarSign, Calendar, TrendingUp, Gift } from "lucide-react";
+import { Users, UserCheck, GraduationCap, Calendar, TrendingUp, Gift } from "lucide-react";
 
 export default function Overview() {
   const { data: stats } = useQuery({
@@ -16,13 +16,6 @@ export default function Overview() {
     queryKey: ["/api/events"],
     select: (data) => data?.slice(0, 5) || [],
   });
-
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL'
-    }).format(value || 0);
-  };
 
   return (
     <div className="space-y-8">
@@ -74,19 +67,18 @@ export default function Overview() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground mb-1">Receitas (Mês)</p>
-                <p className="text-2xl font-bold text-foreground" data-testid="monthly-revenue">
-                  {formatCurrency(stats?.monthlyRevenue || 0)}
+                <p className="text-sm text-muted-foreground mb-1">Alunos Seminário</p>
+                <p className="text-2xl font-bold text-foreground" data-testid="seminary-students">
+                  {stats?.seminaryStudents || 0}
                 </p>
               </div>
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                <DollarSign className="w-6 h-6 text-green-600" />
+              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                <GraduationCap className="w-6 h-6 text-purple-600" />
               </div>
             </div>
             <div className="flex items-center mt-4 text-sm">
-              <TrendingUp className="w-4 h-4 text-green-500 mr-1" />
-              <span className="text-green-600 font-medium">+15%</span>
-              <span className="text-muted-foreground ml-1">vs mês anterior</span>
+              <span className="text-purple-600 font-medium">{stats?.seminaryActiveClasses || 0} turmas</span>
+              <span className="text-muted-foreground ml-1">ativas</span>
             </div>
           </CardContent>
         </Card>

@@ -64,24 +64,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Stats for dashboard
   app.get('/api/dashboard/stats', isAuthenticated, async (req, res) => {
     try {
-      const currentDate = new Date();
-      const currentMonth = currentDate.getMonth() + 1;
-      const currentYear = currentDate.getFullYear();
-
-      const [users, groups, events, financialSummary] = await Promise.all([
+      const [users, groups, events, seminaryStudents, seminaryClasses] = await Promise.all([
         storage.getAllUsers(),
         storage.getAllGroups(),
         storage.getUpcomingEvents(),
-        storage.getFinancialSummary(currentMonth, currentYear),
+        storage.getAllSeminaryStudents(),
+        storage.getActiveSeminaryClasses(),
       ]);
 
       res.json({
         totalMembers: users.length,
         activeGroups: groups.filter(g => g.isActive).length,
         upcomingEvents: events.length,
-        monthlyRevenue: financialSummary.totalIncome,
-        monthlyExpenses: financialSummary.totalExpenses,
-        balance: financialSummary.balance,
+        seminaryStudents: seminaryStudents.filter(s => s.status === 'active').length,
+        seminaryActiveClasses: seminaryClasses.length,
       });
     } catch (error) {
       console.error("Error fetching dashboard stats:", error);
