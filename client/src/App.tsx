@@ -21,6 +21,7 @@ import Ministerios from "@/pages/Ministerios";
 import EscolaBiblica from "@/pages/EscolaBiblica";
 import Doacoes from "@/pages/Doacoes";
 import Recursos from "@/pages/Recursos";
+import AuthPage from "@/pages/auth-page";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -38,30 +39,28 @@ function Router() {
 
   return (
     <Switch>
-      {!isAuthenticated ? (
-        <>
-          <Route path="/" component={Landing} />
-          <Route path="/sobre" component={Sobre} />
-          <Route path="/agenda" component={Agenda} />
-          <Route path="/biblioteca" component={Biblioteca} />
-          <Route path="/galeria" component={GaleriaPublica} />
-          <Route path="/oracao" component={Oracao} />
-          <Route path="/grupos" component={Grupos} />
-          <Route path="/app" component={AppDownloadPage} />
-          <Route path="/live" component={Live} />
-          <Route path="/contato" component={Contact} />
-          <Route path="/ministerios" component={Ministerios} />
-          <Route path="/escola-biblica" component={EscolaBiblica} />
-          <Route path="/doacoes" component={Doacoes} />
-          <Route path="/recursos" component={Recursos} />
-          <Route path="/checkout/:eventId" component={Checkout} />
-        </>
-      ) : (
+      <Route path="/auth" component={AuthPage} />
+      <Route path="/sobre" component={Sobre} />
+      <Route path="/agenda" component={Agenda} />
+      <Route path="/biblioteca" component={Biblioteca} />
+      <Route path="/galeria" component={GaleriaPublica} />
+      <Route path="/oracao" component={Oracao} />
+      <Route path="/grupos" component={Grupos} />
+      <Route path="/app" component={AppDownloadPage} />
+      <Route path="/live" component={Live} />
+      <Route path="/contato" component={Contact} />
+      <Route path="/ministerios" component={Ministerios} />
+      <Route path="/escola-biblica" component={EscolaBiblica} />
+      <Route path="/doacoes" component={Doacoes} />
+      <Route path="/recursos" component={Recursos} />
+      <Route path="/checkout/:eventId" component={Checkout} />
+      {isAuthenticated ? (
         <>
           <Route path="/" component={Dashboard} />
           <Route path="/dashboard/:section?" component={Dashboard} />
-          <Route path="/checkout/:eventId" component={Checkout} />
         </>
+      ) : (
+        <Route path="/" component={Landing} />
       )}
       <Route component={NotFound} />
     </Switch>
