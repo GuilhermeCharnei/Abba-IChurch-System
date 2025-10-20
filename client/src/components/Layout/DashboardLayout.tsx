@@ -27,18 +27,18 @@ interface DashboardLayoutProps {
 }
 
 const navigationItems = [
-  { id: "overview", label: "Visão Geral", icon: BarChart3, path: "/dashboard/overview" },
-  { id: "members", label: "Membros", icon: Users, path: "/dashboard/members" },
-  { id: "groups", label: "Grupos", icon: UserCheck, path: "/dashboard/groups" },
-  { id: "ministries", label: "Ministérios", icon: Heart, path: "/dashboard/ministries" },
-  { id: "news", label: "Notícias e Avisos", icon: Newspaper, path: "/dashboard/news" },
-  { id: "financial", label: "Financeiro", icon: DollarSign, path: "/dashboard/financial" },
-  { id: "seminary", label: "Seminário", icon: GraduationCap, path: "/dashboard/seminary" },
-  { id: "events", label: "Eventos", icon: Calendar, path: "/dashboard/events" },
-  { id: "tickets", label: "Ingressos", icon: Ticket, path: "/dashboard/tickets" },
-  { id: "teaching", label: "Ensino", icon: BookOpen, path: "/dashboard/teaching" },
-  { id: "media", label: "Mídias", icon: Image, path: "/dashboard/media" },
-  { id: "settings", label: "Configurações", icon: Settings, path: "/dashboard/settings" },
+  { id: "overview", label: "Visão Geral", icon: BarChart3, path: "/dashboard/overview", roles: null },
+  { id: "members", label: "Membros", icon: Users, path: "/dashboard/members", roles: ['admin', 'secretary', 'leader'] },
+  { id: "groups", label: "Grupos", icon: UserCheck, path: "/dashboard/groups", roles: ['admin', 'leader'] },
+  { id: "ministries", label: "Ministérios", icon: Heart, path: "/dashboard/ministries", roles: null },
+  { id: "news", label: "Notícias e Avisos", icon: Newspaper, path: "/dashboard/news", roles: ['admin', 'media', 'youth'] },
+  { id: "financial", label: "Financeiro", icon: DollarSign, path: "/dashboard/financial", roles: ['admin', 'financial', 'secretary'] },
+  { id: "seminary", label: "Seminário", icon: GraduationCap, path: "/dashboard/seminary", roles: ['admin', 'leader', 'secretary'] },
+  { id: "events", label: "Eventos", icon: Calendar, path: "/dashboard/events", roles: ['admin', 'media', 'youth', 'financial'] },
+  { id: "tickets", label: "Ingressos", icon: Ticket, path: "/dashboard/tickets", roles: ['admin', 'media', 'youth', 'financial'] },
+  { id: "teaching", label: "Ensino", icon: BookOpen, path: "/dashboard/teaching", roles: ['admin', 'secretary', 'leader'] },
+  { id: "media", label: "Mídias", icon: Image, path: "/dashboard/media", roles: ['admin', 'media', 'youth'] },
+  { id: "settings", label: "Configurações", icon: Settings, path: "/dashboard/settings", roles: ['admin'] },
 ];
 
 const getTitleForSection = (section: string) => {
@@ -95,15 +95,12 @@ export default function DashboardLayout({ children, activeSection }: DashboardLa
           <div className="space-y-2">
             {navigationItems
               .filter((item) => {
-                // Filter financial section - only show to admin/financial/secretary roles
-                if (item.id === 'financial') {
-                  return user?.role && ['admin', 'financial', 'secretary'].includes(user.role);
-                }
-                // Filter seminary section - only show to admin/leader/secretary roles
-                if (item.id === 'seminary') {
-                  return user?.role && ['admin', 'leader', 'secretary'].includes(user.role);
-                }
-                return true;
+                // Se roles é null, todos podem ver
+                if (!item.roles) return true;
+                // Se o usuário não tem role, não pode ver itens com restrição
+                if (!user?.role) return false;
+                // Verifica se a role do usuário está na lista de roles permitidas
+                return item.roles.includes(user.role);
               })
               .map((item) => {
               const Icon = item.icon;

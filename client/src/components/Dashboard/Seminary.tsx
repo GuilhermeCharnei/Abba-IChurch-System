@@ -52,17 +52,17 @@ export default function Seminary() {
   const { data: currentUser } = useQuery({ queryKey: ["/api/auth/user"] });
   const { data: students, isLoading: studentsLoading } = useQuery({
     queryKey: ["/api/seminary/students"],
-    enabled: !!currentUser && ['admin', 'leader'].includes(currentUser.role),
+    enabled: !!currentUser && ['admin', 'leader', 'secretary'].includes(currentUser.role),
   });
 
   const { data: classes, isLoading: classesLoading } = useQuery({
     queryKey: ["/api/seminary/classes"],
-    enabled: !!currentUser && ['admin', 'leader'].includes(currentUser.role),
+    enabled: !!currentUser && ['admin', 'leader', 'secretary'].includes(currentUser.role),
   });
 
   const { data: subjects, isLoading: subjectsLoading } = useQuery({
     queryKey: ["/api/seminary/subjects"],
-    enabled: !!currentUser && ['admin', 'leader'].includes(currentUser.role),
+    enabled: !!currentUser && ['admin', 'leader', 'secretary'].includes(currentUser.role),
   });
 
   const studentForm = useForm({
@@ -146,7 +146,7 @@ export default function Seminary() {
     },
   });
 
-  if (!currentUser || !['admin', 'leader'].includes(currentUser.role)) {
+  if (!currentUser || !['admin', 'leader', 'secretary'].includes(currentUser.role)) {
     return (
       <div className="flex items-center justify-center h-64">
         <Card className="max-w-md">
@@ -155,7 +155,7 @@ export default function Seminary() {
               <ShieldAlert className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <h3 className="text-lg font-semibold mb-2">Acesso Restrito</h3>
               <p className="text-muted-foreground">
-                Apenas administradores e líderes podem acessar o módulo de Seminário.
+                Apenas administradores, líderes e secretários podem acessar o módulo de Seminário.
               </p>
             </div>
           </CardContent>
